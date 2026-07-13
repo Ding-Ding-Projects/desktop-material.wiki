@@ -361,17 +361,38 @@ command or GitHub API search screen.
 
 The **Actions** panel brings CI into the app:
 
-- **Workflow runs** for the current repository, newest first.
+- **Workflow runs** for the current repository, newest first. Choose **Load more runs** for the next
+  bounded page; loaded pages remain visible across background polling and **Refresh**.
 - **Filters** by **workflow**, **status**, **branch**, and **event**.
 - **Re-run** a whole run or **re-run only the failed jobs**.
-- Drill into a run to see its **jobs and steps**, and open the **in-app log viewer** to read output
-  without leaving Desktop Material. Search the loaded log to isolate a command, warning, or error.
+- Drill into a run, choose the **current or a historical attempt**, and use **Load more jobs** to
+  append the next bounded 50-job page. A failed later page keeps the jobs already loaded and offers
+  the same named retry. Every loaded job retains its exact **View logs** and **Re-run job** actions.
+- Open the **in-app log viewer** to read output without leaving Desktop Material. Search the loaded
+  log to isolate a command, warning, or error; only the spatial log body may pan horizontally.
+- Inspect **pending deployment environments** and prior review history. Select only environments
+  for which the signed-in account is eligible, enter a required bounded comment, review the exact
+  approve/reject intent, and confirm. Locked environments keep their explanation visible.
+- When GitHub marks a first-time fork run as eligible, use the separate **Approve fork run**
+  confirmation. It is never inferred from a deployment decision.
 - Page through the run's **artifacts**, review size/expiry/attestation-presence context, and download
   an exact artifact through the bounded transfer path with a local digest.
 - Inspect the **effective branch rules** applied to the current branch, including partial or
   unavailable provider states without treating them as an empty rule set.
 - Trigger manual workflows with the **`workflow_dispatch` dialog** — pick the workflow, ref, and
   inputs, and dispatch.
+
+![Attempt-aware Actions job pagination with an exact recovered page-two job](Images/material-actions-jobs-pagination.png)
+
+![Pending Actions deployment environments with wrapped reviewer and protection details](Images/material-actions-pending-deployments.png)
+
+The production gates exercised current and historical 50→51 job pages, including a deliberate
+later-page 503→200 retry. Exact job log/re-run, deployment review, and fork approval mutations ran
+only against the isolated provider. At regular and short windows plus a requested 200% base with
+auto-fit, document and body widths matched and the measured Actions surfaces had no clipping,
+overlap, outside controls, oversized text, or page-level sideways scrolling. Modal focus and scrim
+ownership were also contained. These are named app controls; there is no `gh` command, API-path, or
+GraphQL editor.
 
 Job-log downloads follow GitHub's signed redirect automatically. Desktop Material's main-process
 request filter tracks the original request and removes authentication, authorization, and cookie

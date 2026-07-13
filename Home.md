@@ -35,6 +35,7 @@ P0/P1/P2/Later Git, GitHub, and provider parity wave described below.
 | [Regex Guide](Regex-Guide) | Filter chips, substring/regex modes, the regex builder, and the search surfaces that use them. |
 | [Developer Guide](Developer-Guide) | Architecture for contributors — Electron windows, store/dispatcher flow, dugite, profile repos, agent server, CLI routing, and SCSS tokens. |
 | [Agent API](Agent-API) | Shipped MCP, local REST, stdio proxy, and CLI access for safe AI-agent control. |
+| [Living parity roadmap](https://github.com/codingmachineedge/desktop-material/blob/mega-feature-update/README.md#roadmaps) | Current named-function delivery waves, production UI gates, and the no-raw-command/API-browser product contract. |
 
 ---
 
@@ -67,12 +68,25 @@ P0/P1/P2/Later Git, GitHub, and provider parity wave described below.
 - **Automation** — schedule guarded commit-and-push and pull at the global level, override either
   setting per account or repository, run commit-and-push immediately, and merge all branches or
   worktrees with per-target progress and Copilot-assisted conflict handling.
-- **GitHub Actions** — filter runs by workflow, branch, event, or status; re-run a complete run or
-  failed jobs; inspect jobs and steps; search job logs; and dispatch a workflow with a ref and
-  declared inputs.
+- **GitHub Actions** — filter and retain run pages; re-run a complete run or failed jobs; switch
+  current or historical attempts; load bounded job pages; open or re-run the exact loaded job;
+  review pending environments and history; approve or reject eligible deployments; separately
+  approve an eligible fork run; dispatch a workflow; and page/download artifacts with local digest
+  and explicit attestation-presence context.
 - **Agent access** — opt in from Settings to start a token-gated MCP/REST server on a random
   loopback-only port. A stdio proxy and command-line client expose the same bounded commands for
   repositories, tabs, Git operations, automation, and workflow dispatch.
+
+The production-verified run inspector loaded current and historical 50→51 job pages, retained page
+one through a deliberate page-two 503→200 retry, and exercised exact job-log, re-run, deployment,
+and fork-approval functions only against an isolated provider. Regular, short, and requested
+200%-base states had matching document/body widths with no measured clipping, overlap, outside
+controls, oversized text, or page-level sideways scrolling. Modal focus and scrim ownership were
+contained.
+
+![Attempt-aware Actions job pagination with a recovered page-two job](Images/material-actions-jobs-pagination.png)
+
+![Pending Actions deployment environments with wrapped reviewer and protection details](Images/material-actions-pending-deployments.png)
 
 ![Automation preferences with global and account overrides](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-automation.png)
 
@@ -94,8 +108,9 @@ P0/P1/P2/Later Git, GitHub, and provider parity wave described below.
 - **Notification centre** — a Git-backed Local view plus an account-aware GitHub inbox with
   All/Unread and participating-only filters, including a complete no-signed-in-account state.
 - **Clipping-safe scaling** — choose 50–200% UI scaling; auto-fit caps the effective scale when a
-  small window cannot contain the requested size. At the supported minimum window, 200% safely
-  auto-fits to 96% while preserving every title-bar, navigation, Appearance, and footer control.
+  small window cannot contain the requested size. The latest Actions gate kept a requested 200%
+  base, auto-fitted safely to 96%, and preserved every title-bar, navigation, attempt, job,
+  deployment, confirmation, and log control.
 - **Responsive overflow guard** — at 1450×997, the toolbar and complete Changes card remain inside
   the viewport, including filter, commit-composer, and action controls, with no horizontal overflow.
 - **No page-level sideways scrolling** — task forms wrap text and stack controls when space narrows.
