@@ -4,7 +4,11 @@ A task-oriented tour of Desktop Material's features. It assumes you already know
 Desktop workflow (clone, commit, push, branch, pull request) — that all still works. This guide
 focuses on what Desktop Material adds on top.
 
-**Shipped today**
+**Feature guide**
+
+The original M0–M18 baseline is published on `main`. The guided M19 functions in this guide are
+implementation-complete in the current integration tree; final production/off-screen acceptance,
+`main` promotion, and public evidence remain pending.
 
 - [The shell](#the-shell)
 - [Signing in](#signing-in)
@@ -12,7 +16,9 @@ focuses on what Desktop Material adds on top.
 - [Settings history](#settings-history)
 - [Non-modal dialogs](#non-modal-dialogs)
 - [Multi-clone](#multi-clone)
-- [Guided Git and GitHub functions](#guided-git-and-github-functions)
+- [Clone account fallback](#clone-account-fallback)
+- [Guided Git, GitHub, and provider functions](#guided-git-github-and-provider-functions)
+- [Guided Feature Gallery](Feature-Gallery)
 - [One-click commit & push](#one-click-commit--push)
 - [Notification centre](#notification-centre)
 - [GitHub Actions panel](#github-actions-panel)
@@ -187,12 +193,42 @@ The multi-clone window clones **many repositories in one pass**.
 
 ---
 
-## Guided Git and GitHub functions
+## Clone account fallback
+
+When you clone from a hosted repository list, Desktop Material keeps the selected signed-in account
+with the clone request. For a generic HTTPS URL, it prefers the token-bearing signed-in account that
+matches the repository, or the first eligible signed-in account when repository lookup is
+inconclusive. Eligibility always requires the remote's exact HTTPS origin. When an eligible account
+exists, Git receives credentials through the app without opening a manual credential prompt.
+
+If the first attempt ends in HTTPS authentication failure or repository-not-found ambiguity,
+Desktop Material can try the remaining token-bearing accounts for that same origin in stable order.
+SSH failures and non-authentication errors stop immediately. Tokenless accounts are ignored, and a
+selected account that is missing or no longer has credentials cannot silently supply another
+identity inside the credential request. A different-origin submodule keeps its normal credential
+resolution, and its failure cannot unlock account fallback for the repository being cloned.
+
+The account that actually completes the clone is retained with the new repository for later
+operations. Account selection remains inside the app, is removed when the operation ends, and is
+never written to Git child environments or logs.
+
+![Desktop Material workspace after a generic HTTPS repository clone completed through exact-origin signed-in account fallback without displaying a credential prompt](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-clone-account-fallback.png)
+
+---
+
+## Guided Git, GitHub, and provider functions
 
 Desktop Material turns useful Git, GitHub CLI, and GitHub API capabilities into **named,
 task-specific workflows**. You choose an action, complete a focused form, review any destructive
 or worktree-changing step, and receive the result in the app. The product UI is not a searchable
 catalogue of raw commands or API endpoints.
+
+The complete guided implementation described here still needs the final exact-tree production and
+off-screen acceptance gate before publication; earlier screenshots prove only the historical trees
+named in their evidence manifests.
+
+The [Guided Feature Gallery](Feature-Gallery) is the synthetic-data visual manifest for the 14
+guided views. Its presence does not pre-claim the remaining publication gates.
 
 ### Shallow clone
 
@@ -206,20 +242,9 @@ Open **File → Clone repository… → URL** when you need only recent history:
 The form explains that it fetches the current branch and recursive submodules. If you need older
 history later, use the named deepen-history action in **Repository tools**.
 
-![Shallow clone with a commit-depth control](Images/material-shallow-clone.png)
+![Reviewed shallow clone with a bounded commit depth](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-shallow-clone-safe.png)
 
-### Deepen shallow history
-
-Open the **Tools** rail, find **History depth**, and choose **Check history status**. When Git reports
-a shallow boundary, choose **Review bounded deepen** to fetch a specific number of older commits or
-**Review full history** to remove the boundary deliberately. The review names the selected remote,
-scope, and consequence before the bundled Git runtime starts. Progress is cancellable, and the app
-rechecks the marker when the fetch completes.
-
-The production fixture began with 3 visible commits and finished with all 15; the clean screenshot
-below shows the final state. The raw verification receipt is retained in the P0 run manifest.
-
-![Repository Tools showing full history after a verified deepen](Images/material-history-deepening.png)
+![Deepen-history result without displaying the signed-in account used](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-history-deepen.png)
 
 ### Sparse checkout
 
@@ -228,44 +253,74 @@ The side panel reports whether sparse checkout is enabled, explains cone mode, a
 repository-relative directory per line. It normalizes slashes and rejects absolute paths,
 traversal, option-like input, control characters, blanks, and duplicates before the review step.
 
-Choose **Review enable** only after the valid-directory count matches your intent. The verified
-disabled state below leaves all working-tree paths eligible to appear locally.
-
-![Sparse-checkout directory editor in its disabled state](Images/material-sparse-checkout.png)
+Choose **Review enable** only after the valid-directory count matches your intent. The disabled
+state leaves all working-tree paths eligible to appear locally.
 
 These forms wrap labels and stack actions as space narrows. Page-level sideways scrolling is not
 part of the workflow; only inherently spatial content such as code, diffs, and logs may scroll
 horizontally when preserving columns is necessary.
 
-### Create a pull request
+![Validated cone-mode sparse-checkout review](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-sparse-checkout-safe.png)
 
-Open **Branch → Create pull request** while the head branch is checked out:
+### Repository Tools administration
 
-1. Confirm the exact target repository and signed-in account.
-2. Choose the base branch; the current local branch is the fixed head.
-3. Enter a title and optional Markdown description, and choose whether to create a draft.
-4. Select **Review pull request** and verify repository, account, base/head, title, body, and draft
-   state.
-5. Select **Create pull request**. The success receipt offers **Done** and **Open on GitHub**.
+Open **Repository → Repository tools…** for the reviewed administration workspaces:
 
-The app rejects ambiguous remote syntax and routes account problems to repository settings. The
-workflow does not expose `gh pr create`, editable arguments, or a raw REST request.
+- **Patch series** exports a bounded commit range and imports an inspected series without exposing
+  a free-form shell.
+- **Rewrite local commits** builds an explicit reorder/reword/squash/fixup/drop plan, previews the
+  resulting sequence, and revalidates the reviewed HEAD before starting.
+- **Signing** inspects effective commit/tag signing settings and applies a reviewed configuration;
+  **Git LFS** inspects availability, attributes, tracked patterns, and guarded lifecycle operations.
+- **Guided bisect** reviews exact good/bad commits, resumes an existing session, records good/bad/
+  skip verdicts for the displayed commit, and resets safely when finished.
+- **Repository hooks** reports the effective hooks directory and known client hooks without showing
+  script contents or absolute paths. Create-only and disable/restore actions revalidate the exact
+  reviewed file and configuration before mutation.
+- **Provider triage** binds the selected account and repository to bounded Issue and pull-request
+  summaries for GitHub, GitLab, or Bitbucket. It exposes safe provider links and explicit partial,
+  capped, unsupported, and error states; Bitbucket Issues are explicitly unsupported.
 
-![Native pull-request creation success with wrapped content](Images/material-create-pull-request.png)
+![Named Repository Tools administration hub](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-repository-tools.png)
 
-### Inspect effective branch rules
+![Account- and repository-bound provider triage with bounded results](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-provider-triage.png)
 
-Open **Repository → Inspect branch rules…**. The non-modal sheet combines classic protection and
-rulesets for the checked-out branch into plain-language sections for reviews, checks, deployments,
-merge queue, verified signatures, linear history, update/delete/force policy, bypass context, and
-source rulesets. Use **Refresh** to load the same exact branch again.
+### Branch, worktree, stash, remote, and conflict controls
 
-If no matching account is signed in, **Open account settings** is shown. If more than one account
-matches a legacy repository, **Open repository settings** opens the real repository-account picker;
-saving one records its stable `endpoint#id` identity. Unknown or partial policy evidence is stated
-instead of guessed.
+- Use a branch context menu to **pin**, **hide**, or **solo** a branch; the filtered-state controls
+  make restoring hidden branches explicit. Merge previews show exact paths from `merge-tree` before
+  the worktree is changed.
+- The Worktrees view supports reviewed add, lock/unlock, move, rename, repair, remove, and prune
+  operations, while preserving the existing open-in-new-window workflow.
+- The repository-wide Stash Manager can create, inspect, apply, pop, rename, branch from, or delete
+  the exact selected stash and keeps partial-success details visible.
+- **Repository settings → Remote** manages every named remote through reviewed add, rename, URL/
+  push-URL update, default selection, and guarded removal operations.
 
-![Effective branch rules with long checks and policy details wrapped](Images/material-effective-branch-rules.png)
+![Repository-wide stash manager with an exact selected entry](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-stash-manager.png)
+
+![Reviewed named-remote administration](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-remote-manager.png)
+
+### GitHub lifecycle workspaces
+
+- Pull-request creation loads repository templates and available reviewers, assignees, and labels.
+  The lifecycle dialog then inspects exact details, updates metadata, submits a review, closes or
+  reopens, and merges only the reviewed pull request and head state.
+- The Actions view pages artifacts beyond the first result set, downloads through bounded
+  credential-stripping redirects, records a local digest and attestation-presence context, and
+  shows the effective rules for the current branch.
+- **Releases** pages repository releases and assets, reviews create/update/delete operations, and
+  uses bounded cancelable upload/download transfers that present filenames rather than local paths.
+- **Issues** supports bounded browse/search/filter/sort/pagination, exact detail and comments,
+  metadata edits, new comments, and close/reopen operations tied to the reviewed issue snapshot.
+
+![Native pull-request creation with bounded metadata](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-native-pull-request.png)
+
+![Bounded Actions artifact download with a locally computed digest](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-actions-artifact-download.png)
+
+![Repository-bound Releases and assets workspace](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-github-releases.png)
+
+![Issue detail, comments, and reviewed lifecycle controls](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-github-issues.png)
 
 ---
 
@@ -298,7 +353,7 @@ keep local app events separate from GitHub inbox items:
 The account, filters, and empty state are part of the guided inbox workflow rather than a `gh`
 command or GitHub API search screen.
 
-![GitHub notification view with the no-signed-in-account state](Images/material-github-notifications.png)
+![GitHub notification view with the no-signed-in-account state](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-github-notifications.png)
 
 ---
 
@@ -306,22 +361,17 @@ command or GitHub API search screen.
 
 The **Actions** panel brings CI into the app:
 
-- **Workflow runs** for the current repository, newest first. When more are available, choose
-  **Load more runs**; already loaded pages remain visible across background polling and **Refresh**.
+- **Workflow runs** for the current repository, newest first.
 - **Filters** by **workflow**, **status**, **branch**, and **event**.
 - **Re-run** a whole run or **re-run only the failed jobs**.
 - Drill into a run to see its **jobs and steps**, and open the **in-app log viewer** to read output
   without leaving Desktop Material. Search the loaded log to isolate a command, warning, or error.
+- Page through the run's **artifacts**, review size/expiry/attestation-presence context, and download
+  an exact artifact through the bounded transfer path with a local digest.
+- Inspect the **effective branch rules** applied to the current branch, including partial or
+  unavailable provider states without treating them as an empty rule set.
 - Trigger manual workflows with the **`workflow_dispatch` dialog** — pick the workflow, ref, and
   inputs, and dispatch.
-- Select a run artifact to review its name, size, creation/expiry, workflow source, and GitHub digest.
-  Choose **Load more artifacts** to append the next bounded page. A failed later page keeps the
-  cards you already loaded and lets you retry that same page.
-  **Download archive** opens the native save picker; after transfer, Desktop computes SHA-256 locally,
-  reports whether it matches, and offers **Show in folder**.
-- **Check attestations** reports whether an attestation record is present. Presence is not presented as
-  cryptographic verification: signer, signature, timestamp, source identity, and policy still need a
-  future verification function.
 
 Job-log downloads follow GitHub's signed redirect automatically. Desktop Material's main-process
 request filter tracks the original request and removes authentication, authorization, and cookie
@@ -329,17 +379,6 @@ headers before any cross-origin hop. Download errors also omit signed URLs and q
 live Windows x64 proof below shows the resulting searchable, collapsible log viewer.
 
 ![Windows x64 GitHub Actions job log loaded securely in the searchable in-app viewer](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-actions-job-log.png)
-
-![Actions artifact with digest match and attestation-presence context](Images/material-actions-artifacts.png)
-
-![Actions workflow-run pagination with 51 filtered runs retained after Refresh](Images/material-actions-pagination.png)
-
-![Actions artifact page two with a deliberately long wrapping sentinel name](Images/material-actions-artifact-page-two.png)
-
-The production gate exercised 50→51 filtered runs and 30→31 artifacts at the supported minimum
-window and at a requested 200% scale with auto-fit. Document and body widths matched, and the
-measured Actions surfaces had no clipping, overlap, outside controls, or page-level sideways
-scrolling. These are named app controls; there is no `gh` command, API-path, or GraphQL editor.
 
 ---
 
@@ -351,9 +390,8 @@ Desktop Material scales its whole interface independently of the OS:
 - Or choose **auto-fit to window**, which picks a scale that fits the current window size.
 - Auto-fit treats your slider value as the requested maximum. If the window is too small, it caps
   the effective scale instead of multiplying the requested scale again. At the supported minimum
-  window size, 200% auto-fits below that maximum so the title bar, navigation rail, Appearance
-  cards, value, and footer remain visible without horizontal clipping. The latest P0 gate measured
-  94%; the older screenshot below records a 96% viewport.
+  window size, 200% auto-fits to 96% so the title bar, navigation rail, Appearance cards, value,
+  and footer remain visible without horizontal clipping.
 
 Combined with the animated light/dark theme, this lets you tune the workspace for a laptop panel, a
 4K monitor, or a shared screen without touching system display settings.
@@ -411,8 +449,9 @@ all stash entries instead of treating only the newest one as available:
 
 1. Expand **Stashes** in Changes and select an entry by its label.
 2. Inspect that stash's file list and individual diffs before acting.
-3. Choose **Restore** to pop the selected entry back into the worktree, or use its context menu to
-   discard that exact stash after confirmation.
+3. Choose apply or pop for the exact entry, or review rename, create-branch, and delete actions.
+4. If Git completes only part of an operation, keep the reported state visible and inspect the
+   repository before retrying instead of assuming an all-or-nothing result.
 
 Switching branches can still offer to stash local work, and the resulting entry appears in the same
 list.
@@ -428,8 +467,11 @@ list.
   remote. A repository-bound identity is preferred within the otherwise stable account order.
 - Pin important repositories from their context menu, hide the automatically maintained Recent
   group if desired, and use grouping to keep large repository lists manageable.
-- Use branch presets/default-branch controls when creating or switching branches.
+- Use branch presets/default-branch controls when creating or switching branches; pin, hide, solo,
+  and restore branch visibility from branch context and filtered-state controls.
 - Set a repository-specific external editor when the global editor is not appropriate.
+- Manage every named remote in **Repository settings → Remote**, and administer add/move/rename/
+  lock/repair/remove/prune worktree operations from the Worktrees view.
 - Use the `.gitignore` manager and one-click Build & Run for project-aware cleanup and execution.
 
 SSH and non-authentication failures never start account fallback. The selected stable account key
