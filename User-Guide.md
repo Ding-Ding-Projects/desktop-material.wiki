@@ -6,19 +6,21 @@ focuses on what Desktop Material adds on top.
 
 **Feature guide**
 
-The original M0–M18 baseline is published on `main`. The guided M19 functions in this guide are
-implementation-complete in the current integration tree; final production/off-screen acceptance,
-`main` promotion, and public evidence remain pending.
+The complete M0–M19 roadmap is published on `main`. This guide also covers the current maintenance
+release: adaptive appearance and Material entry surfaces, guarded tab management, workflow-run
+cancellation, reviewed rebase, repository-account propagation, bounded OAuth scopes, and compact
+surface corrections. Exact build, off-screen UI, publication, and cleanup receipts are recorded in
+the repository's `HANDOFF.md` only as each release is verified.
 
 - [The shell](#the-shell)
+- [Material first run](#material-first-run)
 - [Signing in](#signing-in)
 - [Repository tabs](#repository-tabs)
+- [Appearance customization](#appearance-customization)
 - [Settings history](#settings-history)
 - [Non-modal dialogs](#non-modal-dialogs)
 - [Multi-clone](#multi-clone)
-- [Clone account fallback](#clone-account-fallback)
-- [Guided Git, GitHub, and provider functions](#guided-git-github-and-provider-functions)
-- [Guided Feature Gallery](Feature-Gallery)
+- [Guided Git and GitHub functions](#guided-git-and-github-functions)
 - [One-click commit & push](#one-click-commit--push)
 - [Notification centre](#notification-centre)
 - [GitHub Actions panel](#github-actions-panel)
@@ -39,8 +41,10 @@ every day is made of a few pieces:
 
 - **A left icon navigation rail** with entries for **Changes** (with a count badge), **History**,
   **Branches**, **Settings**, and your **account avatar** at the bottom.
-- **A floating pill toolbar** across the top carrying a **repository chip** and a **branch chip**,
-  plus a **sync pill** that shows an ahead badge when you have commits to push.
+- **A floating pill toolbar** across the top carrying repository, worktree, branch, and sync
+  controls. When the measured width gets tight, **Build & Run** moves into the keyboard-accessible
+  **More toolbar actions** surface first, then **Commit & Push** follows. Widening the window
+  restores each action automatically before its label can clip.
 - **Browser-like repository tabs** (see [Repository tabs](#repository-tabs)) above the workspace.
 - **Floating, radius-24 workspace cards** for Changes, the diff, History, and the empty/welcome
   states, with tri-state selection checkboxes, tonal status chips, token-based diff colors, and an
@@ -49,6 +53,20 @@ every day is made of a few pieces:
 The whole shell has an **animated light/dark theme**. Everything below tells you how to drive it.
 
 ![Desktop Material Changes view with the MD3 shell](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-workspace-changes.png)
+
+![Narrow toolbar with Build and Run and Commit and Push available from More without clipping](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-toolbar-overflow.png)
+
+---
+
+## Material first run
+
+The welcome page is a Material task surface rather than a separate stock onboarding skin. It keeps
+the **Sign in with GitHub.com**, **GitHub Enterprise**, and **Continue without signing in** routes in
+one focused card, preserves keyboard focus and sign-in progress, and explains that repositories stay
+local to the device. A tonal preview introduces the repository-focused workspace; at compact window
+sizes the preview steps away so the setup task remains unclipped.
+
+![Material first-run welcome with a focused setup card and tonal workspace preview](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-welcome.png)
 
 ---
 
@@ -67,6 +85,11 @@ GitHub.com accounts, or a work and a personal GitHub Enterprise identity side by
 
 Each account keeps its **own tabs, repositories, and settings**. Switching the active account
 switches the whole workspace to that identity's context.
+
+GitHub browser sign-in requests only the feature scopes used by Desktop Material: repository/user
+access, workflow-file updates, notifications, and read-only organization membership. It does not
+request unrelated repository deletion, administrative key, package, codespace, audit, or gist
+scope families.
 
 ### Add a self-hosted GitLab account
 
@@ -93,6 +116,19 @@ organization fails to load, the view reports that error without hiding the repos
 available. The publish dialog uses the same organization list, so choose the owner before creating
 the remote repository.
 
+### Assign an account to a repository
+
+Repository-bound provider features use **Repository settings → Repository account** as their one
+source of truth. If Provider Triage opens while the repository is unassigned, Desktop Material
+automatically uses the account only when exactly one signed-in identity matches the provider and
+endpoint. With multiple matches, choose a labelled account and select **Use this account**; this
+prevents cross-account API calls. With no match, use **Sign in** or **Manage accounts**.
+
+If the saved account has been signed out, lost permission, or needs organization SSO, the tool asks
+you to re-authenticate or authorize SSO instead of claiming the repository is unassigned. Changing
+the account in Repository Settings propagates to Provider Triage immediately; an existing valid
+explicit binding is never silently replaced.
+
 ---
 
 ## Repository tabs
@@ -114,22 +150,95 @@ rename is local to the tab and does not touch the repository name on disk or on 
 
 ### Style a tab's title
 
-Open a tab's context menu → **Text style** to open the styling popover (see
-`tab-text-style.png`). Per tab you can set:
+Open a tab's context menu → **Text style** to open the styling popover. Per tab
+you can set:
 
 - **Weight** — bold on/off
 - **Italic** and **underline**
 - **Size**
-- **Color**
+- **Text color** — choose from the palette or use a custom color
+- **Background color** — choose independently from the same palette or use a custom color
 - **Font family**
 - **Alignment**
 
-Styling is per tab, so you can make a production repo bold-red and a scratch repo muted-italic to
+The picker keeps a short recent-colors row for reuse. Styling is per tab, so you can give a
+production repository a strong background while leaving a scratch repository muted and italic to
 tell them apart at a glance.
 
 > Tab layout and styling are part of your per-account settings, so every change **auto-commits** to
 > that account's local settings repo. Open **Edit → Settings History…** or press `Ctrl+Alt+Z` if
 > you ever need to inspect, undo, redo, or restore an earlier state.
+
+![Word-style tab appearance editor with typography, alignment, and independent text and background palettes](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-tab-appearance-word.png)
+
+### Close matching tabs safely
+
+The tab-strip menu keeps both directions explicit:
+
+- **Close Tabs Containing…** uses the existing regular-expression workflow to close matching tabs.
+- **Close all tabs except those containing…** keeps tabs whose visible label, repository alias/name,
+  or local path contains a case-insensitive literal query. Review the live kept, closed, and pinned
+  counts plus the bounded preview before confirming. Empty input and a query with zero matches
+  cannot confirm, so this action cannot accidentally become close-all.
+
+Pinned tabs are protected in both bulk-close directions. Unpin one explicitly before including it
+in a bulk close.
+
+### Pin and arrange tabs
+
+Use a tab's context menu to **Pin tab**. The pinned group stays before unpinned tabs. Open
+**Arrange tabs** to:
+
+- drag a tab within its current pin group;
+- use the named **Move left**, **Move right**, **Move first**, and **Move last** keyboard actions;
+- apply one-shot **A to Z**, **Z to A**, **Newest opened**, **Oldest opened**,
+  **Needs attention first**, or **Clean first** ordering.
+
+Each sort is a one-time edit: later repository-status changes do not reshuffle the strip. The saved
+order remains manually editable and restores with the account/window tab state. Pin or unpin a tab
+explicitly before moving it across the group boundary.
+
+![Arrange tabs surface with pinned and manual movement controls plus one-shot label, opened-date, and repository-status sorts](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-tab-arrange.png)
+
+---
+
+## Appearance customization
+
+### App defaults in the active profile
+
+Open **Settings → Appearance**. The callout at the top identifies these controls as app defaults
+for the active profile. All 12 are saved through the profile's local Git-backed settings history:
+
+1. **Accent color** — Blue, Violet, Teal, Green, Amber, or Rose.
+2. **Surface color** — Tonal or Neutral.
+3. **Surface depth** — Standard, Subtle, or Flat.
+4. **Interface font** — Material (Roboto) or the system font.
+5. **Code and diff font** — platform default, Consolas, or SF Mono.
+6. **Animation** — follow the system setting or reduce motion.
+7. **Toolbar labels** — Automatic, Prefer labels, or Icons only.
+8. **Toolbar density** — Comfortable or Compact.
+9. **Repository list density** — Comfortable or Compact.
+10. **Tab density** — Comfortable or Compact.
+11. **Tab width** — Compact, Standard, or Wide.
+12. **Tab close buttons** — On hover, Always, or Active tab only.
+
+Changing profile switches these defaults with the rest of that account's settings. Open
+**Edit → Settings History…** (`Ctrl+Alt+Z`) to inspect, undo, redo, or restore an appearance change
+without rewriting the profile history.
+
+### Repository-local overrides
+
+Open **Repository settings → Appearance** when one project needs a different workspace. The six
+optional overrides are **accent color**, **surface color**, **toolbar labels**, **toolbar density**,
+**tab density**, and **tab width**. Every field starts at **Use app default** and independently
+inherits the active-profile value until changed.
+
+These six values are stored under `desktop-material.appearance` in the repository's local
+`.git/config`. They are not committed and are not shared with collaborators. Interface/code fonts,
+surface depth, motion, repository-list density, and tab close-button behavior intentionally remain
+profile defaults; individual tab text/background styling remains in the profile's tab history.
+
+![Profile-backed Appearance preferences with repository override guidance](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-customization.png)
 
 ---
 
@@ -165,6 +274,10 @@ open as MD3 **side sheets** rather than blocking modals.
 
 ![Preferences as an MD3 dialog](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-settings.png)
 
+![Repository navigation side sheet](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-repositories-sheet.png)
+
+![Branch navigation and status side sheet](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-branches-sheet.png)
+
 ---
 
 # Power workflows
@@ -184,6 +297,12 @@ The multi-clone window clones **many repositories in one pass**.
    - **One-by-one** — clone sequentially (gentler; easier to watch progress and spot failures).
 6. Start the clone. Progress is shown per repository.
 
+![Block-based regex builder with live repository-name testing](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/regex-builder.png)
+
+On a compact or zoomed viewport, the builder stacks its category and building-block areas before
+cards clip. Its body scrolls vertically while the live tester and footer actions remain reachable;
+the dialog does not require page-level horizontal scrolling.
+
 ### Export / import repo lists
 
 - **Export** writes the selected repositories to a list file containing **URLs only** — no tokens,
@@ -193,42 +312,12 @@ The multi-clone window clones **many repositories in one pass**.
 
 ---
 
-## Clone account fallback
-
-When you clone from a hosted repository list, Desktop Material keeps the selected signed-in account
-with the clone request. For a generic HTTPS URL, it prefers the token-bearing signed-in account that
-matches the repository, or the first eligible signed-in account when repository lookup is
-inconclusive. Eligibility always requires the remote's exact HTTPS origin. When an eligible account
-exists, Git receives credentials through the app without opening a manual credential prompt.
-
-If the first attempt ends in HTTPS authentication failure or repository-not-found ambiguity,
-Desktop Material can try the remaining token-bearing accounts for that same origin in stable order.
-SSH failures and non-authentication errors stop immediately. Tokenless accounts are ignored, and a
-selected account that is missing or no longer has credentials cannot silently supply another
-identity inside the credential request. A different-origin submodule keeps its normal credential
-resolution, and its failure cannot unlock account fallback for the repository being cloned.
-
-The account that actually completes the clone is retained with the new repository for later
-operations. Account selection remains inside the app, is removed when the operation ends, and is
-never written to Git child environments or logs.
-
-![Desktop Material workspace after a generic HTTPS repository clone completed through exact-origin signed-in account fallback without displaying a credential prompt](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-clone-account-fallback.png)
-
----
-
-## Guided Git, GitHub, and provider functions
+## Guided Git and GitHub functions
 
 Desktop Material turns useful Git, GitHub CLI, and GitHub API capabilities into **named,
 task-specific workflows**. You choose an action, complete a focused form, review any destructive
 or worktree-changing step, and receive the result in the app. The product UI is not a searchable
 catalogue of raw commands or API endpoints.
-
-The complete guided implementation described here still needs the final exact-tree production and
-off-screen acceptance gate before publication; earlier screenshots prove only the historical trees
-named in their evidence manifests.
-
-The [Guided Feature Gallery](Feature-Gallery) is the synthetic-data visual manifest for the 14
-guided views. Its presence does not pre-claim the remaining publication gates.
 
 ### Shallow clone
 
@@ -242,9 +331,20 @@ Open **File → Clone repository… → URL** when you need only recent history:
 The form explains that it fetches the current branch and recursive submodules. If you need older
 history later, use the named deepen-history action in **Repository tools**.
 
-![Reviewed shallow clone with a bounded commit depth](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-shallow-clone-safe.png)
+![Shallow clone with a commit-depth control](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-shallow-clone.png)
 
-![Deepen-history result without displaying the signed-in account used](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-history-deepen.png)
+### Deepen shallow history
+
+Open the **Tools** rail, find **History depth**, and choose **Check history status**. When Git reports
+a shallow boundary, choose **Review bounded deepen** to fetch a specific number of older commits or
+**Review full history** to remove the boundary deliberately. The review names the selected remote,
+scope, and consequence before the bundled Git runtime starts. Progress is cancellable, and the app
+rechecks the marker when the fetch completes.
+
+The production fixture began with 3 visible commits and finished with all 15; the clean screenshot
+below shows the final state. The raw verification receipt is retained in the P0 run manifest.
+
+![Repository Tools showing full history after a verified deepen](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-history-deepening.png)
 
 ### Sparse checkout
 
@@ -253,74 +353,59 @@ The side panel reports whether sparse checkout is enabled, explains cone mode, a
 repository-relative directory per line. It normalizes slashes and rejects absolute paths,
 traversal, option-like input, control characters, blanks, and duplicates before the review step.
 
-Choose **Review enable** only after the valid-directory count matches your intent. The disabled
-state leaves all working-tree paths eligible to appear locally.
+Choose **Review enable** only after the valid-directory count matches your intent. The verified
+disabled state below leaves all working-tree paths eligible to appear locally.
+
+![Sparse-checkout directory editor in its disabled state](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-sparse-checkout.png)
 
 These forms wrap labels and stack actions as space narrows. Page-level sideways scrolling is not
 part of the workflow; only inherently spatial content such as code, diffs, and logs may scroll
 horizontally when preserving columns is necessary.
 
-![Validated cone-mode sparse-checkout review](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-sparse-checkout-safe.png)
+### Rebase the current branch
 
-### Repository Tools administration
+Open **Branch → Rebase current branch…**, then search for and select the target/base branch. The
+review shows the current→target relationship, ahead/behind context, and a bounded preview of commits
+that would be replayed.
 
-Open **Repository → Repository tools…** for the reviewed administration workspaces:
+Before Git starts, Desktop Material refreshes repository state and blocks unresolved conflicts,
+dirty changes, and another ongoing operation. It also revalidates the exact current and target refs,
+so a stale branch picker cannot launch a different rebase. You can cancel while that preflight is
+running. If Git reports conflicts after start, resolve them through the existing continue/abort
+flow. Protected branches receive explicit guidance, and the app never force-pushes automatically;
+review any later force-with-lease decision separately.
 
-- **Patch series** exports a bounded commit range and imports an inspected series without exposing
-  a free-form shell.
-- **Rewrite local commits** builds an explicit reorder/reword/squash/fixup/drop plan, previews the
-  resulting sequence, and revalidates the reviewed HEAD before starting.
-- **Signing** inspects effective commit/tag signing settings and applies a reviewed configuration;
-  **Git LFS** inspects availability, attributes, tracked patterns, and guarded lifecycle operations.
-- **Guided bisect** reviews exact good/bad commits, resumes an existing session, records good/bad/
-  skip verdicts for the displayed commit, and resets safely when finished.
-- **Repository hooks** reports the effective hooks directory and known client hooks without showing
-  script contents or absolute paths. Create-only and disable/restore actions revalidate the exact
-  reviewed file and configuration before mutation.
-- **Provider triage** binds the selected account and repository to bounded Issue and pull-request
-  summaries for GitHub, GitLab, or Bitbucket. It exposes safe provider links and explicit partial,
-  capped, unsupported, and error states; Bitbucket Issues are explicitly unsupported.
+![Reviewed current-branch rebase showing current to target, ahead and behind counts, and a bounded commit preview](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-rebase-review.png)
 
-![Named Repository Tools administration hub](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-repository-tools.png)
+### Create a pull request
 
-![Account- and repository-bound provider triage with bounded results](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-provider-triage.png)
+Open **Branch → Create pull request** while the head branch is checked out:
 
-### Branch, worktree, stash, remote, and conflict controls
+1. Confirm the exact target repository and signed-in account.
+2. Choose the base branch; the current local branch is the fixed head.
+3. Enter a title and optional Markdown description, and choose whether to create a draft.
+4. Select **Review pull request** and verify repository, account, base/head, title, body, and draft
+   state.
+5. Select **Create pull request**. The success receipt offers **Done** and **Open on GitHub**.
 
-- Use a branch context menu to **pin**, **hide**, or **solo** a branch; the filtered-state controls
-  make restoring hidden branches explicit. Merge previews show exact paths from `merge-tree` before
-  the worktree is changed.
-- The Worktrees view supports reviewed add, lock/unlock, move, rename, repair, remove, and prune
-  operations, while preserving the existing open-in-new-window workflow.
-- The repository-wide Stash Manager can create, inspect, apply, pop, rename, branch from, or delete
-  the exact selected stash and keeps partial-success details visible.
-- **Repository settings → Remote** manages every named remote through reviewed add, rename, URL/
-  push-URL update, default selection, and guarded removal operations.
+The app rejects ambiguous remote syntax and routes account problems to repository settings. The
+workflow does not expose `gh pr create`, editable arguments, or a raw REST request.
 
-![Repository-wide stash manager with an exact selected entry](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-stash-manager.png)
+![Native pull-request creation success with wrapped content](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-create-pull-request.png)
 
-![Reviewed named-remote administration](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-remote-manager.png)
+### Inspect effective branch rules
 
-### GitHub lifecycle workspaces
+Open **Repository → Inspect branch rules…**. The non-modal sheet combines classic protection and
+rulesets for the checked-out branch into plain-language sections for reviews, checks, deployments,
+merge queue, verified signatures, linear history, update/delete/force policy, bypass context, and
+source rulesets. Use **Refresh** to load the same exact branch again.
 
-- Pull-request creation loads repository templates and available reviewers, assignees, and labels.
-  The lifecycle dialog then inspects exact details, updates metadata, submits a review, closes or
-  reopens, and merges only the reviewed pull request and head state.
-- The Actions view pages artifacts beyond the first result set, downloads through bounded
-  credential-stripping redirects, records a local digest and attestation-presence context, and
-  shows the effective rules for the current branch.
-- **Releases** pages repository releases and assets, reviews create/update/delete operations, and
-  uses bounded cancelable upload/download transfers that present filenames rather than local paths.
-- **Issues** supports bounded browse/search/filter/sort/pagination, exact detail and comments,
-  metadata edits, new comments, and close/reopen operations tied to the reviewed issue snapshot.
+If no matching account is signed in, **Open account settings** is shown. If more than one account
+matches a legacy repository, **Open repository settings** opens the real repository-account picker;
+saving one records its stable `endpoint#id` identity. Unknown or partial policy evidence is stated
+instead of guessed.
 
-![Native pull-request creation with bounded metadata](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-native-pull-request.png)
-
-![Bounded Actions artifact download with a locally computed digest](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-actions-artifact-download.png)
-
-![Repository-bound Releases and assets workspace](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-github-releases.png)
-
-![Issue detail, comments, and reviewed lifecycle controls](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-github-issues.png)
+![Effective branch rules with long checks and policy details wrapped](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-effective-branch-rules.png)
 
 ---
 
@@ -361,10 +446,16 @@ command or GitHub API search screen.
 
 The **Actions** panel brings CI into the app:
 
-- **Workflow runs** for the current repository, newest first. Choose **Load more runs** for the next
-  bounded page; loaded pages remain visible across background polling and **Refresh**.
+- **Workflow runs** for the current repository, newest first. When more are available, choose
+  **Load more runs**; already loaded pages remain visible across background polling and **Refresh**.
 - **Filters** by **workflow**, **status**, **branch**, and **event**.
 - **Re-run** a whole run or **re-run only the failed jobs**.
+- For a run that is queued, running, waiting, or pending, choose **Cancel run**. The Material review
+  names the workflow and run number plus its branch/ref, actor, and commit when GitHub supplied
+  them. Desktop Material revalidates the selected repository/account/run and live cancellable state
+  immediately before one normal cancel request, disables duplicate submission, and refreshes until
+  GitHub reports cancelled or another terminal state. Authentication/SSO and stale/conflict errors
+  keep specific recovery guidance visible; force-cancel is not the primary action.
 - Drill into a run, choose the **current or a historical attempt**, and use **Load more jobs** to
   append the next bounded 50-job page. A failed later page keeps the jobs already loaded and offers
   the same named retry. Every loaded job retains its exact **View logs** and **Re-run job** actions.
@@ -375,24 +466,44 @@ The **Actions** panel brings CI into the app:
   approve/reject intent, and confirm. Locked environments keep their explanation visible.
 - When GitHub marks a first-time fork run as eligible, use the separate **Approve fork run**
   confirmation. It is never inferred from a deployment decision.
-- Page through the run's **artifacts**, review size/expiry/attestation-presence context, and download
-  an exact artifact through the bounded transfer path with a local digest.
-- Inspect the **effective branch rules** applied to the current branch, including partial or
-  unavailable provider states without treating them as an empty rule set.
 - Trigger manual workflows with the **`workflow_dispatch` dialog** — pick the workflow, ref, and
   inputs, and dispatch.
+- Select a run artifact to review its name, size, creation/expiry, workflow source, and GitHub digest.
+  Choose **Load more artifacts** to append the next bounded page. A failed later page keeps the
+  cards you already loaded and lets you retry that same page.
+  **Download archive** opens the native save picker; after transfer, Desktop computes SHA-256 locally,
+  reports whether it matches, and offers **Show in folder**.
+- **Check attestations** reports whether an attestation record is present. Presence is not presented as
+  cryptographic verification: signer, signature, timestamp, source identity, and policy still need a
+  future verification function.
 
-![Attempt-aware Actions job pagination with an exact recovered page-two job](Images/material-actions-jobs-pagination.png)
+![Material workflow-run cancellation review naming the exact run, ref, actor, and commit](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-actions-cancel.png)
 
-![Pending Actions deployment environments with wrapped reviewer and protection details](Images/material-actions-pending-deployments.png)
+![Actions artifact with digest match and attestation-presence context](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-actions-artifacts.png)
 
-The production gates exercised current and historical 50→51 job pages, including a deliberate
-later-page 503→200 retry. Exact job log/re-run, deployment review, and fork approval mutations ran
-only against the isolated provider. At regular and short windows plus a requested 200% base with
-auto-fit, document and body widths matched and the measured Actions surfaces had no clipping,
-overlap, outside controls, oversized text, or page-level sideways scrolling. Modal focus and scrim
-ownership were also contained. These are named app controls; there is no `gh` command, API-path, or
-GraphQL editor.
+![Actions cache manager with usage totals, refs, wrapped keys, and delete controls](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-actions-cache-manager.png)
+
+![Headless Actions run pagination with the page-two sentinel retained](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-actions-pagination-headless.png)
+
+![Headless Actions artifact inventory with bounded pagination](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-actions-artifacts-headless.png)
+
+![Headless Actions sentinel evidence with wrapped content and no clipping](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-actions-sentinel-headless.png)
+
+![Actions workflow-run pagination with 51 filtered runs retained after Refresh](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-actions-pagination.png)
+
+![Actions artifact page two with a deliberately long wrapping sentinel name](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-actions-artifact-page-two.png)
+
+![Attempt-aware Actions job pagination with an exact recovered page-two job](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-actions-jobs-pagination.png)
+
+![Pending Actions deployment environments with long reviewer and protection details](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-actions-pending-deployments.png)
+
+The historical M0–M19 production gates exercised 50→51 filtered runs, 30→31 artifacts, and current/historical 50→51
+job pages, including a deliberate later-page 503→200 retry. Exact job log/re-run, deployment review,
+and fork approval mutations ran only against the isolated provider. At regular and short windows
+plus a requested 200% base with auto-fit, document and body widths matched and the measured Actions
+surfaces had no clipping, overlap, outside controls, oversized text, or page-level sideways
+scrolling. Modal focus and scrim ownership were also contained. These are named app controls; there
+is no `gh` command, API-path, or GraphQL editor.
 
 Job-log downloads follow GitHub's signed redirect automatically. Desktop Material's main-process
 request filter tracks the original request and removes authentication, authorization, and cookie
@@ -411,19 +522,28 @@ Desktop Material scales its whole interface independently of the OS:
 - Or choose **auto-fit to window**, which picks a scale that fits the current window size.
 - Auto-fit treats your slider value as the requested maximum. If the window is too small, it caps
   the effective scale instead of multiplying the requested scale again. At the supported minimum
-  window size, 200% auto-fits to 96% so the title bar, navigation rail, Appearance cards, value,
-  and footer remain visible without horizontal clipping.
+  window size, 200% auto-fits below that maximum so the title bar, navigation rail, Appearance
+  cards, value, and footer remain visible without horizontal clipping. The latest P0 gate measured
+  94%; the older screenshot below records a 96% viewport.
 
 Combined with the animated light/dark theme, this lets you tune the workspace for a laptop panel, a
 4K monitor, or a shared screen without touching system display settings.
 
-The 1450×997 responsive regression check keeps the toolbar and complete Changes card inside the
-viewport—including filter, changed-file, summary, description, settings, and commit controls—with
-no page-level horizontal overflow.
+The responsive toolbar gate measures the space its controls actually need. As the window narrows,
+**Build & Run** enters **More toolbar actions** first and **Commit & Push** enters next; the
+repository, worktree, branch, and sync controls remain available in the app bar. Opening More keeps
+the moved actions keyboard reachable. After the surface closes and the window widens, Commit & Push
+and then Build & Run return to their original positions, with no page-level horizontal overflow.
+
+The Pages gallery also has a dedicated accessibility/clipping check at 960×660 and 390×844. It
+passes with zero axe violations, matching document/body widths, and no horizontally outside
+elements.
 
 ![Requested 200 percent UI scale auto-fitted to 96 percent at the minimum window size](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-scale-200-autofit.png)
 
 ![Responsive regression proof at 1450 by 997 with toolbar and Changes controls fully contained and no horizontal overflow](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-responsive-overflow-fixed.png)
+
+![Measured narrow toolbar with its complete More actions surface](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-toolbar-overflow.png)
 
 ---
 
@@ -477,6 +597,8 @@ all stash entries instead of treating only the newest one as available:
 Switching branches can still offer to stash local work, and the resulting entry appears in the same
 list.
 
+![Repository-wide stash manager with an exact selected entry](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-stash-manager.png)
+
 ---
 
 ## Repository power tools
@@ -492,8 +614,13 @@ list.
   and restore branch visibility from branch context and filtered-state controls.
 - Set a repository-specific external editor when the global editor is not appropriate.
 - Manage every named remote in **Repository settings → Remote**, and administer add/move/rename/
-  lock/repair/remove/prune worktree operations from the Worktrees view.
-- Use the `.gitignore` manager and one-click Build & Run for project-aware cleanup and execution.
+  lock/repair/remove/prune worktree operations from the Worktrees view. Remote names and URLs wrap
+  only when genuinely long; before a field/control column becomes unreadable, each row changes to a
+  single-column layout with fetch/push controls and actions in keyboard order.
+- Use the `.gitignore` manager and one-click Build & Run for project-aware cleanup and execution. Build & Run discovers common nested projects across Node, Deno, Rust, Go, .NET, Python, JVM, PHP, Ruby, Swift, Dart/Flutter, Elixir, Scala, Haskell, Zig, Make, and CMake; choose a profile by its displayed project folder when several projects share a language or toolchain.
+
+At compact heights, the Repository Tools workspace itself scrolls vertically so the Diagnostics
+section, results, and later actions remain reachable without a horizontal page scrollbar.
 
 SSH and non-authentication failures never start account fallback. The selected stable account key
 stays in the app's internal trampoline map; its selector field is removed from the Git options
@@ -503,6 +630,12 @@ account resolution. Successful fallback uses the neutral result **Pull completed
 signed-in account.**
 
 ![Pull all completing with another signed-in account without exposing its identity](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-pull-all-account-fallback.png)
+
+![Named Repository Tools administration hub](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-repository-tools.png)
+
+![Reviewed named-remote administration](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-remote-manager.png)
+
+![Reviewed gitignore template catalogue](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-gitignore-manager.png)
 
 ---
 

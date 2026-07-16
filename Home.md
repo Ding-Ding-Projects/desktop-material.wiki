@@ -9,17 +9,17 @@ workflow intact underneath.
 On top of that shell, Desktop Material ships multi-provider accounts and organizations, automation,
 GitHub Actions and logs, agent access, searchable graph History, multiple stashes, pull-all,
 multi-window workflows, per-account repository tabs, Git-backed settings and notifications, and a
-non-modal dialog framework. The current integration tree also contains the complete guided
-P0/P1/P2/Later Git, GitHub, and provider parity wave described below.
+non-modal dialog framework. Its Material first-run experience, adaptive toolbar, and layered
+appearance controls let the workspace respond to both the active profile and the selected
+repository. The completed parity roadmap turns audited Git, `gh`, REST, and GraphQL capabilities
+into named app functions rather than a searchable command or endpoint catalogue.
 
-> **Status:** Desktop Material is in **active development**. Preview builds are published from the
-> project's [GitHub Releases](https://github.com/codingmachineedge/desktop-material/releases).
-> Feature-parity references come from [desktop-plus](https://github.com/severity1/desktop-plus)
-> (MIT).
->
-> The guided M19 source implementation is complete, but this documentation does not pre-claim its
-> final production/off-screen acceptance, `main` promotion, CI, Pages/wiki, installer/release, or
-> cleanup evidence. Follow the repository's PLAN and HANDOFF for that closing gate.
+> **Status:** Desktop Material is in **active development**, with the complete M0–M19 roadmap and
+> the verified post-M19 adaptive customization maintenance release published on `main`. Its exact
+> production build, off-screen interaction review, compact/zoomed geometry checks, and inspected
+> screenshot evidence are recorded alongside the implementation ledger and historical receipts in
+> [`PLAN.md`](https://github.com/codingmachineedge/desktop-material/blob/main/PLAN.md)
+> and [`HANDOFF.md`](https://github.com/codingmachineedge/desktop-material/blob/main/HANDOFF.md).
 
 ![Desktop Material Changes view with the MD3 shell](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-workspace-changes.png)
 
@@ -29,35 +29,68 @@ P0/P1/P2/Later Git, GitHub, and provider parity wave described below.
 
 | Page | What it covers |
 | --- | --- |
-| [User Guide](User-Guide) | Task-oriented walkthrough for accounts, guided Git/GitHub/provider functions, organizations, tabs, automation, Actions, History, stashes, pull-all, multi-window, and the MD3 shell. |
-| [Guided Feature Gallery](Feature-Gallery) | Synthetic-data visual manifest for clone, pull-all, deepen, sparse checkout, repository administration, GitHub lifecycle, and provider triage. |
+| [User Guide](User-Guide) | Task-oriented walkthrough for the Material welcome, appearance scopes, adaptive toolbar, accounts, guided Git/GitHub functions, organizations, tabs, automation, Actions, History, stashes, pull-all, multi-window, and the MD3 shell. |
 | [Automation](Automation) | Scheduled commit & push and pull, layered overrides, safety guards, and merge-all branches/worktrees. |
 | [Regex Guide](Regex-Guide) | Filter chips, substring/regex modes, the regex builder, and the search surfaces that use them. |
 | [Developer Guide](Developer-Guide) | Architecture for contributors — Electron windows, store/dispatcher flow, dugite, profile repos, agent server, CLI routing, and SCSS tokens. |
 | [Agent API](Agent-API) | Shipped MCP, local REST, stdio proxy, and CLI access for safe AI-agent control. |
-| [Living parity roadmap](https://github.com/codingmachineedge/desktop-material/blob/mega-feature-update/README.md#roadmaps) | Current named-function delivery waves, production UI gates, and the no-raw-command/API-browser product contract. |
+| [Living parity roadmap](https://github.com/codingmachineedge/desktop-material/blob/main/ROADMAP.md) | Completed named-function delivery waves, current maintenance, and production acceptance gates. |
 
 ---
 
-## Product capabilities
+## Available product scope
+
+The M0–M19 portions below have their existing production receipts. Post-M19
+maintenance extensions are described separately and do not borrow those older
+receipts as acceptance evidence.
 
 - **Material Design 3 Expressive shell** with animated light/dark theming and M3 color tokens: an
   app bar with an inline pill menu, a left icon navigation rail (Changes with a badge, History,
   Branches, Settings, account avatar), a floating pill toolbar with repository and branch chips and
   a sync pill, and floating radius-24 workspace cards with tri-state checkboxes, tonal status chips,
-  token-based diff colors, and an inverse-surface undo banner.
+  token-based diff colors, and an inverse-surface undo banner. When space tightens, **Build & Run**
+  moves into **More** first and **Commit & Push** follows; widening restores both actions before
+  their labels can clip.
 - **Browser-like repository tabs** — per-account and bound to repos, with inline rename and
-  per-tab title styling (bold/italic/underline, size, color, font family, alignment).
+  per-tab title styling (bold/italic/underline, size, font family, alignment, and separate text and
+  background palettes or custom colors) in a Word-style editing surface.
 - **Multi-account** — multiple identities per host; each account carries its own tabs, repos, and
   settings. GitHub organizations expose their complete repository lists and can be selected when
   publishing. GitLab endpoints use PAT authentication and Bitbucket uses app passwords; both
   providers can browse and clone repositories without exposing credentials to the renderer or
   agent API.
-- **Per-account settings in a local git repo** — every settings or tabs change auto-commits. Open
+- **Per-account settings in a local git repo** — every settings or tabs change, including the
+  versioned appearance defaults, auto-commits. Open
   **Edit → Settings History…** (`Ctrl+Alt+Z`) for a non-modal timeline with lazy diffs, undo, redo,
   and restore; each history action appends an audit commit.
 
 ![Live Settings history side sheet](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/settings-history-manager.png)
+
+### Appearance, onboarding, and adaptive layout
+
+Open **Settings → Appearance** to set the 12 app defaults carried by the active profile: **accent
+palette**, **surface palette**, **surface depth**, **interface font**, **code and diff font**,
+**motion**, **toolbar labels**, **toolbar density**, **repository-list density**, **tab density**,
+**tab width**, and **tab close-button visibility**. They are captured in that profile's local Git
+history, so switching profiles switches the appearance context and Settings History can audit or
+restore it.
+
+For a project-specific workspace, open **Repository settings → Appearance**. Its six optional
+overrides are **accent palette**, **surface palette**, **toolbar labels**, **toolbar density**, **tab
+density**, and **tab width**. Each unset field inherits the active-profile default. The overrides
+live in the repository's local `.git/config`; they are not committed or shared with collaborators.
+Per-tab text and background palettes, custom colors, and recent colors remain profile tab data
+rather than repository overrides.
+
+The first-run page uses the same Material type, color, shape, elevation, and responsive rules as the
+main shell. GitHub.com, Enterprise, and continue-locally routes stay inside one focused task card;
+the tonal workspace preview hides when a compact window needs the space.
+
+![Material first-run welcome with a focused setup card and tonal workspace preview](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-welcome.png)
+
+![Profile-backed Appearance preferences with repository override guidance](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-customization.png)
+
+![Measured narrow toolbar with Build and Run and Commit and Push in the More actions surface](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-toolbar-overflow.png)
 
 - **Non-modal dialogs** that float without blocking the app, drag by their headers, cascade, and
   come to front on focus. Preferences is an MD3 940×660 dialog with a left rail, an Active chip, and
@@ -68,25 +101,97 @@ P0/P1/P2/Later Git, GitHub, and provider parity wave described below.
 - **Automation** — schedule guarded commit-and-push and pull at the global level, override either
   setting per account or repository, run commit-and-push immediately, and merge all branches or
   worktrees with per-target progress and Copilot-assisted conflict handling.
-- **GitHub Actions** — filter and retain run pages; re-run a complete run or failed jobs; switch
-  current or historical attempts; load bounded job pages; open or re-run the exact loaded job;
-  review pending environments and history; approve or reject eligible deployments; separately
-  approve an eligible fork run; dispatch a workflow; and page/download artifacts with local digest
-  and explicit attestation-presence context.
+- **GitHub Actions** — filter runs by workflow, branch, event, or status; load later run pages while
+  preserving them across polling/Refresh; re-run a complete run or failed jobs; switch current or
+  historical attempts; load bounded job pages; search exact job logs; review pending environments;
+  approve or reject eligible deployments; approve an eligible fork run; dispatch a workflow; and
+  load later artifact pages before a native download with local digest comparison and explicit
+  attestation-presence context.
 - **Agent access** — opt in from Settings to start a token-gated MCP/REST server on a random
   loopback-only port. A stdio proxy and command-line client expose the same bounded commands for
   repositories, tabs, Git operations, automation, and workflow dispatch.
 
-The production-verified run inspector loaded current and historical 50→51 job pages, retained page
-one through a deliberate page-two 503→200 retry, and exercised exact job-log, re-run, deployment,
-and fork-approval functions only against an isolated provider. Regular, short, and requested
-200%-base states had matching document/body widths with no measured clipping, overlap, outside
-controls, oversized text, or page-level sideways scrolling. Modal focus and scrim ownership were
-contained.
+### Verified adaptive customization maintenance release
 
-![Attempt-aware Actions job pagination with a recovered page-two job](Images/material-actions-jobs-pagination.png)
+- **Guarded tab close and arrangement** — preserve the original regex **Close Tabs Containing…**
+  action and add a case-insensitive literal **Close all tabs except those containing…** review with
+  live kept/closed/protected counts, a bounded preview, and empty/zero-match protection. Pinned tabs
+  form a protected leading group; drag, keyboard moves, and stable one-shot label/opened/status
+  sorts persist the resulting order without continuously reacting to later status changes.
+- **Actions cancellation** — show **Cancel run** only for queued, running, waiting, or pending runs;
+  name the exact workflow/run and available ref/actor/commit context; revalidate repository,
+  account, run, and live status before one normal cancellation request; suppress duplicates; then
+  refresh until a terminal state with explicit authentication, SSO, or conflict recovery.
+- **Reviewed rebase** — search a target branch, review current→target with ahead/behind state and a
+  bounded replay preview, and run only after fresh dirty/conflict/operation and exact-ref checks.
+  Cancellation remains available before mutation, conflicts reuse continue/abort, and Desktop
+  Material never force-pushes automatically.
+- **Repository account propagation** — Provider Triage reads the exact account saved in Repository
+  Settings and reacts immediately when that binding changes. One usable exact provider/endpoint
+  match may bind an unassigned repository; multiple matches require **Use this account**; signed-out,
+  stale, permission, and organization-SSO states route to recovery without silently replacing a
+  valid explicit binding.
+- **Bounded GitHub sign-in scopes** — request `repo`, `user`, `workflow`, `notifications`, and
+  `read:org` for implemented repository, workflow-file, inbox, and read-only organization features,
+  while excluding unrelated destructive and administrative scope families.
+- **Compact responsive corrections** — Repository Tools scrolls to its diagnostics/results at short
+  heights; Remote Manager protects readable name/URL/control widths before stacking; Regex Builder
+  reflows its category/token grid and scrolls its body while keeping the tester and footer
+  reachable, without page-level horizontal clipping.
 
-![Pending Actions deployment environments with wrapped reviewer and protection details](Images/material-actions-pending-deployments.png)
+![Word-style tab appearance editor with typography, alignment, and independent text and background palettes](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-tab-appearance-word.png)
+
+![Arrange tabs surface with pinned and manual movement controls plus one-shot sorts](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-tab-arrange.png)
+
+![Material workflow-run cancellation review naming the exact run, ref, actor, and commit](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-actions-cancel.png)
+
+![Reviewed current-branch rebase with ahead and behind counts and a bounded commit preview](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-rebase-review.png)
+
+### Production-verified M0–M19 native Git and GitHub functions
+
+- **Deepen shallow history** — Repository Tools detects the shallow boundary, reviews a bounded or
+  complete deepen, runs the bundled Git recipe, and rechecks the repository state. The production
+  fixture expanded from 3 visible commits to all 15.
+- **Create a pull request** — choose the exact repository, account, base, and current head; compose
+  the title and Markdown body; choose draft state; review; and submit without a raw command or API
+  editor.
+- **Actions artifacts** — select a workflow run and artifact, review size/expiry/source context,
+  save through the native file picker, compare the downloaded SHA-256 with GitHub's digest, reveal
+  the file, and distinguish attestation presence from cryptographic verification.
+- **Actions pagination** — use purpose-built **Load more runs** and **Load more artifacts** controls.
+  Provider-side filters, exact-account routing, cancellation, retained-page retry, and shifted-page
+  de-duplication stay behind the workflow; no command, REST path, or GraphQL editor is exposed.
+- **Actions run inspector** — choose the latest or a historical attempt, load 50-job pages through a
+  named retry, open or re-run the exact loaded job, inspect pending environments and review history,
+  submit a bounded deployment decision, and confirm eligible fork approval. Locked environments
+  explain why they cannot be selected instead of exposing an API mutation editor.
+- **Effective branch rules** — inspect reviews, checks, deployments, merge queue, signatures,
+  history, update/delete/force policy, bypass context, and source rulesets. Signed-out and ambiguous
+  repository-account states route to the relevant settings screen.
+
+![Final full-history state after a verified deepen](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-history-deepening.png)
+
+![Native pull-request creation success](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-create-pull-request.png)
+
+![Actions artifact download and digest evidence](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-actions-artifacts.png)
+
+![Actions cache manager with usage totals, refs, wrapped keys, and delete controls](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-actions-cache-manager.png)
+
+![Headless Actions run pagination with the page-two sentinel retained](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-actions-pagination-headless.png)
+
+![Headless Actions artifact inventory with bounded pagination](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-actions-artifacts-headless.png)
+
+![Headless Actions sentinel evidence with wrapped content and no clipping](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-actions-sentinel-headless.png)
+
+![Actions run page two retained after Refresh](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-actions-pagination.png)
+
+![Actions artifact page-two sentinel with wrapped text](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-actions-artifact-page-two.png)
+
+![Attempt-aware Actions job pagination with the recovered page-two job selected](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-actions-jobs-pagination.png)
+
+![Pending Actions deployment environments with long reviewer and protection details](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-actions-pending-deployments.png)
+
+![Effective branch rules inspector](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-effective-branch-rules.png)
 
 ![Automation preferences with global and account overrides](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-automation.png)
 
@@ -108,36 +213,14 @@ contained.
 - **Notification centre** — a Git-backed Local view plus an account-aware GitHub inbox with
   All/Unread and participating-only filters, including a complete no-signed-in-account state.
 - **Clipping-safe scaling** — choose 50–200% UI scaling; auto-fit caps the effective scale when a
-  small window cannot contain the requested size. The latest Actions gate kept a requested 200%
-  base, auto-fitted safely to 96%, and preserved every title-bar, navigation, attempt, job,
-  deployment, confirmation, and log control.
-- **Responsive overflow guard** — at 1450×997, the toolbar and complete Changes card remain inside
-  the viewport, including filter, commit-composer, and action controls, with no horizontal overflow.
+  small window cannot contain the requested size. The latest Actions run-inspector gate reached a
+  requested 200% base through five actual menu actions and safely auto-fit to 96% while preserving
+  every title-bar, navigation, attempt, job, deployment, confirmation, and log control.
 - **No page-level sideways scrolling** — task forms wrap text and stack controls when space narrows.
   Horizontal scrolling is reserved for spatial content such as code, diffs, and logs when needed.
-
-### Guided M19 parity implementation
-
-The implementation-complete guided wave adds named task surfaces instead of a raw command or API
-catalogue:
-
-- **Git administration** — patch-series exchange, structured local-commit rewrite, commit/tag
-  signing, Git LFS, complete worktree lifecycle, branch pin/hide/solo/restore, exact merge-tree
-  conflict paths, guided bisect, the repository-wide Stash Manager, guarded Remote Manager, and the
-  safe Repository Hooks Manager.
-- **GitHub lifecycle** — pull-request templates/metadata/review/update/close/reopen/merge, paginated
-  Actions artifacts with bounded download/digest context, effective branch rules, Releases/assets,
-  and richer Issue browsing/edit/comment/close/reopen workflows.
-- **Provider-neutral triage** — bounded Issue and pull-request summaries for the exact selected
-  GitHub, GitLab, or Bitbucket account and repository, with safe links and explicit unsupported,
-  partial, capped, and error states. Bitbucket Issues are explicitly unsupported by that provider.
-
-These functions remain marked **integration complete, final acceptance pending** until their exact
-production tree and public promotion evidence is recorded.
-
-The [Guided Feature Gallery](Feature-Gallery) maps the candidate 14-image set to these workflows.
-Its asset list is documentation metadata, not a substitute for the final `main`, CI, public-site,
-wiki, installer, release, or cleanup gates.
+- **Pages accessibility gate** — the current gallery passes headless accessibility checks at 960×660
+  and 390×844, with zero axe violations, matching document/body widths, and no horizontally outside
+  elements.
 
 ![History search and commit ancestry graph](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-history-power-tools.png)
 
@@ -147,6 +230,8 @@ wiki, installer, release, or cleanup gates.
 
 ![Requested 200 percent UI scale auto-fitted without clipping](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-scale-200-autofit.png)
 
-![Responsive regression proof at 1450 by 997 with toolbar and Changes controls fully contained and no horizontal overflow](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-responsive-overflow-fixed.png)
+![Guided shallow clone with commit depth](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-shallow-clone.png)
+
+![Guided sparse-checkout directory editor](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-sparse-checkout.png)
 
 ![Account-aware GitHub notifications](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-github-notifications.png)
