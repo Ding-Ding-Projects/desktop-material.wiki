@@ -6,7 +6,7 @@ focuses on what Desktop Material adds on top.
 
 **Feature guide**
 
-The complete M0–M19 roadmap is published on `main`. This guide also covers the current maintenance
+The complete M0–M20 roadmap is published on `main`. This guide also covers the current maintenance
 release: adaptive appearance and profile app identity, favorite/portable tabs, Material entry surfaces, guarded tab management, workflow-run
 cancellation, reviewed rebase, repository-account propagation, bounded OAuth scopes, and compact
 surface corrections, plus the repository-contextual GitHub API Explorer. Exact build, off-screen UI, publication, and cleanup receipts are recorded in
@@ -15,6 +15,7 @@ The [Guided Feature Gallery](Feature-Gallery) is the canonical 63-function visua
 catalogued function or state owns one distinct screenshot rather than borrowing an overview image.
 
 - [The shell](#the-shell)
+- [Install on Windows](#install-on-windows)
 - [Material first run](#material-first-run)
 - [Signing in](#signing-in)
 - [Repository tabs](#repository-tabs)
@@ -27,6 +28,7 @@ catalogued function or state owns one distinct screenshot rather than borrowing 
 - [One-click commit & push](#one-click-commit--push)
 - [Notification centre](#notification-centre)
 - [GitHub Actions panel](#github-actions-panel)
+- [Repository Releases](#repository-releases)
 - [UI scaling](#ui-scaling)
 - [Automation and merge-all](#automation-and-merge-all)
 - [History search and graph](#history-search-and-graph)
@@ -34,6 +36,47 @@ catalogued function or state owns one distinct screenshot rather than borrowing 
 - [Repository power tools](#repository-power-tools)
 - [Multi-window workflows](#multi-window-workflows)
 - [Agent access and CLI](#agent-access-and-cli)
+
+---
+
+## Install on Windows
+
+Desktop Material's automated releases currently provide an x64 per-user
+installer. Open Windows PowerShell 5.1 or PowerShell 7 as your normal user and
+run:
+
+```powershell
+Microsoft.PowerShell.Utility\Invoke-RestMethod 'https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/script/install-windows.ps1' | Microsoft.PowerShell.Utility\Invoke-Expression
+```
+
+The command loads the
+[tracked installer script](https://github.com/codingmachineedge/desktop-material/blob/main/script/install-windows.ps1)
+from this repository. The script then:
+
+1. queries `codingmachineedge/desktop-material` for its newest non-draft,
+   non-prerelease GitHub release;
+2. requires exactly one installer matching the native Windows architecture and
+   validates that its HTTPS URL belongs to this repository;
+3. checks the reported byte count and GitHub SHA-256 release-asset digest, then
+   requires any Authenticode signature to be valid;
+4. runs the per-user Squirrel installer silently with `/S`; and
+5. removes the installer from its unique, bounded temporary directory.
+
+The current automated workflow publishes unsigned x64 installers. The script
+warns about the missing signature after verifying the GitHub digest, and it
+stops rather than selecting a different package on ARM64 or 32-bit Windows. To
+inspect or download the asset yourself, use the
+[latest release page](https://github.com/codingmachineedge/desktop-material/releases/latest).
+
+## Creating a GitHub release
+
+Open **Repository → Release Manager** and select **New release**. Enter the tag,
+target, name, and notes. **Publish immediately** is enabled by default; leave it
+enabled, select **Review changes**, verify that Publication says **Publish
+immediately**, and select **Publish release**. Desktop Material sends one direct
+public-release request rather than creating a draft first. Turn **Publish
+immediately** off only when you intentionally want an unpublished draft.
+Review the tracked script before running any remote command.
 
 ---
 
@@ -580,10 +623,14 @@ keep local app events separate from GitHub inbox items:
   all** opens an inline confirmation and the notification history can restore the removed entries
   later.
 - **GitHub** uses an explicit account selector with **All**, **Unread**, and **Participating only**
-  controls. Search loaded titles, repositories, types, and reasons; select all visible matches;
-  then mark them read or done in bulk. Changing account, source, filter, or search safely resets the
-  scoped selection. When no account is signed in, the complete **No signed-in accounts** state
-  remains visible and tells you to sign in before refreshing the inbox.
+  controls. Refresh follows every available 50-item API page automatically, so older entries no
+  longer stop at 50 or require **Load more**. Search the complete fetched titles, repositories,
+  types, and reasons; select all visible matches; then mark them read or done in bulk. **Clear all**
+  names the exact fetched count and requires confirmation before marking the complete selected
+  GitHub inbox done with bounded concurrency. Any failed threads stay visible for retry. Changing
+  account, source, filter, or search safely cancels stale work and resets the scoped selection. When
+  no account is signed in, the complete **No signed-in accounts** state remains visible and tells
+  you to sign in before refreshing the inbox.
 
 The account, filters, and empty state are part of the guided inbox workflow rather than a `gh`
 command or GitHub API search screen.
@@ -674,6 +721,30 @@ headers before any cross-origin hop. Download errors also omit signed URLs and q
 live Windows x64 proof below shows the resulting searchable, collapsible log viewer.
 
 ![Windows x64 GitHub Actions job log loaded securely in the searchable in-app viewer](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-actions-job-log.png)
+
+---
+
+## Repository Releases
+
+Open **Releases** from the repository rail to work with the selected GitHub repository without
+losing its account context. The dashboard summarizes the releases currently loaded, including
+stable, prerelease, and draft counts, combined asset/download totals, and the latest stable release.
+
+- Search the loaded catalog with fuzzy, substring, or regular-expression matching, optionally
+  case-sensitive, and combine it with the **Published**, **Pre-release**, or **Draft** status filter.
+  The result count always says how many loaded releases are shown; **Load more releases** expands the
+  catalog before filtering when GitHub reports another bounded page.
+- Select a release to inspect its status, author, tag, target branch or commit, creation and publish
+  times, notes, asset count, and total downloads. Open the exact provider release page when GitHub
+  supplies a validated repository URL.
+- Asset cards show file type, size, upload dates, download count, and digest when available. Existing
+  guarded actions still create or edit drafts, publish or delete a reviewed release, upload or delete
+  an asset, and download an asset through bounded transfer and integrity checks.
+- Initial loading, asset loading, no-releases, no-filter-match, invalid-regex, and provider-error states
+  remain distinct. A failed release or asset request names the failed operation and retries that same
+  scope without discarding already loaded data.
+
+![Releases dashboard with status summary, searchable catalog, selected metadata, and assets](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-github-releases.png)
 
 ---
 
@@ -787,12 +858,41 @@ list.
   lock/repair/remove/prune worktree operations from the Worktrees view. Remote names and URLs wrap
   only when genuinely long; before a field/control column becomes unreadable, each row changes to a
   single-column layout with fetch/push controls and actions in keyboard order.
+- In the same **Remote** settings page, save a non-secret SSH working-copy definition and keep its
+  password or key passphrase in the operating-system credential vault. Turn on **Deploy Docker
+  Compose after pushes to this source remote** to deploy only after Desktop Material successfully
+  pushes that named remote. The SSH checkout must already be on the pushed branch; the app fetches
+  that exact branch, requires a fast-forward merge, and then runs
+  `docker compose up --detach --build`. A mismatched branch or non-fast-forward update stops without
+  a reset, force operation, or automatic checkout. **Deploy Docker now** runs the same bounded,
+  output-redacted SSH recipe on demand.
 - Open **Repository settings → Submodules** and choose **Add submodule…** to browse GitHub.com,
   Enterprise, GitLab, or Bitbucket with the appropriate exact account, or enter an HTTPS, SSH, or
   local Git URL. Review the repository-relative checkout path and optional branch; Desktop rechecks
   duplicate/occupied destinations immediately before Git, reports bounded clone progress, and lets
-  you cancel the running operation before refreshing the managed list.
+  you cancel the running operation before refreshing the managed list. The same managed list opens
+  as the Submodule Manager from the Tools tab's **Nested repositories** category, and clone-list
+  rows show a submodule badge whose details dialog can clone any submodule as its own repository.
+  New to submodules? The beginner-friendly [Submodules](Submodules) page walks the whole workflow
+  in plain words and pictures.
 - Use the `.gitignore` manager and one-click Build & Run for project-aware cleanup and execution. Build & Run discovers common nested projects across Node, Deno, Rust, Go, .NET, Python, JVM, PHP, Ruby, Swift, Dart/Flutter, Elixir, Scala, Haskell, Zig, Make, and CMake; choose a profile by its displayed project folder when several projects share a language or toolchain.
+- Open **Repository tools** for the full set of named, reviewed Git functions. Diagnostics cover the
+  status summary, repository health check, commit-signature audit, branch sync overview, contributor
+  summary, nearest-tag version description, whitespace/conflict-marker audit, an ignored-files
+  preview, and a commit-notes view. **Inspect and search** adds **Line authorship**, which shows the
+  commit, author, and date behind every line of one picked tracked file; **Search tracked
+  content**, a bounded literal-text search across tracked files with file and line references that
+  can optionally be scoped to one branch, tag, HEAD, or commit ID — a matchless search completes
+  cleanly rather than reporting an error; and **Edit commit notes**, which saves, replaces, or
+  removes the free-form Git note on one commit only after a dedicated review step that shows the
+  exact commit and note text. Maintenance covers the
+  maintenance preview and run, a fully-merged-branch audit, unreachable-object prune preview, and a
+  two-step untracked cleanup: **Preview untracked cleanup** lists exactly what would be deleted, and
+  **Remove untracked files** deletes it only after its own destructive confirmation (tracked and
+  ignored files are always preserved). Recovery covers the reflog view and an unreachable-commit
+  finder for locating work lost to a deleted branch or reset. Every function runs a fixed, reviewed
+  Git recipe — there is no shell and no editable command line; the only accepted inputs are a picked
+  in-repository file and one bounded line of literal search text.
 
 At compact heights, the Repository Tools workspace itself scrolls vertically so the Diagnostics
 section, results, and later actions remain reachable without a horizontal page scrollbar.
@@ -848,4 +948,4 @@ returns provider credentials. See [Agent API](Agent-API) for command and securit
 
 ---
 
-**Next:** [Automation](Automation) · [Regex Guide](Regex-Guide) · [Developer Guide](Developer-Guide)
+**Next:** [Automation](Automation) · [Submodules](Submodules) · [Regex Guide](Regex-Guide) · [Developer Guide](Developer-Guide)
