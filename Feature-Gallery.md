@@ -1,6 +1,6 @@
 # Guided Feature Gallery
 
-This page maps 63 named, user-facing visual functions and states to a one-screenshot-per-function
+This page maps 64 named, user-facing visual functions and states to a one-screenshot-per-function
 acceptance gallery. Every view
 uses synthetic accounts, repositories, issues, pull requests, workflow runs, logs, and artifact
 metadata; no personal path, credential, or account identifier belongs in the image set.
@@ -17,9 +17,15 @@ contract rejects missing, duplicate, or unassigned assets.
 > the repository-contextual GitHub API Explorer, filtered notification bulk triage, and
 > configurable bottom-right error notices, runtime tab search, History commit actions, and
 > true-bottom Repository Tools scrolling. It now also includes the safe custom repository-logo
-> studio and named API app functions. Exact build, interaction, and
+> studio, named API app functions, and temporary submodule repository context.
+> Exact build, interaction, and
 > privacy receipts are retained in `HANDOFF.md`; each promoted release records its own main, CI,
 > Pages, and wiki verification without implying that later maintenance work is complete.
+
+The July 19 submodule/context refresh is published and delivered: correction
+`98d93ccc` passed the full CI matrix and released `v3.6.3-beta3-b0000000165`,
+then documentation receipt `6e09ed8e` passed CI, CodeQL, and Pages and released
+`v3.6.3-beta3-b0000000166` with all five required Windows update assets.
 
 The verified adaptive customization maintenance release adds profile app
 identity, favorite/portable tabs, folder-drop opening, guarded tab close/arrange,
@@ -50,6 +56,7 @@ display.
 | `material-shallow-clone-safe.png` | Reviewed shallow clone with a bounded commit depth |
 | `material-clone-account-fallback.png` | Generic HTTPS clone completed through exact-origin signed-in account fallback |
 | `add-submodule-dialog.png` | Clone-style Add Submodule review with source, checkout path, and branch |
+| `material-submodule-context.png` | Temporary initialized submodule context with a customizable Back action to the saved root |
 | `material-pull-all-account-fallback.png` | Pull all with per-repository results and exact-origin account retry |
 | `material-sparse-checkout-safe.png` | Validated cone-mode sparse-checkout review |
 | `material-history-deepen.png` | Deepen-history result without exposing the account used |
@@ -117,6 +124,8 @@ customization/history context use the same profile/repository ownership model.
 ![Generic HTTPS clone completed through exact-origin signed-in account fallback](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-clone-account-fallback.png)
 
 ![Clone-style Add Submodule review with a synthetic URL, checkout path, and tracked branch](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/add-submodule-dialog.png)
+
+![Temporary initialized submodule repository context with a Back action to the saved root](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-submodule-context.png)
 
 ![Pull all showing a neutral exact-origin signed-in account fallback result](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-pull-all-account-fallback.png)
 

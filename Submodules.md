@@ -112,6 +112,30 @@ Each row offers **Clone** (for a box that is not downloaded) or **Update**, plus
 
 ---
 
+## Open an initialized submodule without importing it
+
+When a row is already cloned and checked out, choose **Open as repository**.
+Desktop Material opens that little box in a temporary workspace so you can look
+at its Changes, History, and read-only Repository Tools in its own Git scope.
+It is deliberately **not** added to the saved repository list, Recent group,
+persisted tabs, or saved last selection.
+
+The context bar shows where you are and has a **Back** action that returns
+directly to the main saved repository. In **Settings → Appearance**, choose
+whether that button is Tonal, Filled accent, or Outlined, and whether it says
+**Back to parent**, shows the parent's name, or uses an icon-only label with an
+accessible destination name. It works in English, playful Hong Kong Cantonese,
+and compact bilingual mode.
+
+An uninitialized row stays unavailable until it is cloned. If the checkout was
+removed, changed, or redirected through a symbolic link or junction, Desktop
+Material keeps the manager open, shows a safe error, and leaves your saved
+repositories untouched.
+
+![Temporary initialized submodule context with a customizable Back action to the saved root](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-submodule-context.png)
+
+---
+
 ## Change where a submodule comes from
 
 Every small box has an address tag: the internet URL it is fetched from. To edit it,

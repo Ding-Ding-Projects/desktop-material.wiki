@@ -8,10 +8,20 @@ focuses on what Desktop Material adds on top.
 
 The complete M0–M20 roadmap is published on `main`. This guide also covers the current maintenance
 release: adaptive appearance and profile app identity, favorite/portable tabs, Material entry surfaces, guarded tab management, workflow-run
-cancellation, reviewed rebase, repository-account propagation, bounded OAuth scopes, and compact
-surface corrections, plus the repository-contextual GitHub API Explorer. Exact build, off-screen UI, publication, and cleanup receipts are recorded in
-the repository's `HANDOFF.md` only as each release is verified.
-The [Guided Feature Gallery](Feature-Gallery) is the canonical 63-function visual index: every
+cancellation, reviewed rebase, repository-account propagation, bounded OAuth scopes, compact
+surface corrections, temporary submodule navigation, and its explicit language and Back-control
+appearance modes, plus the repository-contextual GitHub API Explorer. Exact build, off-screen UI,
+publication, and cleanup receipts are recorded in the repository's `HANDOFF.md` only as each release
+is verified.
+
+Initialized Submodule Manager rows can use **Open as repository** without adding
+the child to the saved repository list, Recent group, persisted tabs, or last
+selection. The context bar's Back action returns directly to the main saved
+repository; choose its Tonal, Filled accent, or Outlined style and its label in
+**Settings → Appearance**. The full CI/Pages/documentation receipt published
+`v3.6.3-beta3-b0000000166`; see [Submodules](Submodules) for the guided flow.
+
+The [Guided Feature Gallery](Feature-Gallery) is the canonical 64-function visual index: every
 catalogued function or state owns one distinct screenshot rather than borrowing an overview image.
 
 - [The shell](#the-shell)

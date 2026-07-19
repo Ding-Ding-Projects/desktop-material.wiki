@@ -12,7 +12,10 @@ multi-window workflows, per-account repository tabs, Git-backed settings and not
 triage, configurable bottom-right error notices, and a non-modal dialog framework. Its Material
 first-run experience, adaptive toolbar, profile-backed
 app identity, favorite/portable tabs, and layered appearance controls let the workspace respond to
-both the active profile and the selected repository. The completed parity roadmap turns audited Git, `gh`, REST, and GraphQL capabilities
+both the active profile and the selected repository. Initialized submodules can
+open as temporary repositories without entering the saved repository list, with
+a profile-customizable Back control that returns to the persisted root. The
+completed parity roadmap turns audited Git, `gh`, REST, and GraphQL capabilities
 into named app functions rather than a searchable command or endpoint catalogue.
 
 > **Status:** Desktop Material is in **active development**, with the complete M0–M19 roadmap and
@@ -21,6 +24,16 @@ into named app functions rather than a searchable command or endpoint catalogue.
 > screenshot evidence are recorded alongside the implementation ledger and historical receipts in
 > [`PLAN.md`](https://github.com/codingmachineedge/desktop-material/blob/main/PLAN.md)
 > and [`HANDOFF.md`](https://github.com/codingmachineedge/desktop-material/blob/main/HANDOFF.md).
+> The July 19 temporary-submodule and delivery-hardening implementation first
+> exposed a macOS symlink/junction error-ordering defect and correctly emitted
+> no release. Correction `98d93ccc` passed its full CI matrix and published
+> [`v3.6.3-beta3-b0000000165`](https://github.com/codingmachineedge/desktop-material/releases/tag/v3.6.3-beta3-b0000000165).
+> This documentation receipt at `6e09ed8e` then passed
+> [CI 29698301745](https://github.com/codingmachineedge/desktop-material/actions/runs/29698301745),
+> [CodeQL 29698301718](https://github.com/codingmachineedge/desktop-material/actions/runs/29698301718),
+> and [Pages 29698301739](https://github.com/codingmachineedge/desktop-material/actions/runs/29698301739),
+> and published [`v3.6.3-beta3-b0000000166`](https://github.com/codingmachineedge/desktop-material/releases/tag/v3.6.3-beta3-b0000000166)
+> with all five required Windows update assets.
 
 ![Desktop Material workspace with a profile-customized app identity and favorite repository tab](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-app-identity-workspace.png)
 
