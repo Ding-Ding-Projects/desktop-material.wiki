@@ -1,6 +1,10 @@
 # Guided Feature Gallery
 
-This page maps 64 named, user-facing visual functions and states to a one-screenshot-per-function
+![A four-step guide for finding and safely completing a feature workflow](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/diagrams/feature-gallery-map.svg)
+
+Treat every gallery entry as part of a workflow: find the capability, open its named surface, review the exact scope, and keep the resulting evidence.
+
+This page maps 65 named, user-facing visual functions and states to a one-screenshot-per-function
 acceptance gallery. Every view
 uses synthetic accounts, repositories, issues, pull requests, workflow runs, logs, and artifact
 metadata; no personal path, credential, or account identifier belongs in the image set.
@@ -17,15 +21,22 @@ contract rejects missing, duplicate, or unassigned assets.
 > the repository-contextual GitHub API Explorer, filtered notification bulk triage, and
 > configurable bottom-right error notices, runtime tab search, History commit actions, and
 > true-bottom Repository Tools scrolling. It now also includes the safe custom repository-logo
-> studio, named API app functions, and temporary submodule repository context.
+> studio, named API app functions, temporary submodule repository context, and the M21 local,
+> pushed, and remote-only tag lifecycle workspace.
 > Exact build, interaction, and
 > privacy receipts are retained in `HANDOFF.md`; each promoted release records its own main, CI,
 > Pages, and wiki verification without implying that later maintenance work is complete.
 
-The July 19 submodule/context refresh is published and delivered: correction
-`98d93ccc` passed the full CI matrix and released `v3.6.3-beta3-b0000000165`,
-then documentation receipt `6e09ed8e` passed CI, CodeQL, and Pages and released
-`v3.6.3-beta3-b0000000166` with all five required Windows update assets.
+The July 18–19 temporary-submodule and refreshed six-image set passed its local
+ten-pass off-screen inspection. A final 1440×960 post-build regression reopened
+the child, verified its read-only boundary, and returned to the root; a later
+fresh-bundle race regression synchronously exercised duplicate Open and Back,
+preserved one persisted repository and tab, restored the root once, and showed
+no error. The gallery assets and owned headless-resource cleanup are complete.
+The six refreshed assets were delivered byte-identically by Pages; initial
+remote CI withheld a release after a macOS error-ordering failure, and correction
+`98d93ccc` passed the full matrix and published
+`v3.6.3-beta3-b0000000165`. Exact publication receipts are in `HANDOFF.md`.
 
 The verified adaptive customization maintenance release adds profile app
 identity, favorite/portable tabs, folder-drop opening, guarded tab close/arrange,
@@ -41,11 +52,16 @@ the selected repository account and provider host, mutations require an
 explicit review, and response content is bounded and credential-redacted before
 display.
 
+The temporary submodule context shows an initialized child in the normal
+workspace without adding it to the repository list, Recent, or persisted last
+selection. Its Back control returns to the persisted root and follows the
+active profile's style, label, and explicit language mode.
+
 | Asset | Guided workflow shown |
 | --- | --- |
 | `material-app-identity-workspace.png` | Restart-restored profile app identity and favorite repository tab |
 | `material-welcome.png` | Material first-run task card and responsive workspace preview |
-| `material-customization.png` | Default-off feature-highlighting preference with Material badges on reviewed fork-only entry points |
+| `material-customization.png` | Explicit language mode and temporary-submodule Back style/label controls |
 | `material-repository-logo-studio.png` | Layered custom repository-logo studio with live preview and safe transfer controls |
 | `material-toolbar-overflow.png` | Measured narrow toolbar with Build & Run and Commit & Push in More |
 | `material-tab-appearance-word.png` | Word-style tab typography, alignment, and independent color palettes |
@@ -56,13 +72,14 @@ display.
 | `material-shallow-clone-safe.png` | Reviewed shallow clone with a bounded commit depth |
 | `material-clone-account-fallback.png` | Generic HTTPS clone completed through exact-origin signed-in account fallback |
 | `add-submodule-dialog.png` | Clone-style Add Submodule review with source, checkout path, and branch |
-| `material-submodule-context.png` | Temporary initialized submodule context with a customizable Back action to the saved root |
+| `material-submodule-context.png` | Initialized submodule opened temporarily with context and Back to the persisted root |
 | `material-pull-all-account-fallback.png` | Pull all with per-repository results and exact-origin account retry |
 | `material-sparse-checkout-safe.png` | Validated cone-mode sparse-checkout review |
 | `material-history-deepen.png` | Deepen-history result without exposing the account used |
 | `material-remote-manager.png` | Reviewed named-remote administration |
 | `material-native-pull-request.png` | Native pull-request creation with bounded metadata |
 | `material-stash-manager.png` | Repository-wide stash selection and exact-entry actions |
+| `advanced-workflows.png` | Tag lifecycle inventory with local-only, pushed, and remote-only states and bounded actions |
 | `material-actions-job-log.png` | Searchable in-app Actions job log |
 | `material-github-api-explorer.png` | Repository-bound REST/GraphQL API Explorer with mutation review and bounded responses |
 | `material-api-app-functions.png` | Named repository-bound API functions extending the app through reviewed contracts |
@@ -88,7 +105,7 @@ display.
 | `material-automation.png` | Layered automation schedules and account overrides |
 | `material-notification-center.png` | Git-backed notification centre |
 | `material-notification-bulk-actions.png` | Filtered Local notification selection and bulk triage |
-| `material-error-notice.png` | Configurable bottom-right acknowledgement-only error notice |
+| `material-error-notice.png` | Scoped stale Git lock recovery from a bottom-right error notice |
 | `material-github-notifications.png` | Account-aware GitHub notifications |
 | `material-provider-accounts.png` | GitHub, GitLab, and Bitbucket account controls |
 | `material-agent-access.png` | Local MCP and REST agent access controls |
@@ -125,7 +142,7 @@ customization/history context use the same profile/repository ownership model.
 
 ![Clone-style Add Submodule review with a synthetic URL, checkout path, and tracked branch](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/add-submodule-dialog.png)
 
-![Temporary initialized submodule repository context with a Back action to the saved root](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-submodule-context.png)
+![Initialized submodule opened temporarily with a context bar and Back control to the persisted root repository](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-submodule-context.png)
 
 ![Pull all showing a neutral exact-origin signed-in account fallback result](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-pull-all-account-fallback.png)
 
@@ -135,12 +152,17 @@ customization/history context use the same profile/repository ownership model.
 
 ## Repository administration
 
+![Unfinished file tiles stored temporarily and restored intact](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/concepts/stash-recovery.png)
+
 The current Remote Manager layout preserves readable semantic columns and
 stacks a row before its name, fetch/push URLs, or controls collapse. Repository
 Tools owns short-window vertical scrolling so Diagnostics and later results stay
-reachable. **Repository settings → Submodules → Add submodule…** now opens the
+reachable. **Repository settings → Submodules → Add submodule…** opens the
 same provider/URL chooser as Clone, then reviews the safe relative destination
-and optional tracked branch before Git starts. The reviewed current-branch
+and optional tracked branch before Git starts. An initialized manager row can
+also open that child as a temporary repository without persistence; stale,
+invalid, or escaping targets fail closed and leave the manager available. The
+reviewed current-branch
 rebase uses searched target selection, ahead/behind context, a bounded commit
 preview, fresh safety/ref checks, and the existing conflict continue/abort
 path; it never force-pushes automatically.
@@ -148,6 +170,8 @@ path; it never force-pushes automatically.
 ![Reviewed named-remote administration](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-remote-manager.png)
 
 ![Repository-wide stash manager with an exact selected entry](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-stash-manager.png)
+
+![Advanced tag lifecycle workspace with local-only, pushed, and remote-only states](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/advanced-workflows.png)
 
 ![Named Repository Tools administration hub](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-repository-tools.png)
 
@@ -249,7 +273,7 @@ overridden locally per repository without accepting executable SVG.
 
 ![Material first-run welcome with a focused setup card and tonal workspace preview](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-welcome.png)
 
-![Appearance preferences with optional Desktop Material feature highlighting enabled and Material badges on fork-only entry points](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-customization.png)
+![Appearance preferences with explicit language and temporary-submodule Back button controls](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-customization.png)
 
 ![Layered custom repository-logo studio with live preview and safe transfer controls](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-repository-logo-studio.png)
 
@@ -307,7 +331,7 @@ authentication choice, or remediation remain decision dialogs.
 
 ![Filtered Local notifications selected for bulk triage](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-notification-bulk-actions.png)
 
-![Dismissible bottom-right acknowledgement-only error notice](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-error-notice.png)
+![Bottom-right Git lock error notice with Remove lock file recovery](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-error-notice.png)
 
 ![Account-aware GitHub notifications](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-github-notifications.png)
 

@@ -1,27 +1,33 @@
 # User Guide
 
+![The everyday repository loop from inspecting changes through safe synchronization](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/diagrams/workspace-loop.svg)
+
+The safest rhythm is simple: inspect, stage, commit, then synchronize. The tools below add power without changing that basic loop.
+
+![A conceptual safe Git workflow from working files to reviewed cloud synchronization](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/concepts/safe-git-workflow.png)
+
 A task-oriented tour of Desktop Material's features. It assumes you already know the basic GitHub
 Desktop workflow (clone, commit, push, branch, pull request) — that all still works. This guide
 focuses on what Desktop Material adds on top.
 
 **Feature guide**
 
-The complete M0–M20 roadmap is published on `main`. This guide also covers the current maintenance
-release: adaptive appearance and profile app identity, favorite/portable tabs, Material entry surfaces, guarded tab management, workflow-run
+The complete M0–M21 roadmap is published on `main`. This guide also covers the verified adaptive
+maintenance set and M21 workflow closure: appearance and profile app identity, favorite/portable tabs, Material entry surfaces, guarded tab management, workflow-run
 cancellation, reviewed rebase, repository-account propagation, bounded OAuth scopes, compact
 surface corrections, temporary submodule navigation, and its explicit language and Back-control
 appearance modes, plus the repository-contextual GitHub API Explorer. Exact build, off-screen UI,
 publication, and cleanup receipts are recorded in the repository's `HANDOFF.md` only as each release
 is verified.
 
-Initialized Submodule Manager rows can use **Open as repository** without adding
-the child to the saved repository list, Recent group, persisted tabs, or last
-selection. The context bar's Back action returns directly to the main saved
-repository; choose its Tonal, Filled accent, or Outlined style and its label in
-**Settings → Appearance**. The full CI/Pages/documentation receipt published
-`v3.6.3-beta3-b0000000166`; see [Submodules](Submodules) for the guided flow.
+The temporary-submodule changeset completed its local ten-pass, final post-build
+child/Back, and fresh-bundle duplicate Open/Back race inspections, including
+read-only mutation boundaries and owned headless-resource cleanup. Initial
+remote CI caught a macOS error-ordering defect without publishing; correction
+`98d93ccc` passed its full remote CI gate and published
+`v3.6.3-beta3-b0000000165`. Exact publication receipts are in `HANDOFF.md`.
 
-The [Guided Feature Gallery](Feature-Gallery) is the canonical 64-function visual index: every
+The [Guided Feature Gallery](Feature-Gallery) is the canonical 65-function visual index: every
 catalogued function or state owns one distinct screenshot rather than borrowing an overview image.
 
 - [The shell](#the-shell)
@@ -33,6 +39,7 @@ catalogued function or state owns one distinct screenshot rather than borrowing 
 - [Settings history](#settings-history)
 - [Non-modal dialogs](#non-modal-dialogs)
 - [Multi-clone](#multi-clone)
+- [Advanced Git and collaboration workflows](#advanced-git-and-collaboration-workflows)
 - [Guided Git and GitHub functions](#guided-git-and-github-functions)
 - [GitHub API Explorer](#github-api-explorer)
 - [One-click commit & push](#one-click-commit--push)
@@ -46,6 +53,41 @@ catalogued function or state owns one distinct screenshot rather than borrowing 
 - [Repository power tools](#repository-power-tools)
 - [Multi-window workflows](#multi-window-workflows)
 - [Agent access and CLI](#agent-access-and-cli)
+
+---
+
+## Advanced Git and collaboration workflows
+
+M21 adds progressively disclosed controls around the familiar Desktop flow:
+
+- Use the repository sheet to search, filter by account/provider/status, pin or
+  hide repositories, and run Pull/Fetch All only after reviewing the exact
+  selected subset. History can switch between the current branch and all refs
+  to reveal commits that exist only on remote branches or tags.
+- Open a pull request workspace to inspect its summary, checks, changed-file
+  tree, and expanded diff context; comment and reply, resolve conversations,
+  submit an approval or change request, and update supported metadata. The
+  creation composer discovers bounded repository templates and optional
+  metadata before an immutable final review. Fork checkout separately reviews
+  the exact source repository, branch, and commit before fetching.
+- Open Stash Manager to create a named stash from selected files or manage any
+  stash visible to Git, including entries made outside the app. Repository
+  Tools exposes tag creation, fetch, push, move, signing, pruning, and deletion;
+  destructive tag and bulk-branch actions identify the exact refs first and
+  retain recovery information.
+- In Changes, switch the file list to a directory tree, choose persisted diff
+  context, compare CSV/TSV rows and cells, and preview TGA images. Editor actions
+  understand the expanded editor catalog plus WSL paths. Settings and Repository
+  Tools expose global-ignore editing, allowlisted custom Git presets, reviewed
+  patch import/export, and network/WSL path diagnostics.
+- Open GitHub Projects from Repository Tools for the current account-bound
+  repository. A successful bounded load refreshes the local cache; while
+  offline, the workspace labels and shows only the last-known-good snapshot.
+
+The complete [30-item feature ledger](https://github.com/codingmachineedge/desktop-material/blob/main/docs/features/github-desktop-demand-backlog.md)
+links to behavior, recovery, security, and test details for every workflow.
+
+![Advanced tag lifecycle workspace with local, pushed, and remote-only tags](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/advanced-workflows.png)
 
 ---
 
@@ -100,13 +142,23 @@ every day is made of a few pieces:
 - **A floating pill toolbar** across the top carrying repository, worktree, branch, and sync
   controls. When the measured width gets tight, **Build & Run** moves into the keyboard-accessible
   **More toolbar actions** surface first, then **Commit & Push** follows. Widening the window
-  restores each action automatically before its label can clip.
+  restores each action automatically before its label can clip. For GitHub-backed repositories,
+  the branch control also shows a small colour-coded CI logo for the current commit; hover it for
+  the result, such as **CI checks: successful**.
 - **Browser-like repository tabs** (see [Repository tabs](#repository-tabs)) above the workspace.
 - **Floating, radius-24 workspace cards** for Changes, the diff, History, and the empty/welcome
   states, with tri-state selection checkboxes, tonal status chips, token-based diff colors, and an
   inverse-surface undo banner.
 
 The whole shell has an **animated light/dark theme**. Everything below tells you how to drive it.
+While an app update downloads, a thin indeterminate progress bar appears at the
+top of the workspace. Choose **Settings → Appearance → Update progress color**
+to inherit the accent or select blue, violet, teal, green, amber, or rose.
+These update controls, the current-commit CI status tooltip, and the temporary
+submodule-navigation copy use the explicit language mode saved under
+**Language and navigation**: English, playful Hong Kong Cantonese, or a compact
+bilingual presentation. English is the fallback; the operating-system locale
+does not silently replace the saved choice.
 
 ![Desktop Material workspace with a profile-customized app identity and favorite repository tab](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-app-identity-workspace.png)
 
@@ -285,21 +337,27 @@ without destructively clearing a usable current session.
 ### App defaults in the active profile
 
 Open **Settings → Appearance**. The callout at the top identifies these controls as app defaults
-for the active profile. All 13 are saved through the profile's local Git-backed settings history:
+for the active profile. All 17 are saved through the profile's local Git-backed settings history:
 
 1. **Accent color** — Blue, Violet, Teal, Green, Amber, or Rose.
-2. **Surface color** — Tonal or Neutral.
-3. **Surface depth** — Standard, Subtle, or Flat.
-4. **Interface font** — Material (Roboto) or the system font.
-5. **Code and diff font** — platform default, Consolas, or SF Mono.
-6. **Animation** — follow the system setting or reduce motion.
-7. **Toolbar labels** — Automatic, Prefer labels, or Icons only.
-8. **Toolbar density** — Comfortable or Compact.
-9. **Repository list density** — Comfortable or Compact.
-10. **Tab density** — Comfortable or Compact.
-11. **Tab width** — Compact, Standard, or Wide.
-12. **Tab close buttons** — On hover, Always, or Active tab only.
-13. **Highlight Desktop Material features** — off by default; when enabled, adds a non-animated
+2. **Update progress color** — follow Accent or use any named accent palette.
+3. **Surface color** — Tonal or Neutral.
+4. **Surface depth** — Standard, Subtle, or Flat.
+5. **Interface font** — Material (Roboto) or the system font.
+6. **Code and diff font** — platform default, Consolas, or SF Mono.
+7. **Animation** — follow the system setting or reduce motion.
+8. **Toolbar labels** — Automatic, Prefer labels, or Icons only.
+9. **Toolbar density** — Comfortable or Compact.
+10. **Repository list density** — Comfortable or Compact.
+11. **Tab density** — Comfortable or Compact.
+12. **Tab width** — Compact, Standard, or Wide.
+13. **Tab close buttons** — On hover, Always, or Active tab only.
+14. **Language** — English, playful Hong Kong Cantonese, or Bilingual. The choice is explicit,
+    persisted, and falls back to English when saved data is unsupported.
+15. **Submodule Back button style** — Tonal, Filled accent, or Outlined.
+16. **Submodule Back button label** — Back to parent, Parent name, or Icon only. Icon only retains
+    a destination-specific accessible name and tooltip.
+17. **Highlight Desktop Material features** — off by default; when enabled, adds a non-animated
     accent edge and an `M` or **Material** badge to reviewed entry points that are not present in
     stock GitHub Desktop.
 
@@ -371,7 +429,7 @@ model.
 
 ![Layered custom repository-logo studio with a live preview and safe vector controls](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-repository-logo-studio.png)
 
-![Appearance preferences with optional Desktop Material feature highlighting enabled and Material badges on fork-only entry points](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-customization.png)
+![Appearance preferences with explicit language and temporary-submodule Back button controls](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-customization.png)
 
 ---
 
@@ -573,6 +631,8 @@ horizontally when preserving columns is necessary.
 
 ### Rebase the current branch
 
+![Commit checkpoints moving in order onto a newer main-line history](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/concepts/safe-rebase.png)
+
 Open **Branch → Rebase current branch…**, then search for and select the target/base branch. The
 review shows the current→target relationship, ahead/behind context, and a bounded preview of commits
 that would be replayed.
@@ -619,6 +679,8 @@ instead of guessed.
 ---
 
 ## One-click commit & push
+
+![A short-lived feature branch passing review and merging into the stable line](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/concepts/short-lived-branch.png)
 
 For quick, low-ceremony commits, use **one-click commit & push**:
 
@@ -669,7 +731,12 @@ they differ from the user-facing message. In **Settings → Notifications**, cho
 need a retry, authentication choice, external remediation, or another real decision remain dialogs
 regardless of that preference.
 
-![Dismissible bottom-right acknowledgement-only error notice](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-error-notice.png)
+When Git reports the affected repository's exact stale `.git/index.lock`, the notice includes
+**Remove lock file**. Desktop first confirms that its own repository operations are idle, then
+refuses recent, linked, non-file, or changed locks before atomically quarantining and removing the
+verified stale file. Retry the original Git operation after the notice closes.
+
+![Bottom-right Git lock error notice with Remove lock file recovery](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-error-notice.png)
 
 ---
 
@@ -804,6 +871,8 @@ elements.
 
 ## Automation and merge-all
 
+![Two conflicting file streams reconciled into one verified result](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/concepts/conflict-resolution.png)
+
 Open **Settings → Automation** to configure the two background schedules:
 
 1. Turn on **Automatically commit and push** and/or **Automatically pull**.
@@ -896,6 +965,13 @@ list.
   rows show a submodule badge whose details dialog can clone any submodule as its own repository.
   New to submodules? The beginner-friendly [Submodules](Submodules) page walks the whole workflow
   in plain words and pictures.
+- On any initialized Submodule Manager row, choose **Open as repository** to use that checked-out
+  child in the current workspace without importing it. It does not enter the repository list,
+  Recent, or the persisted last selection. The context bar's Back control returns to the saved
+  root repository; repeated Open or Back activation is coalesced, so it cannot create another tab
+  or repository entry. Its style and label follow **Settings → Appearance → Language and navigation**.
+  Uninitialized, stale, invalid-Git, traversal, sibling-prefix, and symlink/junction escape targets
+  fail without changing repository persistence, and the manager stays available for recovery.
 - Use the `.gitignore` manager and one-click Build & Run for project-aware cleanup and execution. Build & Run discovers common nested projects across Node, Deno, Rust, Go, .NET, Python, JVM, PHP, Ruby, Swift, Dart/Flutter, Elixir, Scala, Haskell, Zig, Make, and CMake; choose a profile by its displayed project folder when several projects share a language or toolchain.
 - Open **Repository tools** for the full set of named, reviewed Git functions. Diagnostics cover the
   status summary, repository health check, commit-signature audit, branch sync overview, contributor
@@ -932,6 +1008,8 @@ signed-in account.**
 ![Reviewed named-remote administration](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-remote-manager.png)
 
 ![Clone-style Add Submodule review with a synthetic URL, checkout path, and tracked branch](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/add-submodule-dialog.png)
+
+![Initialized submodule opened temporarily with a context bar and Back control to the persisted root repository](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-submodule-context.png)
 
 ![Reviewed gitignore template catalogue](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-gitignore-manager.png)
 

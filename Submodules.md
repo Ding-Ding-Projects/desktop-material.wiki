@@ -1,5 +1,7 @@
 # Submodules — little projects inside your project
 
+![The four known submodule states from declaration through an updated pinned checkout](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/diagrams/submodule-state-path.svg)
+
 This is the simplest page in the wiki. On purpose.
 
 Some repositories keep other repositories inside them. Git calls the inside ones
@@ -107,32 +109,53 @@ The status pills, in toy terms:
 | **Conflicted** | Two changes disagree about which version to use. Finish the merge first. |
 
 Each row offers **Clone** (for a box that is not downloaded) or **Update**, plus
-**Sync**, **Configure**, and **Remove**. The header adds **Add submodule…** and
-**Update all**, which clones and updates every box in one go.
+**Sync**, **Configure**, and **Remove**. A downloaded row also offers
+**Open as repository**. The header adds **Add submodule…** and **Update all**,
+which clones and updates every box in one go.
 
 ---
 
-## Open an initialized submodule without importing it
+## Open a submodule without adding another saved repository
 
-When a row is already cloned and checked out, choose **Open as repository**.
-Desktop Material opens that little box in a temporary workspace so you can look
-at its Changes, History, and read-only Repository Tools in its own Git scope.
-It is deliberately **not** added to the saved repository list, Recent group,
-persisted tabs, or saved last selection.
+Press **Open as repository** on a downloaded submodule to look inside the small
+box with the normal Changes, History, branch, and repository tools. Desktop
+Material opens it only for the current workspace visit:
 
-The context bar shows where you are and has a **Back** action that returns
-directly to the main saved repository. In **Settings → Appearance**, choose
-whether that button is Tonal, Filled accent, or Outlined, and whether it says
-**Back to parent**, shows the parent's name, or uses an icon-only label with an
-accessible destination name. It works in English, playful Hong Kong Cantonese,
-and compact bilingual mode.
+- it does not add the submodule to the repository list;
+- it does not add it to **Recent**;
+- it does not replace the saved last-selected repository; and
+- it does not make a second imported copy of the project.
 
-An uninitialized row stays unavailable until it is cloned. If the checkout was
-removed, changed, or redirected through a symbolic link or junction, Desktop
-Material keeps the manager open, shows a safe error, and leaves your saved
-repositories untouched.
+A context bar names the submodule and the big box that opened it. Press its
+**Back to parent** control to return to that saved root repository. If you open
+a box inside another box, Back still returns to the original saved root rather
+than leaving a trail of temporary repository entries. If you click **Open as
+repository** or **Back to parent** twice by accident, Desktop Material treats it
+as one trip: it does not add another tab or saved repository entry.
 
-![Temporary initialized submodule context with a customizable Back action to the saved root](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-submodule-context.png)
+![An initialized submodule opened temporarily with a context bar and Back control to the persisted root repository](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-submodule-context.png)
+
+The button on a not-yet-downloaded row stays disabled and explains that the
+submodule must be cloned or initialized first. If an initial target moved,
+stopped being a Git worktree, or resolves outside the parent through a tricky
+path or link, the manager stays open and shows an error; nothing is added to the
+saved repository list. If a child becomes unsafe after it is already open,
+Desktop Material clears that temporary context, returns to the saved root, and
+shows a localized error instead of continuing to use the stale worktree.
+
+Choose **Settings → Appearance → Language and navigation** to make the Back
+control **Tonal**, **Filled accent**, or **Outlined**, and label it **Back to
+parent**, with the parent name, or as an icon only. The icon-only choice still
+has an accessible name that says where it goes. The same section stores one of
+three explicit language modes in the active profile: **English**, playful
+**Hong Kong Cantonese**, or compact **Bilingual** copy.
+
+Temporary mode is intentionally inspection-first. Repository Tools remains
+available for safe reading, while branch/tag/stash/history rewrites, remotes,
+worktrees, nested-repository mutation, automation, shell/editor launch, and
+separate-window actions stay disabled or fail closed until you return to the
+saved root. Back also cancels or fences delayed child refreshes so stale results
+cannot replace the root workspace.
 
 ---
 
