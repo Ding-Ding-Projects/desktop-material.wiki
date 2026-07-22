@@ -5,9 +5,9 @@
 Use this map to choose a starting point: learn the daily workflow in the User Guide, browse shipped surfaces in the Feature Gallery, or open a specialist guide for deeper details.
 
 > **Platform support:** Desktop Material is a Windows-only application. The
-> published installer is Windows x64, with Windows x64/arm64 build validation
-> and Windows packaged E2E. macOS and Linux application packages are not
-> produced or supported.
+> installer and portable-ZIP target is Windows x64, with Windows x64/arm64
+> build validation and Windows packaged E2E. macOS and Linux application
+> packages are not produced or supported.
 
 **Desktop Material** is an independent Material Design 3 (M3 Expressive) remake of GitHub Desktop.
 It is a fork of [desktop/desktop](https://github.com/desktop/desktop) (MIT) with the entire
@@ -58,20 +58,22 @@ links every request to a dedicated safety and verification contract.
 
 ## Install on Windows
 
-The automated release currently supports x64 Windows. From Windows PowerShell
-5.1 or PowerShell 7, run this one line in a normal, non-administrator shell:
+The automated release supports x64 Windows, and Windows packaging now produces
+a portable `GitHub Desktop-x64.zip` beside the installer outputs. From Windows
+PowerShell 5.1 or PowerShell 7, run this one line in a normal,
+non-administrator shell:
 
 ```powershell
 Microsoft.PowerShell.Utility\Invoke-RestMethod 'https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/script/install-windows.ps1' | Microsoft.PowerShell.Utility\Invoke-Expression
 ```
 
 The [tracked script](https://github.com/codingmachineedge/desktop-material/blob/main/script/install-windows.ps1)
-resolves the newest published release from this exact repository, requires the
-matching GitHub SHA-256 asset digest, checks any Authenticode signature, installs
+resolves the latest stable installer release from this exact repository,
+requires the matching GitHub SHA-256 asset digest, checks any Authenticode signature, installs
 silently for the current user, and cleans up its temporary download. Current
 builds are unsigned; the script reports that fact and refuses an unsupported
 architecture or an unverified download. See the [User Guide](User-Guide#install-on-windows)
-for details and the manual-download path.
+for details, the portable-ZIP extraction note, and the manual-download path.
 
 ---
 
@@ -79,9 +81,9 @@ for details and the manual-download path.
 
 | Page | What it covers |
 | --- | --- |
-| [Install on Windows](User-Guide#install-on-windows) | Fully automatic PowerShell install, integrity checks, architecture limits, and manual download. |
+| [Install on Windows](User-Guide#install-on-windows) | Fully automatic PowerShell install, portable ZIP, integrity checks, architecture limits, and manual download. |
 | [User Guide](User-Guide) | Task-oriented walkthrough for the Material welcome, appearance scopes, adaptive toolbar, accounts, guided Git/GitHub functions, organizations, tabs, automation, Actions, History, stashes, pull-all, multi-window, and the MD3 shell. |
-| [Guided Feature Gallery](Feature-Gallery) | One distinct screenshot for each of 68 named visual functions and states, with automated missing/duplicate coverage checks. |
+| [Guided Feature Gallery](Feature-Gallery) | One distinct screenshot for each of 67 named visual functions and states, with automated missing/duplicate coverage checks. |
 | [Automation](Automation) | Scheduled commit & push and pull, layered overrides, safety guards, and merge-all branches/worktrees. |
 | [Submodules](Submodules) | The simplest page in the wiki — what submodules are (toy boxes inside toy boxes), pre-clone badges, temporary open-and-Back navigation, the Submodule Manager, configuration, fixes, and submodule vs subtree, all in pictures. |
 | [Regex Guide](Regex-Guide) | Filter chips, substring/regex modes, the regex builder, and the search surfaces that use them. |
@@ -113,7 +115,9 @@ receipts as acceptance evidence.
   settings. GitHub organizations expose their complete repository lists and can be selected when
   publishing. GitLab endpoints use PAT authentication and Bitbucket uses app passwords; both
   providers can browse and clone repositories without exposing credentials to the renderer or
-  agent API.
+  agent API. Background fetch reuses a validated local remote default; explicit discovery has a
+  five-second lookup deadline plus five-second cleanup grace, and concurrent work shares one
+  in-flight system proxy resolver per exact URL.
 - **Per-account settings in a local git repo** — every settings or tabs change, including the
   versioned appearance defaults, auto-commits. Open
   **Edit → Settings History…** (`Ctrl+Alt+Z`) for a non-modal timeline with lazy diffs, undo, redo,
@@ -133,7 +137,8 @@ Every owner has its own strict setting, local Git repository path, and History m
 feature, repository-instance, and tab-instance changes never share a mutable timeline; undo, redo,
 and restore append audit commits. Repository workspace, toolbar, tabs, list-name, and logo owners
 can inherit their matching profile owner. A local appearance UUID keeps those histories stable when
-the working copy moves. Repository Settings therefore has no Appearance tab.
+the working copy moves. Rapid visual-control bursts persist only their latest normalized owner
+value before the commit debounce. Repository Settings therefore has no Appearance tab.
 
 The app identity editor can replace the in-app name and logo, then tune geometry, colors,
 typography, spacing, emphasis, and effects. It restores with the profile but does not rename the
@@ -148,7 +153,7 @@ the tonal workspace preview hides when a compact window needs the space.
 
 ![Material first-run welcome with a focused setup card and tonal workspace preview](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-welcome.png)
 
-![Appearance editor anchored beside its actual owner with History and a dedicated local Git path](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-customization.png)
+![Appearance editor anchored beside its actual owner with History, a dedicated local Git path, and burst-safe persistence](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-customization.png)
 
 ![Measured narrow toolbar with Build and Run and Commit and Push in the More actions surface](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-toolbar-overflow.png)
 
@@ -212,8 +217,10 @@ the tonal workspace preview hides when a compact window needs the space.
   safe repository-relative path and optional branch with exact-account routing, bounded progress,
   cancellation, and managed-list refresh.
 - **Temporary submodule navigation** — in the wider **Repository settings → Submodules** surface,
-  choose **Open & manage** on an initialized child to work there without adding it to the repository
-  list, Recent, or persisted last selection. Right-click the Back preview to open its element-owned
+  choose **Open temporary viewer** on an initialized child—or from a changed/new submodule commit
+  card—to inspect it read-only without adding it to the repository list, Recent, or persisted last
+  selection. **Close viewer** clears the temporary state and returns to the parent. Right-click the
+  Back preview to open its element-owned
   editor beside it; changes remain staged until Save. Adjacent **Subtrees** embeds add, pull, push,
   and split management. Back returns
   to the saved root; invalid or escaping paths fail closed without a partial import.

@@ -34,7 +34,7 @@ remote CI caught a macOS error-ordering defect without publishing; correction
 `98d93ccc` passed its full remote CI gate and published
 `v3.6.3-beta3-b0000000165`. Exact publication receipts are in `HANDOFF.md`.
 
-The [Guided Feature Gallery](Feature-Gallery) is the canonical 66-function visual index: every
+The [Guided Feature Gallery](Feature-Gallery) is the canonical 67-function visual index: every
 catalogued function or state owns one distinct screenshot rather than borrowing an overview image.
 
 - [The shell](#the-shell)
@@ -51,6 +51,8 @@ catalogued function or state owns one distinct screenshot rather than borrowing 
 - [Guided Git and GitHub functions](#guided-git-and-github-functions)
 - [GitHub API Explorer](#github-api-explorer)
 - [One-click commit & push](#one-click-commit--push)
+- [Build & Run output controls](#build--run-output-controls)
+- [Repair a failed build with Codex or OpenCode](#repair-a-failed-build-with-codex-or-opencode)
 - [Notification centre](#notification-centre)
 - [GitHub Actions panel](#github-actions-panel)
 - [Repository Releases](#repository-releases)
@@ -101,9 +103,10 @@ links to behavior, recovery, security, and test details for every workflow.
 
 ## Install on Windows
 
-Desktop Material's automated releases currently provide an x64 per-user
-installer. Open Windows PowerShell 5.1 or PowerShell 7 as your normal user and
-run:
+Desktop Material's automated releases provide an x64 per-user installer. The
+Windows package command also creates `GitHub Desktop-x64.zip`, and the gated
+release job requires that portable ZIP beside the installer and update-feed
+assets. Open Windows PowerShell 5.1 or PowerShell 7 as your normal user and run:
 
 ```powershell
 Microsoft.PowerShell.Utility\Invoke-RestMethod 'https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/script/install-windows.ps1' | Microsoft.PowerShell.Utility\Invoke-Expression
@@ -127,6 +130,19 @@ warns about the missing signature after verifying the GitHub digest, and it
 stops rather than selecting a different package on ARM64 or 32-bit Windows. To
 inspect or download the asset yourself, use the
 [latest release page](https://github.com/codingmachineedge/desktop-material/releases/latest).
+When the portable ZIP is present, download and extract it before starting the
+packaged executable; it does not run the Squirrel installer. The focused ZIP
+contract is green, but the first complete local package and remote release
+containing this new asset are still pending.
+
+While GitHub Actions is actively building a newer exact `main` commit, the
+About updater can show **New update coming soon** (or the selected Cantonese or
+bilingual equivalent). This remote state is never persisted and cannot make an
+update installable. Once the Release exists, the next normal update check takes
+over. Each automated Release lists bounded, sanitized commit subjects from the
+previous installer release through its exact target SHA. CI, installer, and
+Pages invocations use independent per-run groups, so a newer run never cancels
+or replaces older running or pending work.
 
 ## Creating a GitHub release
 
@@ -249,6 +265,23 @@ If the saved account has been signed out, lost permission, or needs organization
 you to re-authenticate or authorize SSO instead of claiming the repository is unassigned. Changing
 the account in Repository Settings propagates to Provider Triage immediately; an existing valid
 explicit binding is never silently replaced.
+
+The same repository account controls HTTPS Git network work: normal and scheduled **Fetch**,
+**Pull**, **Push**, the post-push refresh, pull-request refspec fetches, and remote default-branch
+lookup. A saved account that is unavailable fails safely rather than falling back to another
+GitHub.com identity. For an older unassigned repository, Desktop Material verifies same-host
+accounts against the remote and prefers an account that can push before a read-only account, then
+saves that verified choice for later operations.
+
+During background fetch, a local `refs/remotes/<remote>/HEAD` is reused only when it points inside
+that exact remote namespace and its target still exists. This avoids an expensive online
+default-branch scan on every scheduled refresh. Missing, malformed, dangling, or cross-remote refs
+still run one lookup with the repository's selected account. An explicit Fetch always refreshes
+the default with a five-second discovery deadline plus one final five-second process-cleanup grace
+window, so a generic host's rename is detected even when its old branch still exists and a missing
+child-process close event cannot hang the completed fetch. Concurrent preparations for the same
+remote URL share one in-flight system proxy lookup instead of multiplying resolver work after a
+timeout. Clone cancellation remains stricter and waits for the owned process to close completely.
 
 ---
 
@@ -418,6 +451,10 @@ and copies that exact path and opens the owner's **History** manager. Undo, redo
 audit commits; they never reset or rewrite a successful timeline. Switching profiles switches the
 profile, feature, repository-element, and tab-element repository roots and closes stale editors.
 
+Rapid slider, palette, and typography events are collapsed into the latest normalized owner value
+before one durable write and state update. A queued `get()` read, explicit flush, or History action
+remains an ordering barrier, and separately awaited changes keep their original sequence.
+
 The app identity editor covers the code-native logo and in-app name, geometry, color, typography,
 spacing, emphasis, and effects. It does not rename the signed executable or operating-system icon.
 
@@ -430,6 +467,12 @@ toolbar, or tab-strip background for its repository-specific values and an **Edi
 route. Right-click the actual repository-list name for Word-style typography or its actual logo for
 the safe vector studio. A repository can inherit the profile owner; **Edit profile default** keeps
 that profile editor anchored beside the same real logo.
+
+The toolbar editor includes text color, curated font family, 10–20 px title size, bold, italic,
+underline, strikethrough, small caps, case, character spacing, text effects, alignment, and a live
+toolbar preview. Profile controls can return to the Material theme. A repository stores only the
+properties it changes, so individual controls can inherit the profile or **Inherit profile** can
+clear the complete local typography layer.
 
 A local `desktop-material.appearance-id` UUID identifies the working copy across path moves. Each
 workspace, toolbar, tabs, list-name, and logo value still owns a separate local Git repository. The
@@ -451,11 +494,13 @@ Logo JSON is capped at 16 KiB, text and layer counts are bounded, and every valu
 the supported model. The studio never stores uploaded image bytes, HTML, or executable/raw SVG.
 Tabs and repository-list rows render only the app's code-generated SVG projection. Right-click an
 actual tab title for its own typography/color editor, dedicated repository, and history; structural
-tab state remains separate.
+tab state remains separate. Desktop Material initializes the clicked title before opening its editor.
+If an account/profile transition is still rebuilding that title owner, the editor stays closed and a
+localized status asks you to try again instead of taking down the app window.
 
 ![Layered custom repository-logo studio with a live preview and safe vector controls](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-repository-logo-studio.png)
 
-![Appearance editor anchored beside its actual owner with History and a dedicated local Git path](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-customization.png)
+![Appearance editor anchored beside its actual owner with History, a dedicated local Git path, and burst-safe persistence](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-customization.png)
 
 ---
 
@@ -484,6 +529,8 @@ interactive while a dialog is open.
 - **Drag a dialog by its header** to reposition it, and keep working in the app behind it.
 - **Click or focus a dialog to bring it to front**; multiple open dialogs **cascade** so you can see
   them all.
+- **Wheel or trackpad-scroll anywhere over dialog content**; nested lists and editors consume their
+  own range first, then the outer dialog continues at the nested edge.
 - OS-native pickers (file open/save) stay native.
 
 **Preferences** is the reference surface: an MD3 940×660 dialog with a left navigation rail, an
@@ -534,15 +581,19 @@ the dialog does not require page-level horizontal scrolling.
 
 ### Background auto-clone
 
-In the GitHub clone view, select the account, base directory, and parallel or one-at-a-time mode,
-then enable **Automatically clone new repositories**. Desktop Material records the current provider
-list as a baseline; it does not immediately clone every existing repository. Repositories discovered
-after that baseline are queued into the chosen directory in the background.
+Open **Settings → Clone queue** to manage the policy after the Clone dialog closes. Each signed-in
+hosted account has its own card: choose an absolute base directory, select **Parallel — up to 3 at
+once** or **Sequential — one at a time**, then enable **Automatically clone new repositories**. The
+GitHub clone view can configure the same policy. Desktop Material records the current provider list
+as a baseline; it does not immediately clone every existing repository. Repositories discovered after
+that baseline are queued into the chosen directory in the background.
 
 Discovery continues for the app lifetime after the Clone window closes. It refreshes periodically,
 does not open a progress dialog on its own, and posts a notification when a background queue starts
 or when refresh needs attention. The policy is account-specific and rejects invalid directories,
 oversized provider lists, duplicate/unsafe URLs, and URLs containing embedded credentials.
+Changing the directory or clone mode while the switch is on updates that account immediately.
+Turning it off stops new automatic batches without cancelling a clone that is already running.
 
 ### Pause, resume, and crash recovery
 
@@ -576,8 +627,14 @@ command console.
 
 ### GitHub API Explorer
 
-Open **API** in the repository rail to work against the GitHub host and account explicitly bound to
-the selected repository. The Explorer never falls back to another identity on the same host.
+Open **API** in the repository rail, or **Repository tools → API functions**, to work against the
+GitHub host and account explicitly bound to the selected repository. The Explorer never falls back
+to another identity on the same host. Eligible repositories receive a small set of safe read
+functions automatically, and each appears as a runnable button.
+
+Choose **Hide API tab** to remove the rail item for this repository. **Show API tab** in the API
+functions tool restores it. The full REST/GraphQL operation catalog and manual request builder are
+available only after choosing **Add or edit an API function**.
 
 - Search the complete current catalog of **1,206 REST operations** by method, path, summary, or
   operation ID, narrow it by category, or choose the **New operations** scope to see exactly the
@@ -644,30 +701,65 @@ clipping controls below the viewport.
 
 Open **Repository → Manage sparse checkout…** to keep selected directories in a large worktree.
 The side panel reports whether sparse checkout is enabled and guides each change through
-**Select → Review → Apply**:
+**Choose/Adjust/Restore → Review selection → Apply and refresh**:
 
-1. **Select** one repository-relative directory root per line. Slashes are normalized, while
+1. **Choose/Adjust/Restore** one repository-relative directory root per line. Slashes are normalized, while
    absolute paths, traversal, option-like input, control characters, blanks, duplicates, and
    over-limit selections are rejected. State-aware guidance says whether the selection is empty,
    needs correction, or is ready for review.
-2. **Review** the frozen normalized selection before Git changes the worktree. The bounded review
+2. **Review selection** freezes the normalized input before Git changes the worktree. The bounded review
    shows every selected root. When cone mode is already enabled, it also reports added, removed,
    and unchanged selection entries; these counts describe directory-root entries rather than
    predicting individual local files.
-3. **Apply** the reviewed operation and let Desktop Material refresh repository state. Cancellation
+3. **Apply and refresh** the reviewed operation. Cancellation
    remains available while Git is changing the worktree. Success, cancellation, or failure stays
    on the result phase until you edit the selection or request a manual refresh.
+
+The three-step guide remains visible above the scrolling editor and review body. On a compact
+window, its steps stack inside the sheet instead of covering content or forcing sideways scrolling.
 
 Choose **Review enable** only after the valid-directory count and exact normalized review match
 your intent. Reapply and disable have their own review confirmations; disabling restores the full
 tracked working tree without changing commits or history. The verified disabled state below leaves
 all working-tree paths eligible to appear locally.
 
-![Sparse-checkout directory editor in its disabled state](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-sparse-checkout.png)
+![Guided sparse-checkout sheet in its disabled Choose state with the persistent three-step guide and directory editor](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-sparse-checkout.png)
+
+![Guided sparse-checkout sheet with Review active, the editor locked, and the exact normalized docs selection](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-sparse-checkout-safe.png)
 
 These forms wrap labels and stack actions as space narrows. Page-level sideways scrolling is not
 part of the workflow; only inherently spatial content such as code, diffs, and logs may scroll
 horizontally when preserving columns is necessary.
+
+### Preview an ordinary pull
+
+Choose the primary **Pull _remote_** action in the toolbar, or **Pull** from the
+application menu, when the current branch has incoming work. Desktop Material
+fetches the configured remote first; if that fetch fails, the review stops
+instead of displaying an older remote-tracking ref as fresh data.
+
+The review identifies the local and upstream branches and their captured object
+IDs, shows ahead/behind counts and the effective fast-forward, merge, rebase,
+merge-preserving rebase, interactive-rebase, or blocked fast-forward-only
+route, and lists up to 25 incoming commits and 100 incoming changed files. The
+file list describes the upstream side from the merge base, so local-only files
+do not appear as incoming. Overflow counts keep larger pulls explicit.
+
+**Pull reviewed commit** is available only for a completely clean worktree.
+After confirmation, Desktop Material refreshes state and revalidates the local
+branch, upstream ref, and both full OIDs. It integrates the exact reviewed
+upstream OID already fetched, without a second network fetch; if either side
+changed, the stale review is cleared until **Refresh preview** succeeds. The
+modal review remains open while Git starts and runs, preventing an in-app
+branch switch from changing the reviewed pull destination.
+
+The sheet follows English, playful Hong Kong-style Cantonese, or bilingual
+language mode. It applies to ordinary manual pull actions only. Scheduled
+**Automatically pull** runs and explicitly noninteractive local-agent pull
+commands keep their direct automation paths and safety checks, while Pull All
+and batch sync retain their own review and result surfaces.
+
+![Reviewed ordinary Git pull with exact branch identities, incoming commits, changed files, and a clean-worktree confirmation gate](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-pull-preview.png)
 
 ### Rebase the current branch
 
@@ -735,11 +827,110 @@ see [Automation](Automation).
 
 When a selected file is larger than GitHub's ordinary 100 MiB object limit and release-backed
 **cheap LFS** is available, every commit entry point prepares it before invoking Git. The commit
-button reports **Preparing…**, upload progress, and final source verification; only the small-pointer
-commit says **Committing … to _branch_**. New uploads skip compression: a file fitting the release-asset cap is
-stored as one raw asset, while a larger file is split into ordered raw ranges. Downloads verify each
-range and the complete file before replacing the pointer. Existing compressed cheap-LFS pointers
-remain readable for backward compatibility.
+button reports hashing, bounded upload progress, and final source verification; 100% appears only
+after GitHub accepts or the app reconciles the exact asset, and only the small-pointer commit says
+**Committing … to _branch_**.
+
+Desktop Material first uses a bounded exact-length `gh api` upload when GitHub CLI exists in its
+trusted Program Files location. This avoids opening Electron's native upload pipe, which can crash
+the app if its remote data-pipe consumer closes during a write. The app
+uses the selected account and host, streams and hashes only the validated file range, passes the
+token through an isolated temporary child environment rather than the command line, and tears down
+the CLI on cancel or app quit. Before uploading again, it scans all ten bounded Release pages once;
+if an exact-name object exists, later checks poll only its ID. A completed exact-size/digest asset is
+reused, while a persistent `starter` asset fails closed so it cannot be overwritten or mistaken for
+success.
+
+If the trusted CLI is unavailable, Desktop Material retains Electron's memory-bounded chunked
+compatibility transport. Two minutes without forward network progress aborts that request instead
+of leaving the panel indefinitely at 0% or 1%; choose the manual flow below if it cannot complete.
+
+For explicit recovery, choose **Manual upload** beside the progress controls. Desktop Material
+stops that attempt and places all remaining files into one temporary **upload-these-files** folder.
+Whole-file assets use symlinks, hardlinks, or copies; files above the Release limit become ordered
+`.partNNN` range copies made with a bounded buffer. The commit button shows live preparation
+percentage while the app hashes and stages those bytes. It checks the temporary volume before the
+worst-case handoff copy and reports insufficient space instead of filling the disk. It opens the exact selected
+Release edit/upload page first, then puts that folder in front: select all prepared files, drag them
+onto GitHub's asset drop zone, and let the browser finish the upload (then choose its save/update
+action if shown). The app detects only new exact-name assets, downloads and hashes all of them,
+rechecks every source, writes the pointers, and resumes the same commit automatically. Older GitHub
+Enterprise versions safely fall back to the repository Releases listing. **Cancel** stops either
+path until the verified pointer commit begins; that short final mutation phase finishes as one
+reviewed operation. The app waits for and verifies every multipart asset before writing the pointer. New uploads
+otherwise skip compression: a file fitting the release-asset cap is stored as one raw asset, while a
+larger file is split into ordered raw ranges. Downloads verify each range and the complete file before
+replacing the pointer. Existing compressed cheap-LFS pointers remain readable for backward
+compatibility.
+
+Each Cheap LFS Release holds at most 1,000 assets. Desktop Material counts all ten asset pages and
+uses `assets`, then `assets-2`, `assets-3`, and later buckets as needed. A multipart file or one
+manual batch always stays together; if the current bucket lacks enough slots, every asset in that
+group moves to the next Release and its pointer stores the exact tag. Assets still marked
+`starter` by GitHub reserve a slot but remain unavailable until GitHub reports them uploaded. New
+asset buckets are prerelease drafts, so publishing one cannot replace the installer update feed.
+
+The compatibility Electron path reads even a multi-gigabyte part incrementally
+instead of retaining one in-process request body.
+
+Open the repository rail's **Large files** destination to manage the pointers directly. It lists
+and searches original repository-relative paths, pins reviewed files, and materializes one or all
+pointer files without requiring you to find their backing assets in GitHub Releases. Materialize all
+reuses one paginated inventory per Release instead of repeating the same API pages for every pointer.
+
+The prepared folder is flat because GitHub Release assets cannot contain subfolders. Cheap LFS still
+remembers every original repository-relative path: files in nested folders return to those exact
+paths, and duplicate basenames receive distinct hash-suffixed asset names.
+The flat names are reserved case-insensitively, so names that differ only by Windows casing remain
+distinct too.
+
+---
+
+## Build & Run output controls
+
+Open **Build & Run** and start the selected project profile. The log panel keeps three output
+navigation/display choices in its header:
+
+- **Scroll to bottom** jumps to the newest line once and does not change another setting.
+- **Auto-scroll output** starts enabled and follows incoming lines. Scrolling upward to read older
+  output pauses and saves this setting; enable it again to jump back to the tail and resume following.
+- **Truncate long lines** starts disabled. Enabling it displays each long line on one row with an
+  ellipsis. It does not delete output: disabling it restores normal wrapping, and **Copy all output**
+  always retains the complete line.
+
+Auto-scroll and truncation persist locally when the panel or app is reopened. Their pressed states
+and accessible names follow English, playful Hong Kong Cantonese, and bilingual language mode.
+
+---
+
+## Repair a failed build with Codex or OpenCode
+
+When Build & Run fails, choose **Fix with Codex** or **Fix with opencode**. The
+launch sheet lets you switch between the two local CLIs; that choice is saved
+for this repository and is also available under **Repository settings → Build &
+Run**. **Send to Codex/OpenCode** uses the same selector for a bounded free-form
+repository request.
+
+Nothing starts when the button merely appears. If the selected CLI is absent,
+Desktop Material shows its exact npm install command and waits for consent. If
+it is not signed in, open a terminal and run the displayed `codex login` or
+`opencode auth login` command. Never paste a key, password, or token into the
+dialog.
+
+Auto-approve is a separate per-run choice and defaults off. With it off, an
+agent can stop when an action needs approval. With it on, Codex still retains
+its repository workspace-write sandbox and OpenCode retains its repository
+permission block. Both agents stream bounded output to Build & Run, and **Stop**
+terminates the owned process tree and prevents the verification rerun from
+starting. A selected nested project folder is included in the bounded prompt,
+while the repository root remains the actual process and sandbox root.
+
+Unless you cancelled it, Desktop Material starts Build & Run again after the
+agent exits. Trust the rerun result—not an agent's message or exit code—to decide
+whether the repair worked. Review Changes after cancellation or a failed rerun
+because partial edits may remain. A trusted repository's `.codex/config.toml`
+can still enable MCP servers, so review project Codex configuration before using
+repair; Desktop Material does not claim to isolate project MCPs.
 
 ---
 
@@ -865,6 +1056,8 @@ live Windows x64 proof below shows the resulting searchable, collapsible log vie
 Open **Releases** from the repository rail to work with the selected GitHub repository without
 losing its account context. The dashboard summarizes the releases currently loaded, including
 stable, prerelease, and draft counts, combined asset/download totals, and the latest stable release.
+The desktop catalog uses a wider 420–560 px pane and larger rows and controls; below 900 px it
+stacks above the detail pane instead of squeezing text.
 
 - Search the loaded catalog with fuzzy, substring, or regular-expression matching, optionally
   case-sensitive, and combine it with the **Published**, **Pre-release**, or **Draft** status filter.
@@ -1003,7 +1196,8 @@ list.
   that exact branch, requires a fast-forward merge, and then runs
   `docker compose up --detach --build`. A mismatched branch or non-fast-forward update stops without
   a reset, force operation, or automatic checkout. **Deploy Docker now** runs the same bounded,
-  output-redacted SSH recipe on demand.
+  output-redacted SSH recipe on demand. Host-key, passphrase, password, generic Git credential, and
+  GitHub sign-in prompts share one FIFO, so concurrent prompts appear and settle one at a time.
 - Open the wider **Repository settings → Submodules** surface and choose **Add submodule…** to browse GitHub.com,
   Enterprise, GitLab, or Bitbucket with the appropriate exact account, or enter an HTTPS, SSH, or
   local Git URL. Review the repository-relative checkout path and optional branch; Desktop rechecks
@@ -1016,10 +1210,11 @@ list.
   rows show a submodule badge whose details dialog can clone any submodule as its own repository.
   New to submodules? The beginner-friendly [Submodules](Submodules) page walks the whole workflow
   in plain words and pictures.
-- On any initialized Submodule Manager row, choose **Open & manage** to use that checked-out
-  child in the current workspace without importing it. It does not enter the repository list,
-  Recent, or the persisted last selection. The context bar's Back control returns to the saved
-  root repository; repeated Open or Back activation is coalesced, so it cannot create another tab
+- On any initialized Submodule Manager row or changed/new submodule commit card, choose **Open
+  temporary viewer** to inspect that checked-out child read-only in the current workspace without
+  importing it. It does not enter the repository list, Recent, or the persisted last selection.
+  The context bar's **Close viewer** action and Back control both return to the saved root and
+  clear temporary state; repeated Open, Close, or Back activation cannot create another tab
   or repository entry. Right-click the actual Back control to open the same anchored editor and
   save its profile-wide style or label immediately.
   Uninitialized, stale, invalid-Git, traversal, sibling-prefix, and symlink/junction escape targets
@@ -1084,6 +1279,18 @@ restores the persisted window tab state.
 Open **Settings → Agent access** and turn on **Enable local agent server**. The panel shows the
 random loopback address, MCP URL, and bearer token; reveal/copy the token only for a trusted local
 client, and use **Regenerate token** to disconnect existing clients immediately.
+
+For the phone-first site, select **Paired LAN devices**, start the server, and choose **Open mobile
+connection page** in the **Mobile connection** card. Desktop Material replaces any old pairing code
+and opens a fresh five-minute one-use `/connect` link in the default browser. The secret stays in the
+URL fragment, so it is not sent to the site server, and the mobile page removes it from browser
+history before exchange. Selecting the button again invalidates the previous code. In Local-only or
+stopped-server state, the card remains visible and explains which prerequisite is missing instead of
+opening an unusable link.
+
+Set the remote-site address and optional HTTPS gateway in the same panel before pairing. Direct LAN
+HTTP authenticates but does not encrypt traffic; use a trusted private network or configured HTTPS
+gateway. A browser-open failure reports a generic error without copying the pairing secret into logs.
 
 - HTTP-capable MCP clients connect to the displayed `/mcp` URL with an
   `Authorization: Bearer …` header.

@@ -4,7 +4,7 @@
 
 Treat every gallery entry as part of a workflow: find the capability, open its named surface, review the exact scope, and keep the resulting evidence.
 
-This page maps 66 named, user-facing visual functions and states to a one-screenshot-per-function
+This page maps 67 named, user-facing visual functions and states to a one-screenshot-per-function
 acceptance gallery. Every view
 uses synthetic accounts, repositories, issues, pull requests, workflow runs, logs, and artifact
 metadata; no personal path, credential, or account identifier belongs in the image set.
@@ -62,7 +62,7 @@ active profile's style, label, and explicit language mode.
 | --- | --- |
 | `material-app-identity-workspace.png` | Restart-restored profile app identity and favorite repository tab |
 | `material-welcome.png` | Material first-run task card and responsive workspace preview |
-| `material-customization.png` | Editor anchored beside its actual visual owner with dedicated Git history and repository path |
+| `material-customization.png` | Editor anchored beside its actual visual owner with burst-coalesced persistence, dedicated Git history, and repository path |
 | `material-repository-logo-studio.png` | Layered custom repository-logo studio with live preview and safe transfer controls |
 | `material-toolbar-overflow.png` | Measured narrow toolbar with Build & Run and Commit & Push in More |
 | `material-tab-appearance-word.png` | Word-style tab typography, alignment, and independent color palettes |
@@ -70,12 +70,13 @@ active profile's style, label, and explicit language mode.
 | `material-tab-search.png` | Runtime tab search across names, aliases, paths, and clone URLs |
 | `material-actions-cancel.png` | Exact workflow-run cancellation review with ref, actor, and commit context |
 | `material-rebase-review.png` | Reviewed current→target rebase with ahead/behind state and commit preview |
+| `material-pull-preview.png` | Freshly fetched ordinary pull review bound to one exact upstream OID |
 | `material-shallow-clone-safe.png` | Reviewed shallow clone with a bounded commit depth |
 | `material-clone-account-fallback.png` | Generic HTTPS clone completed through exact-origin signed-in account fallback |
 | `add-submodule-dialog.png` | Clone-style Add Submodule review with source, checkout path, and branch |
 | `material-submodule-context.png` | Initialized submodule opened temporarily with context and Back to the persisted root |
 | `material-pull-all-account-fallback.png` | Pull all with per-repository results and exact-origin account retry |
-| `material-sparse-checkout-safe.png` | Validated cone-mode sparse-checkout review |
+| `material-sparse-checkout-safe.png` | Persistent guided review with the locked editor and exact normalized selection |
 | `material-history-deepen.png` | Deepen-history result without exposing the account used |
 | `material-remote-manager.png` | Reviewed named-remote administration |
 | `material-native-pull-request.png` | Native pull-request creation with bounded metadata |
@@ -125,7 +126,7 @@ active profile's style, label, and explicit language mode.
 | `material-actions-pending-deployments.png` | Deployment environment review and history |
 | `material-history-deepening.png` | Full-history state after a verified deepen |
 | `material-shallow-clone.png` | Shallow-clone commit-depth controls |
-| `material-sparse-checkout.png` | Sparse-checkout directory editor |
+| `material-sparse-checkout.png` | Persistent three-step sparse-checkout guide in its disabled Choose state |
 
 ## App identity and portable tabs
 
@@ -138,6 +139,15 @@ customization/history context use the same profile/repository ownership model.
 
 ## Clone, pull, and working-tree scope
 
+The ordinary toolbar and application-menu Pull actions fetch before opening a
+bounded review of the exact local/upstream identities, incoming commits,
+changed files, and integration route. Dirty or conflicted worktrees cannot
+confirm. The final preflight rejects a stale identity and integrates only the
+reviewed upstream OID without another fetch; scheduled and local-agent
+automation remain noninteractive.
+
+![Reviewed ordinary Git pull with exact branch identities, incoming commits, changed files, and a clean-worktree confirmation gate](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-pull-preview.png)
+
 ![Reviewed shallow clone with a bounded commit depth](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-shallow-clone-safe.png)
 
 ![Generic HTTPS clone completed through exact-origin signed-in account fallback](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-clone-account-fallback.png)
@@ -148,7 +158,7 @@ customization/history context use the same profile/repository ownership model.
 
 ![Pull all showing a neutral exact-origin signed-in account fallback result](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-pull-all-account-fallback.png)
 
-![Validated cone-mode sparse-checkout review](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-sparse-checkout-safe.png)
+![Persistent guided sparse-checkout review with the editor locked and exact normalized selection](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-sparse-checkout-safe.png)
 
 ![Deepen-history result without displaying the account used](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-history-deepen.png)
 
@@ -157,8 +167,27 @@ customization/history context use the same profile/repository ownership model.
 Oversized files are prepared and uploaded through release-backed cheap LFS before
 Git creates the branch commit. New uploads use raw bytes, retain one asset when
 it fits the release limit, and use ordered raw ranges when it does not. The
-composer names preparation, upload, and verification separately, then reserves
-**Committing to _branch_** for the small pointer commit.
+composer names hashing, release preparation, upload progress, and verification
+separately, then reserves **Committing to _branch_** for the small pointer
+commit. An isolated trusted GitHub CLI exact-range transport runs first so the
+crash-prone Electron upload pipe is not opened when `gh` is available; its
+bounded reconciliation scans the full asset inventory
+once and then polls only one exact asset ID. The adjacent **Manual upload**
+action remains the explicit recovery: it stops the automatic transfer, opens one
+temporary folder containing every remaining whole-file or ordered `.partNNN`
+asset, reports throttled hash/staging progress after a worst-case temp-space
+preflight, and resumes only
+after newly detected browser uploads and all local sources pass SHA-256
+verification.
+
+The repository rail's direct **Large files** manager lists and searches the
+original nested pointer paths, pins reviewed files, and materializes one or all
+pointer files without sending users through GitHub Releases.
+
+Every repository bucket is bounded to GitHub's 1,000-asset Release limit.
+Whole multipart files and whole manual batches roll together from `assets` to
+`assets-2`, `assets-3`, and later exact pointer tags; processing assets count
+toward capacity but cannot be downloaded until GitHub marks them uploaded.
 
 ## Repository administration
 
@@ -171,11 +200,13 @@ reachable. **Repository settings → Submodules → Add submodule…** opens the
 same provider/URL chooser as Clone, then reviews the safe relative destination
 and optional tracked branch before Git starts. The wider settings surface also
 shows the profile-wide Back preview; right-clicking it opens that element's
-editor beside it, with edits staged until the settings dialog is saved. An initialized row's
-**Open & manage** action opens that child temporarily without adding it to the
-repository list, while the adjacent **Subtrees** tab embeds add, pull, push, and
-split management; stale, invalid, or escaping targets fail closed. The
-reviewed current-branch
+editor beside it, with edits staged until the settings dialog is saved. An
+initialized row or changed/new submodule commit card's **Open temporary
+viewer** action opens that child read-only without adding it to the repository
+list. The context bar's visible **Close viewer** action clears the temporary
+state and returns to the parent, while the adjacent **Subtrees** tab embeds add,
+pull, push, and split management; stale, invalid, or escaping targets fail
+closed. The reviewed current-branch
 rebase uses searched target selection, ahead/behind context, a bounded commit
 preview, fresh safety/ref checks, and the existing conflict continue/abort
 path; it never force-pushes automatically.
@@ -198,13 +229,15 @@ path; it never force-pushes automatically.
 
 ## GitHub lifecycle
 
-The repository rail now includes a GitHub API Explorer for expert integration
-work. Its complete searchable catalog covers all 1,206 current REST operations
-and can isolate exactly the 10 additions since the prior pinned 2026-03-10
-catalog. REST and GraphQL requests use only the account and provider host bound
-to the selected repository; every mutation stops for exact-request review,
-while returned headers and bodies are bounded and credential-redacted before
-display.
+The repository rail now includes a hideable, functions-first GitHub API
+surface for expert integration work. Eligible repositories receive safe,
+repository-bound read functions automatically, and **Repository tools → API
+functions** provides the same actions as runnable buttons. The complete REST
+and GraphQL operation catalog remains available through the explicit advanced
+builder for custom functions. Requests use only the account and provider host
+bound to the selected repository; every mutation stops for exact-request
+review, while returned headers and bodies are bounded and credential-redacted
+before display.
 
 Named API functions turn a reviewed REST or GraphQL definition into a reusable
 app extension. Each function is versioned in the active profile, fingerprinted,
@@ -307,9 +340,14 @@ text layers, transforms and colors in a live preview with undo/redo and safe
 JSON transfer; a repository can inherit or edit its profile default without
 accepting executable SVG. Measured toolbar overflow remains unchanged.
 
+High-frequency visual controls now collapse each synchronous burst into the
+latest normalized owner value before one durable write and notification. Queued
+`get()` reads, flushes, and History remain ordering barriers, so the responsive
+path does not weaken the dedicated audit timeline.
+
 ![Material first-run welcome with a focused setup card and tonal workspace preview](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-welcome.png)
 
-![Appearance editor anchored beside its actual owner with History and a dedicated local Git path](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-customization.png)
+![Appearance editor anchored beside its actual owner with History, a dedicated local Git path, and burst-safe persistence](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-customization.png)
 
 ![Layered custom repository-logo studio with live preview and safe transfer controls](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-repository-logo-studio.png)
 
@@ -322,6 +360,17 @@ accepting executable SVG. Measured toolbar overflow remains unchanged.
 ![Runtime repository-tab search matching an active repository by name and path](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-tab-search.png)
 
 ## Material shell and accessibility
+
+The Settings rail now includes **Clone queue** as a first-class destination.
+Each signed-in account owns a readable card with a folder picker,
+parallel/sequential selector, enabled switch, live status, and a bounded safety
+note; empty-account and invalid-directory states remain explicit. **Agent
+access** keeps its **Mobile connection** card discoverable in every mode, then
+enables one action only when Paired LAN mode is running. That action replaces
+the old pairing code and opens a fresh one-use fragment link in the default
+browser. Both surfaces supply English, playful Hong Kong-style Cantonese, and
+compact bilingual copy and remain vertically reachable in the Settings scroll
+owner.
 
 ![Material Changes workspace and commit flow](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-workspace-changes.png)
 
@@ -379,4 +428,4 @@ authentication choice, or remediation remain decision dialogs.
 
 ![Shallow-clone commit-depth controls](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-shallow-clone.png)
 
-![Sparse-checkout directory editor](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-sparse-checkout.png)
+![Persistent three-step sparse-checkout guide in its disabled Choose state](https://raw.githubusercontent.com/codingmachineedge/desktop-material/main/docs/assets/screenshots/material-sparse-checkout.png)

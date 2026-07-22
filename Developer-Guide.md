@@ -93,7 +93,8 @@ settings:
   catalog when restored or externally edited state is invalid.
 - Per-tab title/background styling is migrated out of `tabs.json` into that tab's dedicated element
   repository; `tabs.json` remains structural. The bounded recent-color list is an ordinary profile
-  setting.
+  setting. History/path reads are nullable during owner startup; editor opening ensures the clicked
+  tab and fences async completion by coordinator, profile key, tab existence, and edit revision.
 - Optional `isPinned` and `openedAt` values share that serialized tab model. Missing legacy values
   keep migration-safe defaults and profile serialization preserves unknown newer fields. Close and
   arrange mutations must use `RepositoryTabsStore` so they remain ordered on the same profile queue
@@ -149,7 +150,7 @@ The current maintenance additions in this section are implemented but remain sub
 integrated production/headless/publication gate. Historical gallery references do not imply that
 new acceptance has already completed.
 
-The [Guided Feature Gallery](Feature-Gallery) is the machine-checked documentation manifest for 68
+The [Guided Feature Gallery](Feature-Gallery) is the machine-checked documentation manifest for 67
 synthetic, user-facing visual functions and states associated with these subsystems. Each function
 owns one distinct tracked PNG; missing, duplicate, and unassigned assets fail the catalog contract.
 Keep captures free of personal paths, account identifiers, credentials, signed URLs, and unbounded
@@ -190,7 +191,10 @@ publication, release, or cleanup evidence.
   `app/src/ui/repository-logo/` renders the safe SVG projection, full studio,
   and bounded 128-entry shared async cache. It never accepts raw SVG or image bytes.
   `app/src/ui/app-theme.tsx` applies only normalized data attributes and tokens, including the
-  finite profile/repository attributes. Feature highlighting is gated per
+  finite profile/repository attributes. Toolbar typography reuses the safe tab-text model with a
+  20 px toolbar ceiling, strips background highlighting, projects only bounded CSS variables, and
+  publishes a stable signature so `toolbar.tsx` invalidates retained overflow measurements.
+  Feature highlighting is gated per
   `[data-dm-feature][data-dm-feature-highlighted]`, never by one global body switch. Explicit
   entry-point markers keep upstream and mixed controls neutral.
   `app/src/ui/toolbar/toolbar-overflow-layout.ts` keeps
@@ -218,6 +222,13 @@ publication, release, or cleanup evidence.
   cancellable/terminal status contract. Cancellation must GET/revalidate the exact
   repository/account/run immediately before one normal POST, deduplicate in-flight submission, and
   poll a terminal state; do not surface force-cancel as the primary action.
+  `.github/workflows/build-installers.yml` is also the express Windows x64 release lane: a successful
+  exact-main CI run packages directly, while a manual main dispatch runs Linux lint, Windows x64
+  trampoline/unit/script tests, and packaging in parallel. It preserves the package as a short-lived artifact before one
+  create-only `gh release create`, uses a deterministic commit-count version, and never replaces an
+  existing tag. `.github/actions/setup-ci-environment/action.yml` may cache exact installed
+  dependencies, but never build output, installers, release assets, credentials, or runtime
+  configuration.
 - **Guided Git administration** — named Repository Tools panels live in
   `app/src/ui/repository-tools/`; bounded models and operations live in
   `app/src/lib/git/format-patch.ts`, `app/src/lib/git/structured-commit-rewrite.ts`,
@@ -321,7 +332,9 @@ The Material Design 3 look is built from a layered SCSS system under `app/styles
   workspace chrome, surfaces, elevation, and layout that give the app its M3 structure. Normalized
   resolved profile/repository appearance values become finite `data-dm-*` attributes on the
   document body; per-feature owners use their own data attribute. Selectors map only those bounded
-  values back to tokens instead of accepting arbitrary CSS.
+  values back to tokens instead of accepting arbitrary CSS. Toolbar text color, family, size,
+  emphasis, case, spacing, effect, and alignment are safe variables guarded by the toolbar
+  typography signature; they target labels rather than icons or semantic progress chrome.
 - **`app/styles/ui/` partials** — one partial **per component** (`_changes.scss`, `_dialog.scss`,
   `_branches.scss`, `_ci-status.scss`, …). Components pull colors and shape from the token layer
   rather than hard-coding hex values.
@@ -360,6 +373,31 @@ yarn start
 `yarn start` runs the development launcher (`script/start.ts`), which builds and boots the Electron
 app with hot-reload for the renderer. From there, standard fork tasks — lint, typecheck, and the
 packaging scripts — follow the same `yarn <script>` convention defined in `package.json`.
+
+### Codex/OpenCode build-fix runner
+
+The Build & Run dispatcher owns the provider-neutral lifecycle and the main
+process owns separate typed IPC handlers for Codex and OpenCode. Codex detection
+spawns `codex --version` and `codex login status` with `shell: false`.
+Execution spawns the verified Codex stdin form with the root
+`--ask-for-approval` option before `exec`, `workspace-write`, an explicit
+`on-request`/`never` policy, `--disable hooks`, `--ephemeral`,
+`--ignore-user-config`, `--ignore-rules`, and `--color never`. The repository is
+the child `cwd`; neither its path nor the natural-language prompt is put in
+argv. A validated nested profile directory is bounded and supplied in stdin
+context only. Codex CLI 0.144 has no verified blanket MCP-disable override, so
+trusted project `.codex/config.toml` remains part of the repository trust
+boundary; do not claim project MCP isolation.
+
+Keep prompt, line, dialog, and store bounds intact. Cancellation must continue
+through the shared process-tree teardown. An operation must remain owned by its
+exact renderer `WebContents`: reject duplicate IDs, scope cancellation to the
+owner, and abort-and-await on navigation or destruction. New providers must not
+bypass the dispatcher's `startBuildRun(repository)` verification rerun unless
+the owning renderer operation was cancelled; **Stop** must fence that rerun.
+Focused tests live under `app/test/unit/lib/build-run`,
+`app/test/unit/main-process/build-run`, and `app/test/unit/ui`; the typed IPC
+inventory is enforced by `app/test/unit/ipc-contract-test.ts`.
 
 ---
 
