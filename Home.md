@@ -43,6 +43,19 @@ into named app functions rather than a searchable command or endpoint catalogue.
 > and release-gate continuation is not covered by those receipts: its exact
 > commit, integrated verification, push, CI/Pages/wiki, and Release remain
 > pending. No new screenshot is claimed for it.
+>
+> The July 24 feature wave is pushed as
+> [`f9e07c9c42`](https://github.com/Ding-Ding-Projects/desktop-material/commit/f9e07c9c4214a893133a4ea03f4e47d5df85b699):
+> Preferences settings search, a tab-strip overflow dropdown, an optional
+> off-by-default audio system (bilingual TTS narrator, synthesized sound
+> effects, per-repository music, a new Settings → Sound pane) with 243
+> pre-generated narration/melody assets, a local GitHub Actions runner
+> (act + Docker), and dual-cap commit/push batching with detailed progress
+> and auto-gc isolation. Local verification: clean `tsc`, green full unit
+> suite, and an adversarial multi-agent review; its remote CI, CodeQL,
+> Pages, and Release receipts are running and not yet claimed. Details in
+> [`ROADMAP.md`](https://github.com/Ding-Ding-Projects/desktop-material/blob/main/ROADMAP.md)
+> and [`HANDOFF.md`](https://github.com/Ding-Ding-Projects/desktop-material/blob/main/HANDOFF.md).
 
 M21 closes the complete 30-item GitHub Desktop demand brief: exact account and
 repository identity, native PR review/creation/activity, selective and external
