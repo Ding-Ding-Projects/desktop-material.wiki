@@ -56,6 +56,23 @@ into named app functions rather than a searchable command or endpoint catalogue.
 > Pages, and Release receipts are running and not yet claimed. Details in
 > [`ROADMAP.md`](https://github.com/Ding-Ding-Projects/desktop-material/blob/main/ROADMAP.md)
 > and [`HANDOFF.md`](https://github.com/Ding-Ding-Projects/desktop-material/blob/main/HANDOFF.md).
+>
+> The same-day mega wave is pushed as
+> [`72876526d4`](https://github.com/Ding-Ding-Projects/desktop-material/commit/72876526d401067e08db7536bbaebc75dd89bab3):
+> the bundled narration/melody assets now play at runtime (serialized
+> bilingual queue with live-TTS fallback), push/fetch/pull and Build & Run
+> phases have distinct sound cues, every repository gets a deterministic
+> synthesized music theme, recognized Git failures offer safe classified
+> one-click fixes, large repositories get native handling (maintenance
+> suppression, stale-lock recovery, explicit status state, idle repack),
+> the stash inventory is searchable with the full regex builder, and small
+> dialogs no longer clip the regex builder. Final gate: a complete unit
+> suite run with zero failures; remote CI/CodeQL/Pages receipts were
+> running at publish time. The full changelog history (genesis → today) is
+> in [Discussions #5–#21](https://github.com/Ding-Ding-Projects/desktop-material/discussions/5),
+> with per-push changelogs in
+> [#4](https://github.com/Ding-Ding-Projects/desktop-material/discussions/4) and
+> [#28](https://github.com/Ding-Ding-Projects/desktop-material/discussions/28).
 
 M21 closes the complete 30-item GitHub Desktop demand brief: exact account and
 repository identity, native PR review/creation/activity, selective and external
