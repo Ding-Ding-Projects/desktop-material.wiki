@@ -19,13 +19,17 @@ focuses on what Desktop Material adds on top.
 The numbered roadmap now extends through M27. M0–M21 and M23 have published
 receipts; M22 keeps its separate visual refresh, and the acceptance/publication
 state for M24–M27 is recorded in the repository's `ROADMAP.md` and `HANDOFF.md`.
-The latest fully published baseline is `7edca120c5`, whose CI, code-scanning,
-and installer workflows passed before release `v3.6.3-beta3-b0000040881`
-published all six required assets. The tab-group, command-palette, Alt-key,
-release-gate, and Cheap LFS UI continuation is pushed at implementation
-checkpoint `58be6fe595`; its exact production build and isolated off-screen
-interaction passed locally. Exact final remote CI/Pages/wiki and Release
-verification remains pending.
+The July 22 feature continuation is published at `f7b4760a13` with exact-source
+CI, code scanning, Pages/wiki, and six-asset Windows installer Release
+verification. Updater recovery commits `241cc90ce9` and `04246fdf12` are also
+published and were accepted from an installed legacy build through the new
+alphabetic-`z` release lane. July 23 Cheap LFS registry storage and automatic
+push batching and the responsive Releases correction are published through
+`c22e29a03a`. Exact-source cloud, CI, CodeQL, Pages, and installer run
+`30057456712` passed; the latter published immutable six-asset Release
+`v3.6.3-beta3-zadthusbjk`. The live Bambu cloud/verifier and initial 10/10 clone
+integrity proofs are complete; the serialized materialization correction keeps
+its final UI receipt in `HANDOFF.md`.
 
 The temporary-submodule changeset completed its local ten-pass, final post-build
 child/Back, and fresh-bundle duplicate Open/Back race inspections, including
@@ -34,7 +38,7 @@ remote CI caught a macOS error-ordering defect without publishing; correction
 `98d93ccc` passed its full remote CI gate and published
 `v3.6.3-beta3-b0000000165`. Exact publication receipts are in `HANDOFF.md`.
 
-The [Guided Feature Gallery](Feature-Gallery) is the canonical 73-scene visual index: every
+The [Guided Feature Gallery](Feature-Gallery) is the canonical 77-scene visual index: every
 catalogued function or state owns one distinct screenshot rather than borrowing an overview image.
 
 - [The shell](#the-shell)
@@ -57,6 +61,7 @@ catalogued function or state owns one distinct screenshot rather than borrowing 
 - [Notification centre](#notification-centre)
 - [GitHub Actions panel](#github-actions-panel)
 - [Repository Releases](#repository-releases)
+- [Repository Packages](#repository-packages)
 - [UI scaling](#ui-scaling)
 - [Automation and merge-all](#automation-and-merge-all)
 - [History search and graph](#history-search-and-graph)
@@ -134,7 +139,8 @@ inspect or download the asset yourself, use the
 When the portable ZIP is present, download and extract it before starting the
 packaged executable; it does not run the Squirrel installer. The published
 baseline already contains the required installer, feed, and portable ZIP
-assets. Publication of the current continuation remains pending.
+assets. The verified updater-migration Releases contain all six required
+installer, feed, NuGet, MSI, and portable-ZIP assets.
 
 While GitHub Actions is actively building a newer exact `main` commit, the
 About updater can show **New update coming soon** (or the selected Cantonese or
@@ -144,6 +150,16 @@ over. Each automated Release lists bounded, sanitized commit subjects from the
 previous installer release through its exact target SHA. CI, installer, and
 Pages invocations use independent per-run groups, so a newer run never cancels
 or replaces older running or pending work.
+
+Automatic and Super Express installers now use the same fixed-width alphabetic
+`z` version lane. This lets an older Super Express installation move forward
+instead of treating a newer ordinary Release as a downgrade. Live acceptance
+started from `3.6.3-beta3-s000000000201`: the ordinary updater automatically
+selected, downloaded, and applied `3.6.3-beta3-zadtberjmv`; a following
+same-source Super Express Release then progressed visibly through **Downloading
+update…** to **Quit and Install Update**.
+
+![About showing an automatic update ready for a legacy Super Express installation](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/auto-updater-update-ready.png)
 
 ## Creating a GitHub release
 
@@ -228,10 +244,12 @@ Open the repositories side sheet to narrow cloned repositories by **Repository a
 choose **No available account** and **Local only**. Signed-out/stale bindings remain explicit under
 **Unknown or signed out**; the app does not guess a provider from a hostname.
 
-GitHub browser sign-in requests only the feature scopes used by Desktop Material: repository/user
-access, workflow-file updates, notifications, and read-only organization membership. It does not
-request unrelated repository deletion, administrative key, package, codespace, audit, or gist
-scope families.
+GitHub browser sign-in requests only the feature scopes used by Desktop Material:
+repository/user access, workflow-file updates, notifications, read-only
+organization membership, and GHCR package read/write for Cheap LFS. It does not
+request repository deletion, package deletion, administrative keys, Codespaces,
+audit-log access, or gists. An older sign-in without package access is offered
+reauthorization before GHCR storage can use that account.
 
 ### Add a self-hosted GitLab account
 
@@ -277,6 +295,15 @@ lookup. A saved account that is unavailable fails safely rather than falling bac
 GitHub.com identity. For an older unassigned repository, Desktop Material verifies same-host
 accounts against the remote and prefers an account that can push before a read-only account, then
 saves that verified choice for later operations.
+
+When GitHub reports that the repository was renamed or transferred, Desktop Material updates the
+exact matched default remote before network work. It keeps SSH as SSH and accepts an HTTP(S) change
+only on the same exact scheme, host, and port. An explicit push URL moves only when it exactly
+matched the old fetch URL; a separate deployment or write-only target remains untouched. Concurrent
+remote edits win, unsafe candidates are refused, and a provider/config failure leaves the current
+URL in place for a later explicit retry. See [Automatic remote URL
+refresh](../features/repository-management/automatic-remote-url-refresh.md) for the complete safety
+and retry behavior.
 
 During background fetch, a local `refs/remotes/<remote>/HEAD` is reused only when it points inside
 that exact remote namespace and its target still exists. This avoids an expensive online
@@ -518,11 +545,19 @@ spacing, emphasis, and effects. It does not rename the signed executable or oper
 
 ### Repository, logo, and tab owners
 
-Repository Settings has no Appearance tab. Right-click the selected repository workspace,
-toolbar, or tab-strip background for its repository-specific values and an **Edit profile default**
-route. Right-click the actual repository-list name for Word-style typography or its actual logo for
-the safe vector studio. A repository can inherit the profile owner; **Edit profile default** keeps
-that profile editor anchored beside the same real logo.
+Right-click the selected repository workspace, toolbar, or tab-strip background for its
+repository-specific values and an **Edit profile default** route. Right-click the actual
+repository-list name for Word-style typography or its actual logo for the safe vector studio. A
+repository can inherit the profile owner; **Edit profile default** keeps that profile editor
+anchored beside the same real logo.
+
+If you would rather find everything in one place, **Repository settings → Appearance** lists the
+same five repository owners — list name, logo, tabs, toolbar, and workspace colors — using the very
+same editors. It is a hub, not a second copy: each section says whether the value is inherited or
+repository-owned, shows a live preview, offers **Reset to default** for that one owner, and commits
+straight to the owner's own local Git repository, so the History, undo, and restore you see there
+are the same ones the anchored editor shows. The hub never changes a profile default; for that,
+right-click the element itself or use Settings.
 
 The toolbar editor includes text color, curated font family, 10–20 px title size, bold, italic,
 underline, strikethrough, small caps, case, character spacing, text effects, alignment, and a live
@@ -622,7 +657,7 @@ Changing the account clears repository selections from the previous identity bef
 account's list. If a provider refresh fails, use **Try again** in the same view; a stale repository
 cannot remain selected for cloning under the replacement account.
 
-![Block-based regex builder with live repository-name testing](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/regex-builder.png)
+![Safe RE2 builder with bounded live matching and capture previews](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/regex-builder.png)
 
 On a compact or zoomed viewport, the builder stacks its category and building-block areas before
 cards clip. Its body scrolls vertically while the live tester and footer actions remain reachable;
@@ -881,17 +916,89 @@ For quick, low-ceremony commits, use **one-click commit & push**:
 1. Stage the changes you want (or commit everything shown in **Changes**).
 2. Press the **one-click commit & push** action.
 3. **Copilot writes the commit message** from your staged diff.
-4. Desktop Material commits and pushes in a single step.
+4. Desktop Material commits and pushes in one guided operation. A large
+   ordinary selection can produce several proven commit/push batches.
 
 This is a convenience path built on the normal commit machinery — you can always fall back to
 writing the message yourself in the **Changes** view. For scheduled, unattended commits and pushes,
 see [Automation](Automation).
 
-When a selected file is larger than GitHub's ordinary 100 MiB object limit and release-backed
-**cheap LFS** is available, every commit entry point prepares it before invoking Git. The commit
-button reports hashing, bounded upload progress, and final source verification; 100% appears only
-after GitHub accepts or the app reconciles the exact asset, and only the small-pointer commit says
-**Committing … to _branch_**.
+When many ordinary small files approach a **decimal 1.5 GB
+(1,500,000,000-byte) push**, even the normal Commit action automatically becomes
+a commit-and-push sequence. Desktop Material uses a conservative 1.4 GB
+changed-blob budget, reserves the rest for Git/path overhead, and separately
+bounds path count and proof output. It keeps stable file order, commits only the
+next group, records a durable pending ref, performs a normal fast-forward push,
+proves that exact commit at the remote tip, and only then creates the next
+commit. A failed or unproven push stops before another local commit exists;
+after fixing the remote or authentication issue, retry Commit or Push and the
+pending batch is finished first. This is an app safety policy rather than a
+claimed universal Git-host pack-size limit.
+
+Push also checks unpushed history made by an older Desktop Material. Safe
+existing commits keep their IDs, authors, timestamps, messages, and signatures,
+and are pushed and proven one at a time before new working-tree batches begin.
+An already pending current batch resumes without entering that rewriter. An
+individually oversized commit can be rebuilt
+automatically only on a linear, clean,
+local-only branch with an exact configured or resolved destination and no
+operation in progress. A
+compare-and-swap backup
+ref protects the original tip; Desktop Material never force-pushes or rolls
+back a batch already proven remote. Rebuilt oversized history preserves the
+reviewed message and final tree, but has new commit IDs, does not preserve
+cryptographic commit signatures, and does not promise the original author
+timestamp on each replacement batch. Desktop Material proves the final tree and
+every replacement path's mode/object ID. Commit commands
+disable automatic Git packing only for that process with `-c gc.auto=0`. If Git
+creates the exact verified commit and only later reports a maintenance failure,
+the app keeps the commit and warns once instead of duplicating it.
+
+When a selected file is larger than GitHub's ordinary 100 MiB object limit and
+the configured **Cheap LFS** backend is available, every commit entry point
+prepares it before invoking Git. The compact terminal below Commit reports up to
+three sanitized worker rows, active and queued counts, hashing/preparation/upload/verification
+phases, selected/recommended providers and the recommendation reason, per-file
+and aggregate bytes, observed elapsed time, renderer-measured throughput and ETA,
+honest manual-handoff phases, and success/failure counts. Long recommendations
+use a native keyboard-focusable disclosure; 100% appears only after the provider
+accepts and the app verifies the object. A setting under
+**Repository settings → Build & Run** switches between sequential operation
+and at most three transfers. A failed raw file stays selected for the next try,
+while unrelated safe changes and successful pointers can commit. Use the
+**Large files** Changes filter to isolate files over the same threshold.
+
+Every failure says why. Each settled failure adds its own row to the terminal
+naming the file and the reason — including the provider's HTTP status where
+there is one — and the same reason is repeated in the "Some large files were
+not pinned" notification, so a run can never end on a bare `pinned 0 · failed
+10`. Provider text is trimmed and scrubbed of URLs and credentials before it is
+shown.
+
+On the **GitHub published prerelease** backend a release tag has to point at a
+commit GitHub already has. If the current branch has never been pushed, Desktop
+Material publishes that branch first and re-reads the remote to confirm it
+landed, then uploads. If it genuinely cannot — no GitHub repository, no push
+remote, a detached HEAD, or a branch with no commits yet — it stops before
+uploading anything and names that exact reason on every affected file instead
+of retrying. Publish the repository or branch, then commit again.
+
+![Changes sidebar with the Large files filter and a three-worker Cheap LFS terminal showing queue, provider, reason, timing, ETA, and manual controls](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/cheap-lfs-commit-progress.png)
+
+The same settings page chooses **GitHub published prerelease**, **GHCR · one
+OCI image**, or **Docker Hub · one OCI image**. The terminal recommends
+ordinary Git, Releases, GHCR, or Docker Hub from the selected byte total and
+detected local setup without changing your choice. A configured credential does
+not prove live quota, billing, organization policy, or service health. The Git
+repository stores only the pointer; the original bytes live in Release assets
+or registry layers.
+
+Before committing a private registry pointer, Desktop Material proves its exact
+tracked shared key. An unsafe selected path remains blocked unless a fresh,
+repository-bound Git status proves that the exact Windows-hostile legacy path is
+currently deleted. The exception is deletion-only: a current nondeleted unsafe
+path, an absent or mismatched status proof, and a real OCI pointer under a
+control-plane path all remain fail-closed.
 
 Desktop Material first uses a bounded exact-length `gh api` upload when GitHub CLI exists in its
 trusted Program Files location. This avoids opening Electron's native upload pipe, which can crash
@@ -928,28 +1035,39 @@ path until the verified pointer commit begins; that short final mutation phase f
 reviewed operation. The app waits for and verifies every multipart asset before writing the pointer.
 A file fitting the 1.5 GiB per-asset cap initially uses one raw asset, while a
 larger file uses ordered raw ranges of at most 1.5 GiB each. Public repositories
-then offer automatic cloud compression through one reviewed, SHA-pinned
-workflow file. Private repositories stay off until you explicitly enable
-**Cloud compression** in the Large files manager or Repository Settings; the
-copy warns that private Actions usage may consume the owner's minutes. Unknown
-visibility stays off.
+then automatically receive one owned, SHA-pinned workflow file in Changes for
+review. Compression starts only after you commit and push that caller. Private
+repositories stay off until you explicitly enable **Cloud compression** in the
+Large files manager or Repository Settings; that opt-in prepares the same
+reviewed caller, and the copy warns that private Actions usage may consume the
+owner's minutes. Unknown visibility stays off.
 
 The GitHub Action downloads and raw-DEFLATEs one Release object at a time, uses
 no Actions artifacts or caches, and adopts a verified side asset only when it is
 strictly smaller. A failed or non-beneficial object keeps its exact raw pointer
 and asset, so it remains cloneable; other objects continue and a multipart
 pointer may safely be mixed. Raw assets remain available for older commits.
-GitHub Actions never decompresses. On clone, pull, open, or **Materialize**,
-Desktop Material downloads compressed bytes and expands them on your local PC
-under the pointer's exact output cap, then verifies every original part and the
-complete file before replacing the pointer.
+GitHub Actions never decompresses. On clone, pull, user-requested fetch, open,
+or **Materialize**, Desktop Material downloads compressed bytes and expands
+them on your local PC under the pointer's exact output cap, then verifies every
+original part and the complete file before replacing the pointer. To refresh an
+older clone that still contains only pointer text, update Desktop Material and
+reopen the repository with **Download large files after cloning** enabled, or
+choose **Large files → Materialize all**. Explicitly public GitHub.com Release
+pointers can restore while signed out using read-only anonymous requests with no
+`Authorization` header. Private, unknown-visibility, and GitHub Enterprise
+Release pointers still require the repository-selected account; anonymous
+Release mutations are never allowed.
 
-Draft Release discovery is bounded to 100 pages of 100 releases because GitHub's
-direct tag lookup does not expose drafts. If the exact tag is outside those
-10,000 releases, the Action leaves the object raw and reports a safe failure.
-The same rule applies when the Release has reached GitHub's 1,000-asset capacity
-and therefore has no free slot for a compressed side asset. Cheap LFS retains
-the raw historical object instead of deleting it to force compression.
+New buckets are published prereleases, so collaborators can fetch them while
+they remain outside the stable installer `/releases/latest` feed. For
+compatibility, older draft discovery is bounded to 100 pages of 100 releases
+because GitHub's direct tag lookup does not expose drafts. Desktop Material
+publishes the exact revalidated legacy draft before reuse. If it is outside
+those 10,000 releases, the Action leaves the object raw and reports a safe
+failure. The same rule applies when the Release has reached GitHub's 1,000-asset
+capacity and therefore has no free slot for a compressed side asset. Cheap LFS
+retains the raw historical object instead of deleting it to force compression.
 
 Live public automatic and private explicit-opt-in runs each reduced the 1 MiB
 acceptance object to a verified 1,033-byte side asset. Both compressed pointers
@@ -957,22 +1075,139 @@ were restored manually through Desktop Material to the exact original SHA-256;
 an earlier failed draft lookup also left its raw pointer materializable through
 the same production UI.
 
-Each Cheap LFS Release holds at most 1,000 assets. Desktop Material counts all ten asset pages and
-uses `assets`, then `assets-2`, `assets-3`, and later buckets as needed. A multipart file or one
-manual batch always stays together; if the current bucket lacks enough slots, every asset in that
-group moves to the next Release and its pointer stores the exact tag. Assets still marked
-`starter` by GitHub reserve a slot but remain unavailable until GitHub reports them uploaded. New
-asset buckets are prerelease drafts, so publishing one cannot replace the installer update feed.
+### Live 14.8 GB Bambu build acceptance
+
+The public `codingmachineedge/bambu-build` exercise used the real Changes and
+Clone UI for exactly **8,305 payload files** and **14,809,588,162 bytes**.
+Desktop Material created four ordered commit/push batches below its conservative
+limit. The first ordinary push received HTTP 408 but kept the exact pending
+commit durable; retry pushed that same immutable SHA before creating the next
+batch.
+
+Managed cloud run `30048474438` compressed each of the 13 Release objects one at
+a time and reported **13 compressed, 0 kept raw, and 0 failed**. All 13 raw
+originals remain beside the 13 compressed assets, so older pointers retain raw
+fallback. The final real-UI manifest commit `712ad85` passed verifier run
+`30054805137`, which checked all 8,305 files, ten pointers, and 26 assets and
+published immutable manifest Release `bambu-build-verify-30054805137`.
+
+A fresh real-UI clone restored all ten logical SHA-256 values while the Git
+commit still held only 370–514-byte pointer blobs. Its first explicit
+**Materialize all** overlapped clone/open automatic restoration and produced two
+hash-identical compare-and-swap recovery copies. The bytes remained correct,
+but Desktop Material now serializes automatic and manual materialization per
+repository; `HANDOFF.md` records the corrected UI acceptance separately from
+that initial integrity proof. Canceling **Materialize all** now cancels every
+batch queued for that repository — including automatic restores enqueued by a
+concurrent fetch or pull — so a canceled download cannot silently restart, the
+panel reloads the pinned-file list after a cancel, and a batch that finishes
+with failures reports how many files were left as pointers instead of claiming
+unconditional success.
+
+![Live public Bambu build Cheap LFS inventory with ten tracked Release-backed pointer objects](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/cheap-lfs-bambu-build-live.png)
+
+Each Cheap LFS Release holds at most 1,000 assets. Desktop Material counts all
+ten asset pages and uses `assets`, then `assets-2`, `assets-3`, and later buckets
+as needed. A multipart file or one manual batch always stays together; if the
+current bucket lacks enough slots, every asset in that group moves to the next
+Release and its pointer stores the exact tag. Assets still marked `starter` by
+GitHub reserve a slot but remain unavailable until GitHub reports them uploaded.
+New asset buckets are published prereleases, so they cannot replace the stable
+installer update feed.
+
+### GHCR and Docker Hub image storage
+
+Registry storage keeps the repository's complete current object set in one
+logical `<source-name>-cheap-lfs` image. One stable tag identifies the newest
+snapshot, but committed pointers always name an immutable manifest digest.
+One current snapshot is explicitly bounded to 4,096 objects, 8,192 layers, and
+8 MiB each for its canonical config and manifest JSON; a larger structural plan
+fails before publish rather than pretending that "one image" is unbounded.
+Adding or removing files cannot append to that digest: Desktop Material creates
+a new manifest, reuses every unchanged content-addressed blob, uploads only new
+layers, verifies the result, and moves the tag. Pointer-form files move to that
+new digest; verified materialized raws stay in the working tree with their valid
+older pointer metadata. Each digest also receives a deterministic
+`desktop-material-cheap-lfs-sha256-<64hex>` retention tag before the stable tag
+moves. Historical retention tags are not deleted, so older manifests remain
+referenced for mixed current generations and older Git commits instead of
+depending on a registry to preserve untagged data.
+
+New layers start at 1.5 GiB. GHCR documents a 10 GB per-layer maximum and a
+ten-minute upload timeout, so Desktop Material bounds each ORAS operation below
+that deadline. A timed-out layer is not resumable or mutable; the app rebuilds
+that object's layers at half the previous size, down to 8 MiB, and safely
+re-encounters already accepted blobs by digest. Docker Hub publishes no general
+hard layer-size or upload-time cap that Desktop Material can encode. Its current
+plan, pull, storage, abuse, and fair-use limits still apply, and the app uses no
+more than three concurrent transfers for either provider. Docker's current
+[pull-rate table](https://docs.docker.com/docker-hub/usage/pulls/) lists 100
+pulls per six hours for unauthenticated users, 200 for authenticated Personal
+users, and unlimited pulls for authenticated Pro, Team, and Business users,
+subject to fair use.
+
+For a verified-private source repository, every registry chunk is encrypted
+with AES-256-GCM. Desktop Material intentionally commits the shared key at
+`.desktop-material/cheap-lfs-registry-key-v1` so collaborators who can read the
+private Git repository can decrypt the image. This protects against a registry-
+only leak; it does **not** protect against anyone who can read the repository,
+an old clone, fork, backup, or Git history. Do not make that history public or
+discard an old key while immutable historical pointers still need it. New
+private pointers bind their key with `key-id sha256:...`; Desktop Material
+force-includes and proves the required tracked key even when an ignore rule or
+selection checkbox would otherwise omit it.
+
+GHCR publishing uses the selected GitHub.com account. Docker Hub publishing
+uses the signed-in Docker Desktop credential helper; only a first publish
+defaults to that account namespace. Later same-provider updates keep the exact
+package already named by the pointers, including an organization/collaborator
+namespace. Changing providers requires every old pointer to be an exact,
+unedited materialized raw; the app re-hashes local bytes and publishes a fresh
+full snapshot without pulling from or deleting the old provider. Tokens are
+passed to the trusted bundled ORAS process through standard input, not command
+arguments. Public images restore anonymously. Private images need the matching
+provider credential and tracked key. A first public GHCR package
+is refused before upload because GitHub creates it private and has no supported
+visibility-change API; choose published Releases or Docker Hub, or first make
+an existing exact-linked GHCR package public in GitHub package settings. A
+first private GHCR push also waits for GitHub to report that exact source link;
+if it does not, the app leaves the stable tag and pointers unchanged so you can
+link the package in settings and retry. Its verified digest-specific retention
+tag remains, allowing immutable blobs to be reused safely.
+
+GitHub's [OAuth scope
+reference](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps)
+says `write:packages` grants package upload and download, but its [Container
+registry page](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry#authenticating-to-the-container-registry)
+separately says Packages supports PAT classic only. Desktop Material requests
+and validates `write:packages`, and its selected OAuth token passed a non-
+mutating GHCR challenge; no live package mutation was part of that acceptance.
+A provider rejection therefore fails closed before the stable tag or pointers
+move rather than claiming PAT-classic compatibility.
+
+Windows installers ship the digest-pinned ORAS 1.3.2 executable and its verified
+Apache-2.0 license. The ARM64 installer currently carries the same audited x64
+ORAS binary as the x64 installer and depends on Windows 11 x64 emulation; if it
+cannot start, registry storage fails closed and published Release storage
+remains available.
 
 The compatibility Electron path reads even a multi-gigabyte part incrementally
 instead of retaining one in-process request body.
 
-Open the repository rail's **Large files** destination to manage the pointers directly. It lists
-and searches original repository-relative paths, pins reviewed files, and materializes one or all
-pointer files without requiring you to find their backing assets in GitHub Releases. It also labels
-each pointer **Raw**, **Compressed**, or **Mixed**, shows the public/private cloud policy, and adds the
-managed workflow to Changes for your review rather than committing it silently. Materialize all
-reuses one paginated inventory per Release instead of repeating the same API pages for every pointer.
+Open the repository rail's **Large files** destination to manage the pointers
+directly. It lists and searches original repository-relative paths, pins
+reviewed files, and materializes one or all pointer files without requiring you
+to find their backing assets in GitHub Releases or a registry. Each row
+identifies published Release, GHCR, or Docker Hub storage. Release rows also
+show **Raw**, **Compressed**, or **Mixed** and the public/private cloud policy.
+OCI rows offer **Remove from image**, which publishes a survivor-only snapshot
+and updates the other pointers before the path is removed. The managed Release
+workflow is added to Changes for your review rather than committed silently.
+Materialize all reuses one paginated inventory per Release instead of repeating
+the same API pages for every pointer. Choose **Open Cheap LFS settings** to jump
+straight to **Repository settings → Build & run**. The Large files page owns the
+repository view's vertical scroll, so every row and action in a long inventory
+remains reachable without a competing nested page scroll.
 
 The prepared folder is flat because GitHub Release assets cannot contain subfolders. Cheap LFS still
 remembers every original repository-relative path: files in nested folders return to those exact
@@ -1105,11 +1340,21 @@ The **Actions** panel brings CI into the app:
   script suites before its Windows x64 production build/package. It remains a
   fast lane by skipping lint, E2E, and history-generated notes, and a release
   pull request targets the Windows product's `main` default branch.
+- Automatic and Super Express installers share one monotonic `z` package-version
+  namespace. Releases are immutable and initially non-latest; only the greatest
+  release for freshly revalidated current `main` is promoted to the Squirrel
+  update feed, so an older overlapping job cannot move **Latest** backward.
 - Select a run artifact to review its name, size, creation/expiry, workflow source, and GitHub digest.
-  Choose **Load more artifacts** to append the next bounded page. A failed later page keeps the
+  Search the loaded artifact catalog by name or workflow context with fuzzy, substring, or safe
+  regular-expression matching; substring and regex modes can also match the digest, and the regex
+  builder is available from the filter control. Choose **Load more artifacts** to append the next
+  bounded page; search immediately includes each appended page. A failed later page keeps the
   cards you already loaded and lets you retry that same page.
   **Download archive** opens the native save picker; after transfer, Desktop computes SHA-256 locally,
   reports whether it matches, and offers **Show in folder**.
+- The cache manager can list, search, and delete Actions caches, but **Download unavailable** is
+  intentional: GitHub does not provide a supported Actions-cache archive download API. Download
+  supported workflow output from that run's **Artifacts** section instead.
 - **Check attestations** reports whether an attestation record is present. Presence is not presented as
   cryptographic verification: signer, signature, timestamp, source identity, and policy still need a
   future verification function.
@@ -1119,6 +1364,10 @@ The **Actions** panel brings CI into the app:
 ![Actions artifact with digest match and attestation-presence context](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/material-actions-artifacts.png)
 
 ![Actions cache manager with usage totals, refs, wrapped keys, and delete controls](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/material-actions-cache-manager.png)
+
+Actions caches can be listed and deleted, but GitHub exposes no supported API
+for downloading a cache archive. **Download unavailable** says so directly;
+use a workflow artifact when output must be downloadable and integrity-reported.
 
 ![Headless Actions run pagination with the page-two sentinel retained](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/material-actions-pagination-headless.png)
 
@@ -1157,23 +1406,57 @@ Open **Releases** from the repository rail to work with the selected GitHub repo
 losing its account context. The dashboard summarizes the releases currently loaded, including
 stable, prerelease, and draft counts, combined asset/download totals, and the latest stable release.
 The desktop catalog uses a wider 420–560 px pane and larger rows and controls; below 900 px it
-stacks above the detail pane instead of squeezing text.
+stacks above the detail pane instead of squeezing text. At the corrected 800×560 combined
+small-width/short-height gate, the header and metrics compact, the list moves ahead of overview/
+detail content, and one complete release row stays visible at 125% (768×528 CSS), 150%
+(640×440 CSS), and 200% (480×330 CSS) in one 960×660 physical window. The compact layout keeps
+9–16 px text, 30–34 px controls, a 176 px tools panel, and at least a 52 px release row instead of
+shrinking labels to 7–8 px. Metrics reflow into three columns, and the saved English, playful
+Hong Kong Cantonese, or bilingual tools label can wrap without clipping.
 
 - Search the loaded catalog with fuzzy, substring, or regular-expression matching, optionally
   case-sensitive, and combine it with the **Published**, **Pre-release**, or **Draft** status filter.
   The result count always says how many loaded releases are shown; **Load more releases** expands the
-  catalog before filtering when GitHub reports another bounded page.
+  catalog before filtering when GitHub reports another bounded page. In the compact gate,
+  **Filters and selection** is a localized native keyboard-operable disclosure. Clearing a selection after a
+  filter produces zero results returns focus to an enabled fallback rather than disabled select-all.
 - Select a release to inspect its status, author, tag, target branch or commit, creation and publish
-  times, notes, asset count, and total downloads. Open the exact provider release page when GitHub
-  supplies a validated repository URL.
+  times, notes, asset count, and total downloads. Row timestamps use unambiguous 24-hour `HH:mm`
+  time. Open the exact provider release page when GitHub supplies a validated repository URL.
 - Asset cards show file type, size, upload dates, download count, and digest when available. Existing
   guarded actions still create or edit drafts, publish or delete a reviewed release, upload or delete
-  an asset, and download an asset through bounded transfer and integrity checks.
+  an asset, and download an asset through bounded transfer and integrity checks. Only after the
+  verified download completes, **Open file** appears beside **Show in folder**.
 - Initial loading, asset loading, no-releases, no-filter-match, invalid-regex, and provider-error states
   remain distinct. A failed release or asset request names the failed operation and retries that same
   scope without discarding already loaded data.
 
 ![Releases dashboard with status summary, searchable catalog, selected metadata, and assets](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/material-github-releases.png)
+
+The accepted compact image is the 200% frame from the successful 100%, 125%,
+150%, and 200% constant-physical-size gate. It is a 960×660 physical capture of
+the CSS 480×330 viewport with zero horizontal overflow and one complete row.
+
+![Compact Repository Releases at 200 percent scale with one complete row and the keyboard-reachable Filters and selection disclosure](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/material-github-releases-compact.png)
+
+### Repository Packages
+
+Switch the repository's **Distribution** surface from **Releases** to
+**Packages** to browse npm, Maven, RubyGems, Docker, NuGet, and container
+packages. Desktop Material first refreshes the repository's numeric GitHub ID
+and excludes every owner package without that exact association. Package and
+version lists support ordinary, fuzzy, substring, and regular-expression
+search, case sensitivity, and the full Regex Builder.
+
+On GitHub.com, **Publish a file package** reviews one local file and publishes
+it as an app-owned GHCR/OCI artifact under a new unique tag, then reports the
+immutable digest reference. **Download file** accepts only an exact digest and
+only after verifying the app artifact type, source repository, one safe title,
+and the layer's size and SHA-256; the final save never overwrites an existing
+path. Other ecosystems and general container images remain metadata/link
+workflows for their normal registry clients. See the
+[GitHub Packages explorer contract](https://github.com/Ding-Ding-Projects/desktop-material/blob/main/docs/features/integrations/github-packages-explorer.md)
+for limits, failure recovery, and credential handling.
 
 ---
 
@@ -1227,6 +1510,13 @@ Automation targets the selected repository only. Before each run it checks repos
 upstream availability, conflicts, in-progress Git operations, and draft commit text. An unsafe
 repository is skipped rather than overwritten. See [Automation](Automation) for the complete guard
 table.
+
+Scheduled Git is non-interactive. It uses an already selected/stored credential or fails through a
+notification without opening a login, credential-manager, SSH, or pinentry window. Scheduled
+commit, pull, and push skip repository hooks; automatic commits and pull-created commits also
+disable signing, and post-push SSH deployment uses batch mode. Manual Git actions remain
+interactive and continue to honor normal hook and signing choices. Repositories that require hooks
+or signatures should use reviewed manual operations and remote branch protection.
 
 The Branches and Worktrees views also expose **Merge all branches** and **Merge all worktrees**.
 Confirm the target, follow each row's progress, and review any skipped or failed target. When

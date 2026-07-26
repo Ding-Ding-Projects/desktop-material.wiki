@@ -146,11 +146,11 @@ See [Agent API](Agent-API) for connection steps, command names, and the security
 
 These features follow the same Store/Dispatcher rule rather than creating parallel state paths:
 
-The current maintenance additions in this section are implemented but remain subject to their
-integrated production/headless/publication gate. Historical gallery references do not imply that
-new acceptance has already completed.
+The current maintenance additions in this section are implemented. Their exact
+production, headless, source-publication, and cleanup evidence remains centralized
+in `HANDOFF.md`; historical gallery references do not substitute for those receipts.
 
-The [Guided Feature Gallery](Feature-Gallery) is the machine-checked documentation manifest for 73
+The [Guided Feature Gallery](Feature-Gallery) is the machine-checked documentation manifest for 77
 synthetic, user-facing visual functions and states associated with these subsystems. Each function
 owns one distinct tracked PNG; missing, duplicate, and unassigned assets fail the catalog contract.
 Keep captures free of personal paths, account identifiers, credentials, signed URLs, and unbounded
@@ -213,6 +213,21 @@ publication, release, or cleanup evidence.
   `app/src/ui/preferences/automation.tsx`, repository overrides are in
   `app/src/ui/repository-settings/automation-overrides.tsx`, and merge-all/pull-all surfaces live in
   `app/src/ui/merge-all/` and `app/src/ui/pull-all/`.
+- **Cheap LFS and large commit orchestration** — `app/src/lib/cheap-lfs/` owns canonical pointers,
+  Release/OCI storage, local decompression, and integrity proof; `AppStore` coordinates automatic
+  clone/open restoration, explicit materialization, and durable commit/push batches. Automatic and
+  manual materialization for one repository must share the same repository-scoped serialized lane.
+  Destination compare-and-swap remains a final integrity fence, not a scheduler: the live Bambu
+  exercise restored 10/10 hashes but showed that an overlap can still create hash-identical recovery
+  copies. Preserve exact pending SHAs across transport failures, prove each remote tip before the
+  next batch, retain raw Release fallback, and never treat a successful hash alone as proof that
+  concurrent UI ownership was correct. The release route must also make the remote hold at least one
+  commit — bootstrapping one empty commit when the local branch is unborn — **before** it reads or
+  fingerprints the release inventory: GitHub answers the releases API with `[]` for a commit-less
+  repository, so a review taken earlier is wrong rather than stale and the anchor push un-hides the
+  real buckets mid-upload. `app/src/lib/cheap-lfs/release-review.ts` owns that fingerprint; it stays
+  fail-closed for every change after the review, and an already-published repository must take no
+  extra review at all.
 - **GitHub Actions and logs** — `app/src/lib/stores/actions-store.ts` owns API state; the run list,
   run details, workflow-dispatch dialog, and searchable log viewer live in `app/src/ui/actions/`;
   `app/src/lib/actions-log-parser/` parses log markup without coupling it to React.
@@ -243,7 +258,15 @@ publication, release, or cleanup evidence.
   `app/src/lib/stores/pull-request-lifecycle-store.ts`; Releases and Issues use their dedicated
   stores under `app/src/lib/stores/` and views under `app/src/ui/github-releases/` and
   `app/src/ui/github-issues/`. Keep all writes account/repository/item/operation/payload-bound and
-  cap streamed API and asset responses before parsing or writing.
+  cap streamed API and asset responses before parsing or writing. The Releases view's corrected
+  800×560 combined compact mode must keep a complete row visible in the constant-960×660 physical
+  gate at 125% (768×528 CSS), 150%, and 200% (480×330 CSS), hold the tools panel at 176 px and rows
+  at 52 px or larger, keep text at 9 px or larger and interactive controls at 30 px or larger,
+  reflow metrics into three columns, and expose filter/bulk controls through a localized wrapping
+  native keyboard disclosure.
+  It must restore focus to an enabled target when a filter removes every row, render 24-hour
+  `HH:mm` timestamps, and offer **Open file** only for the current successfully verified download
+  result.
 - **GitHub API Explorer and named functions** — `app/src/lib/github-api-operation-catalog.ts` owns
   the pinned REST catalog projection and `app/src/lib/github-api-workbench.ts` validates, assesses,
   bounds, and redacts requests and responses. `app/src/ui/github-api-explorer/` owns REST/GraphQL

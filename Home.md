@@ -33,46 +33,20 @@ into named app functions rather than a searchable command or endpoint catalogue.
 > [`PLAN.md`](https://github.com/Ding-Ding-Projects/desktop-material/blob/main/PLAN.md),
 > [`ROADMAP.md`](https://github.com/Ding-Ding-Projects/desktop-material/blob/main/ROADMAP.md),
 > and [`HANDOFF.md`](https://github.com/Ding-Ding-Projects/desktop-material/blob/main/HANDOFF.md).
-> The latest published baseline, `7edca120c5`, passed
-> [CI `29895625564`](https://github.com/Ding-Ding-Projects/desktop-material/actions/runs/29895625564),
-> [code scanning `29895625583`](https://github.com/Ding-Ding-Projects/desktop-material/actions/runs/29895625583),
-> and [Build Installers `29896993449`](https://github.com/Ding-Ding-Projects/desktop-material/actions/runs/29896993449),
-> then published exact-target release
-> [`v3.6.3-beta3-b0000040881`](https://github.com/Ding-Ding-Projects/desktop-material/releases/tag/v3.6.3-beta3-b0000040881)
-> with six required assets. The current tab-group, command-palette, Alt-key,
-> and release-gate continuation is not covered by those receipts: its exact
-> commit, integrated verification, push, CI/Pages/wiki, and Release remain
-> pending. No new screenshot is claimed for it.
->
-> The July 24 feature wave is pushed as
-> [`f9e07c9c42`](https://github.com/Ding-Ding-Projects/desktop-material/commit/f9e07c9c4214a893133a4ea03f4e47d5df85b699):
-> Preferences settings search, a tab-strip overflow dropdown, an optional
-> off-by-default audio system (bilingual TTS narrator, synthesized sound
-> effects, per-repository music, a new Settings → Sound pane) with 243
-> pre-generated narration/melody assets, a local GitHub Actions runner
-> (act + Docker), and dual-cap commit/push batching with detailed progress
-> and auto-gc isolation. Local verification: clean `tsc`, green full unit
-> suite, and an adversarial multi-agent review; its remote CI, CodeQL,
-> Pages, and Release receipts are running and not yet claimed. Details in
-> [`ROADMAP.md`](https://github.com/Ding-Ding-Projects/desktop-material/blob/main/ROADMAP.md)
-> and [`HANDOFF.md`](https://github.com/Ding-Ding-Projects/desktop-material/blob/main/HANDOFF.md).
->
-> The same-day mega wave is pushed as
-> [`72876526d4`](https://github.com/Ding-Ding-Projects/desktop-material/commit/72876526d401067e08db7536bbaebc75dd89bab3):
-> the bundled narration/melody assets now play at runtime (serialized
-> bilingual queue with live-TTS fallback), push/fetch/pull and Build & Run
-> phases have distinct sound cues, every repository gets a deterministic
-> synthesized music theme, recognized Git failures offer safe classified
-> one-click fixes, large repositories get native handling (maintenance
-> suppression, stale-lock recovery, explicit status state, idle repack),
-> the stash inventory is searchable with the full regex builder, and small
-> dialogs no longer clip the regex builder. Final gate: a complete unit
-> suite run with zero failures; remote CI/CodeQL/Pages receipts were
-> running at publish time. The full changelog history (genesis → today) is
-> in [Discussions #5–#21](https://github.com/Ding-Ding-Projects/desktop-material/discussions/5),
-> with per-push changelogs in
-> [#4](https://github.com/Ding-Ding-Projects/desktop-material/discussions/4) and
-> [#28](https://github.com/Ding-Ding-Projects/desktop-material/discussions/28).
+> The current source completes detailed Cheap LFS commit progress, a persisted
+> three-file/sequential upload choice, a large-file Changes filter, safe partial
+> failure continuation, GHCR and Docker Hub full-snapshot storage, encrypted
+> private-repository objects, pointer-only clone repair, and proven sub-1.5 GB
+> automatic commit/push batches. Exact build, headless, source-publication,
+> installer, Pages, and wiki receipts are maintained in `HANDOFF.md`. Corrective
+> source `c22e29a03a` passed cloud, CI, CodeQL, Pages, and installer run
+> `30057456712`, which published immutable six-asset Release
+> `v3.6.3-beta3-zadthusbjk`. The public 14.8 GB Bambu exercise completed four
+> proven UI batches after a durable HTTP 408 retry, retained raw fallback across
+> 26 cloud assets, passed its exact manifest verifier at `712ad85`, and restored
+> 10/10 hashes from pointer-only Git history. Its first automatic/manual overlap
+> prompted repository-scoped serialization; the corrected UI receipt remains
+> explicitly separated in `HANDOFF.md`.
 
 M21 closes the complete 30-item GitHub Desktop demand brief: exact account and
 repository identity, native PR review/creation/activity, selective and external
@@ -116,7 +90,7 @@ for details, the portable-ZIP extraction note, and the manual-download path.
 | --- | --- |
 | [Install on Windows](User-Guide#install-on-windows) | Fully automatic PowerShell install, portable ZIP, integrity checks, architecture limits, and manual download. |
 | [User Guide](User-Guide) | Task-oriented walkthrough for the Material welcome, appearance scopes, adaptive toolbar, accounts, guided Git/GitHub functions, organizations, tabs, automation, Actions, History, stashes, pull-all, multi-window, and the MD3 shell. |
-| [Guided Feature Gallery](Feature-Gallery) | One distinct screenshot for each of 73 named visual scenes, with automated missing/duplicate coverage checks. |
+| [Guided Feature Gallery](Feature-Gallery) | One distinct screenshot for each of 77 named visual scenes, with automated missing/duplicate coverage checks. |
 | [Automation](Automation) | Scheduled commit & push and pull, layered overrides, safety guards, and merge-all branches/worktrees. |
 | [Submodules](Submodules) | The simplest page in the wiki — what submodules are (toy boxes inside toy boxes), pre-clone badges, temporary open-and-Back navigation, the Submodule Manager, configuration, fixes, and submodule vs subtree, all in pictures. |
 | [Regex Guide](Regex-Guide) | Filter chips, substring/regex modes, the regex builder, and the search surfaces that use them. |
@@ -220,9 +194,18 @@ the tonal workspace preview hides when a compact window needs the space.
 - **Release gates** — the manual Super Express lane now runs the complete unit and script suites
   before its Windows x64 build/package while continuing to skip lint, E2E, and history-generated
   notes. Release pull requests target the Windows product's `main` default branch.
+- **Compact Repository Releases** — the corrected 800×560 combined gate keeps the list ahead of
+  overview/detail content and retains one complete row. One physical 960×660 gate passed at 100%,
+  125% (768×528 CSS), 150%, and 200% (480×330 CSS); compact scales keep a 176 px panel, at least
+  52 px rows, 30 px targets, and 9 px minimum metadata instead of tiny 7–8 px labels. Metrics use
+  three columns, and filter/bulk tools use a localized wrapping native keyboard disclosure. Dates
+  use 24-hour `HH:mm`, verified downloads expose **Open file** beside **Show in folder**, and a
+  zero-result selection clear returns focus to an enabled target.
 - **Agent access** — opt in from Settings to start a token-gated MCP/REST server on a random
   loopback-only port. A stdio proxy and command-line client expose the same bounded commands for
   repositories, tabs, Git operations, automation, and workflow dispatch.
+
+![Compact Repository Releases at 200 percent scale with one complete row and keyboard-reachable filter and selection tools](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/material-github-releases-compact.png)
 
 ### Adaptive customization and navigation maintenance
 

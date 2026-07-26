@@ -4,10 +4,10 @@
 
 Treat every gallery entry as part of a workflow: find the capability, open its named surface, review the exact scope, and keep the resulting evidence.
 
-This page maps 73 named, user-facing visual functions and states to a one-screenshot-per-function
+This page maps 77 named, user-facing visual functions and states to a one-screenshot-per-function
 acceptance gallery. Every view
 uses synthetic accounts, repositories, issues, pull requests, workflow runs, logs, and artifact
-metadata except the one purpose-built live Cheap LFS acceptance repository. No personal path,
+metadata except the purpose-built live Cheap LFS acceptance repositories. No personal path,
 credential, email address, private file content, or unrelated account identifier belongs in the
 image set.
 
@@ -25,14 +25,20 @@ contract rejects missing, duplicate, or unassigned assets.
 > true-bottom Repository Tools scrolling. It now also includes the safe custom repository-logo
 > studio, named API app functions, temporary submodule repository context, bounded repository
 > folder discovery, explicit cheap-LFS preparation before the final branch commit, and the M21
-> local, pushed, and remote-only tag lifecycle workspace. The locally accepted July 22
-> continuation adds a restart-restored named tab-group chip, the command palette's fully visible
-> rich-row appearance editor, and the inspected live raw Cheap LFS UI result. The cloud-compression
-> continuation adds the accepted bilingual private-opt-in and compressed-pointer frame after live
-> public automatic/private explicit Actions runs and local restores. Action correction
-> `16983c59d702d9e6fa49d2ac4fa4b35c415e9190` is pushed; temporary credentials and the headless
-> test root are removed. Exact final source CI, Pages, wiki, Release, and Git-cleanup publication
-> receipts remain pending.
+> local, pushed, and remote-only tag lifecycle workspace. The published July 22 continuation adds
+> a restart-restored named tab-group chip, the command palette's fully visible rich-row appearance
+> editor, and the inspected live raw Cheap LFS UI result. The cloud-compression continuation adds
+> the accepted bilingual private-opt-in and compressed-pointer frame after live public
+> automatic/private explicit Actions runs and local restores. The July 23 registry-storage,
+> commit-progress, automatic push-batching, and compact Repository Releases continuation is
+> published through corrective source `c22e29a03a`. Its exact build,
+> 100%/125%/150%/200% constant-960×660 headless gate, CI, CodeQL, Pages, and six-asset installer
+> Release are complete. The 77th scene follows the real 14.8 GB public Bambu build exercise: four
+> exact-SHA-proven UI batches after a durable HTTP 408 retry, 13/0/0 one-object-at-a-time cloud
+> compression with raw fallback retained, a passing manifest verifier, and ten locally restored
+> hashes from pointer-only Git history. The first automatic/manual restore overlap prompted
+> repository-scoped serialization; its corrected UI rerun is the final acceptance gate recorded in
+> `HANDOFF.md`.
 > Exact build, interaction, and
 > privacy receipts are retained in `HANDOFF.md`; each promoted release records its own main, CI,
 > Pages, and wiki verification without implying that later maintenance work is complete.
@@ -81,6 +87,8 @@ active profile's style, label, and explicit language mode.
 | `material-command-palette-appearance.png` | Rich command results beside the fully visible density and row-content appearance editor |
 | `cheap-lfs-ui-acceptance.png` | Live private-repository Cheap LFS pin result with the verified pointer and Materialize action |
 | `cheap-lfs-cloud-compression.png` | Bilingual private opt-in with the managed cloud workflow ready and a verified compressed pointer |
+| `cheap-lfs-commit-progress.png` | Three-worker Cheap LFS terminal with queue, provider, reason, timing, ETA, manual-phase, and keyboard-disclosure context |
+| `cheap-lfs-bambu-build-live.png` | Live public Bambu build inventory with ten tracked Release-backed pointer objects |
 | `material-actions-cancel.png` | Exact workflow-run cancellation review with ref, actor, and commit context |
 | `material-rebase-review.png` | Reviewed current→target rebase with ahead/behind state and commit preview |
 | `material-pull-preview.png` | Freshly fetched ordinary pull review bound to one exact upstream OID |
@@ -104,6 +112,7 @@ active profile's style, label, and explicit language mode.
 | `material-actions-artifacts-headless.png` | Headless bounded artifact inventory |
 | `material-actions-sentinel-headless.png` | Headless wrapped sentinel evidence with no clipping |
 | `material-github-releases.png` | Repository-bound Releases dashboard, status summary, metadata, and assets |
+| `material-github-releases-compact.png` | 200%-scaled compact Releases catalog with one complete row and keyboard-reachable tools |
 | `material-github-issues.png` | Issue detail, comments, and reviewed lifecycle controls |
 | `material-provider-triage.png` | Account- and repository-bound provider triage |
 | `material-repository-tools.png` | Named Repository Tools administration hub |
@@ -114,10 +123,11 @@ active profile's style, label, and explicit language mode.
 | `material-history.png` | Core History browsing and selected-commit inspection |
 | `material-history-context-actions.png` | Selection-aware History commit More/right-click actions and button hint |
 | `material-settings.png` | Responsive Material Settings dialog |
+| `auto-updater-update-ready.png` | Downloaded automatic update ready for an explicit quit-and-install action |
 | `settings-history-manager.png` | Git-backed Settings history side sheet |
 | `material-repositories-sheet.png` | Repository navigation side sheet |
 | `material-branches-sheet.png` | Branch navigation and status side sheet |
-| `regex-builder.png` | Block-based regular expression builder and live tester |
+| `regex-builder.png` | Safe RE2 builder with bounded live matches and captures |
 | `material-gitignore-manager.png` | Reviewed `.gitignore` template catalogue |
 | `material-automation.png` | Layered automation schedules and account overrides |
 | `material-notification-center.png` | Git-backed notification centre |
@@ -198,10 +208,14 @@ it fits the release limit, and use ordered raw ranges when it does not. Public
 repositories can then cloud-compress each Release object sequentially through a
 SHA-pinned Action; private repositories require explicit opt-in. Failed and
 non-beneficial objects stay raw and cloneable, while decompression and full
-digest verification always happen locally in Desktop Material. The
-composer names hashing, release preparation, upload progress, and verification
+digest verification always happen locally in Desktop Material. The composer
+names hashing, release preparation, upload progress, and verification
 separately, then reserves **Committing to _branch_** for the small pointer
-commit. An isolated trusted GitHub CLI exact-range transport runs first so the
+commit. Its compact terminal keeps three worker rows visible while reporting
+active workers, queued files, selected and recommended providers with the
+recommendation reason, observed elapsed time, throughput, ETA, and honest manual
+handoff phases. Long recommendations use a native keyboard-focusable disclosure.
+An isolated trusted GitHub CLI exact-range transport runs first so the
 crash-prone Electron upload pipe is not opened when `gh` is available; its
 bounded reconciliation scans the full asset inventory
 once and then polls only one exact asset ID. The adjacent **Manual upload**
@@ -221,6 +235,21 @@ is labeled Raw, Compressed, or Mixed.
 ![Live private-repository Cheap LFS pin result with the verified pointer and Materialize action](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/cheap-lfs-ui-acceptance.png)
 
 ![Bilingual private-repository cloud-compression opt-in with a verified compressed pointer](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/cheap-lfs-cloud-compression.png)
+
+![Three-worker Cheap LFS terminal showing the queue, provider recommendation, timing, ETA, manual controls, and large-file filter](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/cheap-lfs-commit-progress.png)
+
+The public Bambu exercise sent exactly 8,305 files and 14,809,588,162 bytes
+through four UI-created commit/push batches. Its first HTTP 408 preserved the
+exact pending SHA for a successful UI retry. Cloud run `30048474438` compressed
+13 objects independently with 0 kept raw and 0 failed while retaining all raw
+originals, leaving 26 assets. Real-UI commit `712ad85` passed verifier
+`30054805137` and its immutable manifest Release. A fresh UI clone restored all
+ten SHA-256 values from committed 370–514-byte pointer blobs. The first
+automatic/manual overlap produced two hash-identical CAS recovery copies and
+prompted repository-scoped serialization; the corrected rerun is tracked in
+`HANDOFF.md` rather than inferred from that initial integrity proof.
+
+![Live public Bambu build Cheap LFS inventory with ten tracked Release-backed pointer objects](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/cheap-lfs-bambu-build-live.png)
 
 Every repository bucket is bounded to GitHub's 1,000-asset Release limit.
 Whole multipart files and whole manual batches roll together from `assets` to
@@ -329,6 +358,32 @@ recovery.
 
 ![Repository-bound Releases dashboard with status summary, selected metadata, and assets](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/material-github-releases.png)
 
+At the combined small-width and short-height gate, Repository Releases compacts
+its header and metrics, moves the list ahead of overview/detail content, and
+keeps one complete release row visible. The accepted physical 960×660 capture
+maps to a CSS 480×330 viewport at 200% scale. **Filters and selection** becomes
+a native keyboard-operable disclosure; release rows use 24-hour `HH:mm`
+timestamps; a verified download offers **Open file** beside **Show in folder**;
+and clearing a selection after a zero-result filter returns focus to an enabled
+fallback instead of a disabled select-all control.
+
+The same repository **Distribution** surface now switches to a **Packages**
+explorer. It filters all six GitHub package ecosystems by the freshly fetched
+numeric repository ID, gives package and version searches the full Regex
+Builder, and limits native transfer to digest-verified Desktop Material
+single-file artifacts in GitHub.com GHCR. The detailed behavior and security
+contract is in the [GitHub Packages explorer guide](https://github.com/Ding-Ding-Projects/desktop-material/blob/main/docs/features/integrations/github-packages-explorer.md).
+
+The accepted accessibility correction keeps the same list-first structure and
+widens the combined gate to 800×560, covering 125% at 768×528 CSS as well as
+150% and 200%. It holds a 176 px tools panel, raises compact text to 9–16 px,
+controls to 30–34 px, and release rows to at least 52 px. Its three-column
+metrics and localized wrapping disclosure prevent true small-screen and
+bilingual layouts from buying space with unreadable copy. The image below is
+the corrected exact-source frame promoted after the four-scale proof.
+
+![Compact Repository Releases at 200 percent scale with one complete row and the keyboard-reachable Filters and selection disclosure](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/material-github-releases-compact.png)
+
 ![Issue detail, comments, and reviewed lifecycle controls](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/material-github-issues.png)
 
 ## Local Ollama model lifecycle
@@ -389,6 +444,8 @@ path does not weaken the dedicated audit timeline.
 
 ![Material first-run welcome with a focused setup card and tonal workspace preview](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/material-welcome.png)
 
+![About dialog with a downloaded automatic update ready for an explicit quit-and-install action](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/auto-updater-update-ready.png)
+
 ![Appearance editor anchored beside its actual owner with History, a dedicated local Git path, and burst-safe persistence](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/material-customization.png)
 
 ![Layered custom repository-logo studio with live preview and safe transfer controls](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/material-repository-logo-studio.png)
@@ -434,7 +491,7 @@ At compact and zoomed sizes, Regex Builder reflows the category/token layout,
 scrolls its body vertically, and keeps its live tester and footer actions
 reachable without page-level horizontal clipping.
 
-![Block-based regular expression builder and live tester](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/regex-builder.png)
+![Safe RE2 builder with bounded live matches and captures](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/regex-builder.png)
 
 ![Core History browsing and selected-commit inspection](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/material-history.png)
 
