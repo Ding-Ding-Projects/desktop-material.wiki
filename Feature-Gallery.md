@@ -62,7 +62,7 @@ shows the sourced bilingual comparison and category controls at 1440×960. The
 second shows the safe branch-proof commands and first-branch distinction in a
 390×844 dark layout. Both came from the locally assembled real site in
 installed headless Chrome through Lowlevel MCP; the
-[dated receipt](../verification/cheap-lfs-pages-revamp-2026-07-28/README.md)
+[dated receipt](https://github.com/Ding-Ding-Projects/desktop-material/blob/main/docs/verification/cheap-lfs-pages-revamp-2026-07-28/README.md)
 records the exact checks and hashes.
 
 ![Bilingual Cheap LFS versus Git LFS comparison with category filters and four-column decision table](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/verification/cheap-lfs-pages-revamp-2026-07-28/cheap-lfs-comparison-wide.png)
