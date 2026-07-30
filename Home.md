@@ -4,6 +4,12 @@
 
 Use this map to choose a starting point: learn the daily workflow in the User Guide, browse shipped surfaces in the Feature Gallery, or open a specialist guide for deeper details.
 
+> **Agent repair and background progress — July 30, 2026:** conflict dialogs
+> and failed Actions runs now open bounded Codex/OpenCode repair tasks. Build and
+> agent work shows elapsed/ETA progress that may be hidden without stopping;
+> Cheap LFS restore details collapse independently. Every action is a direct
+> command-palette result, with Enter and click opening the real feature.
+
 > **Platform support:** Desktop Material is Windows-only. Windows owns the
 > supported runtime, build, package, installer, release, and E2E paths. The
 > retained
