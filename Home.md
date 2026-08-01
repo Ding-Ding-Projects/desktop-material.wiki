@@ -4,12 +4,6 @@
 
 Use this map to choose a starting point: learn the daily workflow in the User Guide, browse shipped surfaces in the Feature Gallery, or open a specialist guide for deeper details.
 
-> **Agent repair and background progress — July 30, 2026:** conflict dialogs
-> and failed Actions runs now open bounded Codex/OpenCode repair tasks. Build and
-> agent work shows elapsed/ETA progress that may be hidden without stopping;
-> Cheap LFS restore details collapse independently. Every action is a direct
-> command-palette result, with Enter and click opening the real feature.
-
 > **Platform support:** Desktop Material is Windows-only. Windows owns the
 > supported runtime, build, package, installer, release, and E2E paths. The
 > retained
@@ -146,7 +140,7 @@ the requirements, packaging, Docker, security, and failure-mode details.
 | [Historical Linux TUI prototype](#historical-linux-tui-prototype-record-unsupported) | Archived July 27 package and launcher commands; not a supported product route or Windows-release blocker. |
 | [Install on Windows](User-Guide#install-on-windows) | Fully automatic PowerShell install, portable ZIP, integrity checks, architecture limits, and manual download. |
 | [User Guide](User-Guide) | Task-oriented walkthrough for the Material welcome, appearance scopes, adaptive toolbar, accounts, the app-hosted browser, guided Git/GitHub functions, Cheap LFS restore progress, organizations, tabs, automation, Actions, History, stashes, pull-all, multi-window, and the MD3 shell. |
-| [Guided Feature Gallery](Feature-Gallery) | Machine-checked target of one distinct screenshot for each of 84 Windows visual scenes; the current-source updater frame is accepted and published as its own slot, while five retained Linux/Xvfb assets stay explicitly archived outside the set. |
+| [Guided Feature Gallery](Feature-Gallery) | Machine-checked target of one distinct screenshot for each of 86 Windows visual scenes; the searchable Publish organization owner and current-source updater frames are accepted and published as their own slots, while five retained Linux/Xvfb assets stay explicitly archived outside the set. |
 | [Automation](Automation) | Scheduled commit & push and pull, layered overrides, safety guards, and merge-all branches/worktrees. |
 | [Submodules](Submodules) | The simplest page in the wiki — what submodules are (toy boxes inside toy boxes), pre-clone badges, temporary open-and-Back navigation, the Submodule Manager, configuration, fixes, and submodule vs subtree, all in pictures. |
 | [Regex Guide](Regex-Guide) | Filter chips, substring/regex modes, the regex builder, and the search surfaces that use them. |

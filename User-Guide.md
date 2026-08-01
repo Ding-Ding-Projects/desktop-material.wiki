@@ -49,7 +49,7 @@ remote CI caught a macOS error-ordering defect without publishing; correction
 `98d93ccc` passed its full remote CI gate and published
 `v3.6.3-beta3-b0000000165`. Exact publication receipts are in `HANDOFF.md`.
 
-The [Guided Feature Gallery](Feature-Gallery) declares the canonical 84-scene
+The [Guided Feature Gallery](Feature-Gallery) declares the canonical 86-scene
 Windows visual target: every catalogued function or state must own one distinct
 screenshot rather than borrow an overview image. The current-source updater
 frame is accepted and published as its own target; it does not replace the
@@ -353,8 +353,18 @@ rather than a browser OAuth flow:
 When a GitHub account belongs to organizations, the clone view loads the account's organization
 list and adds filter chips. Select an organization to browse its complete repository list; if one
 organization fails to load, the view reports that error without hiding the repositories already
-available. The publish dialog uses the same organization list, so choose the owner before creating
-the remote repository.
+available.
+
+The **Publish repository** dialog presents that ownership choice as a
+searchable listbox. **None** publishes to the personal account, while the other
+rows select an organization. The search supports fuzzy, substring, and bounded
+safe-regex modes plus the full Regex Builder. Invalid regex keeps every owner
+reachable and reports the pattern problem inline. Arrow keys,
+<kbd>Home</kbd>/<kbd>End</kbd>, and <kbd>Enter</kbd>/<kbd>Space</kbd> work from
+the keyboard. On narrow windows the search tools wrap above a list with its own
+scroll, so the owner rows and the dialog actions remain reachable.
+
+![Bilingual Publish repository dialog with a visible, searchable organization listbox](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/material-publish-organization-picker.png)
 
 ### Assign an account to a repository
 
@@ -409,13 +419,20 @@ timeout. Clone cancellation remains stricter and waits for the owned process to 
 
 Open **Settings → Advanced → Open web links** and choose:
 
-- **Inside Desktop Material** to send browser-bound HTTP(S) links to the
-  dedicated app-hosted window; or
-- **In the system browser** to preserve external-browser behavior.
+- **In the system browser** for the default, recommended behavior, especially
+  when the app-hosted browser renders a blank page; or
+- **Inside Desktop Material** to intentionally send browser-bound HTTP(S)
+  links to the dedicated app-hosted window.
 
-The selection persists and applies to later links. Authentication is marked
-explicitly by the app; Desktop Material does not guess from a hostname or URL
-path.
+The selection persists, follows profile settings restore, and applies to later
+links. An explicitly saved internal-browser choice remains selected.
+Authentication is marked explicitly by the app; Desktop Material does not
+guess from a hostname or URL path.
+
+If Windows rejects an HTTP(S) launch, Desktop Material shows one non-blocking,
+detail-free notice whether the link came from app content, the native Help
+menu, or the app-hosted browser's external escape. It never includes the failed
+URL and never silently falls back to the app-hosted browser.
 
 The app-hosted window provides browser tabs, New tab, close, Back, Forward,
 Refresh/Stop, a labelled address field, Go, ordinary bookmarks, and **Open
@@ -439,8 +456,8 @@ certificate failures refused. A blocked download explains that the page must
 be opened externally. Load, certificate, download, and renderer failures appear
 in the browser chrome with a refresh or external-browser recovery path.
 
-<sub>**香港粵語速讀。** **Settings → Advanced → Open web links** 揀 app 入面定系統
-瀏覽器。App 入面有分頁、網址列、前後頁、重新整理、Go、書籤同外部逃生門；網頁
+<sub>**香港粵語速讀。** **Settings → Advanced → Open web links** 預設兼建議用系統
+瀏覽器，特別係 app 內瀏覽器一片空白嗰陣；真係想用先明確揀 app 入面。App 入面有分頁、網址列、前後頁、重新整理、Go、書籤同外部逃生門；網頁
 自己就鎖喺 sandbox view，冇 Node、冇 app IPC、冇權限，壞憑證唔會夾硬放行。登入
 分頁係記憶體工作階段、加唔到書籤，閂咗會清資料，亦永遠可以轉去系統瀏覽器。呢
 本機正式 build 同 hidden-desktop 驗收已經過關；遠端發佈證據另外計。</sub>
@@ -627,24 +644,40 @@ intact.
 
 ## Command palette
 
-Press `Ctrl+F` to search every named app function. Each comfortable row shows a
-leading Material Symbol, localized title, optional search-term line, and a
-localized Navigate, Repository, Branch, Changes, Edit, or App chip. Compact
-density fits more commands by suppressing the secondary line.
+Press `Ctrl+F` to search every named app function. The palette covers the
+whole app (Material 3's full-screen search view): results on the left, a
+detail pane on the right naming what the highlighted command does and **where
+it lives**, and a footer with the match count and keyboard hints. Each
+comfortable row shows a leading Material Symbol, localized title, a compact
+home label ("Toolbar", "Settings › Appearance"), optional search-term line,
+and a localized Navigate, Repository, Branch, Changes, Edit, or App chip.
+Compact density fits more commands by suppressing the secondary line.
+
+Rows that are settings carry their live control inline — a switch for a
+boolean, a text box for free text, a numeric box for a bounded number, a
+select for a choice — so the value can be read and changed without leaving
+the palette. Clicking any row (or pressing `Enter`) **teleports** to the
+control that owns the feature: the owning surface opens, the control scrolls
+into view, gets a brief spotlight ring, and receives focus. `Ctrl+Enter` or
+the row's **Run** button executes the command instead; destructive and
+network commands (push, force push, discard…) never fire from a teleport.
 
 Use **Customize appearance** beside the filter and regex controls to choose
 comfortable or compact rows and independently show/hide icons, group chips,
-and the keyword line. Changes apply immediately and persist for later palette
-sessions; malformed stored values repair field by field. Escape closes only
-the anchored appearance editor and returns focus to its toggle, leaving the
-palette open.
+and the keyword line. The compact, left-aligned editor also offers **Random per
+repository**: each repository gets one stable derived layout that survives
+restarts instead of reshuffling every time the palette opens. Manual controls
+remain visible but disabled while that mode is active. Changes apply
+immediately and persist for later palette sessions; malformed stored values
+repair field by field. Escape closes only the anchored appearance editor and
+returns focus to its toggle, leaving the palette open.
 
 The palette shell, groups, appearance controls, accessibility names, and the
 Ollama model manager, Copilot/provider preferences, and background queue entries
 follow English, playful Hong Kong-style Cantonese, or bilingual mode. English
 fallback titles and localized group names both remain searchable.
 
-![Command palette showing Ollama results beside the fully visible row appearance editor](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/material-command-palette-appearance.png)
+![Full-app command palette showing matched commands with their live settings controls beside the compact aligned row appearance editor](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/material-command-palette-appearance.png)
 
 ---
 
@@ -765,11 +798,13 @@ interactive while a dialog is open.
 **Active** chip on the current section, and a pill footer. The **repository** and **branch** pickers
 open as MD3 **side sheets** rather than blocking modals. The repository sheet keeps **Add** and
 **Select** visible, while **More** holds group creation, workspace sync, and commit/push-all so
-all five actions stay available without wrapping into a cluttered multi-line block.
+all five actions stay available without wrapping into a cluttered multi-line block. Its
+**Filters** disclosure folds account, service, status, search, and regex controls together;
+active values remain applied and are counted on the pill while the panel is collapsed.
 
 ![Preferences as an MD3 dialog](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/material-settings.png)
 
-![Dark repository side sheet with compact Add, Select, and More actions](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/material-repositories-sheet.png)
+![Dark repository side sheet with collapsed Filters and compact Add, Select, and More actions](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/material-repositories-sheet.png)
 
 ![Branch navigation and status side sheet](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/material-branches-sheet.png)
 
@@ -1727,10 +1762,14 @@ Right-click a commit row for reset, checkout, reorder, revert, branch, tag, cher
 provider actions. The row's named **More actions** button, the Context Menu key, and `Shift+F10`
 open the same action set. Invoking an unselected commit targets only that row; invoking a member of
 the current multi-selection preserves the selection for eligible multi-commit actions.
+Hovering or keyboard-focusing a commit also shows its exact authored timestamp
+and an auto-updating relative line such as **2 minutes ago**.
 
 ![History search and commit graph](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/material-history-power-tools.png)
 
 ![History commit row with its named More actions control and hover hint](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/material-history-context-actions.png)
+
+![History commit hover card showing an exact timestamp and relative age](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/material-history-hover-time.png)
 
 ---
 

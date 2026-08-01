@@ -140,26 +140,6 @@ Bearer/Basic values, provider tokens, password-bearing URLs, and credential-like
 rejected when definitions or calls are validated. The bounded/redacted API workbench response and
 the agent server's normal output redaction still apply after a successful read.
 
-## Diagnostic log service
-
-The optional self-hosted diagnostic service is separate from the local Agent
-API. Desktop clients remain local-only by default and may be launched in local,
-authenticated remote, or dual logging mode. Remote delivery is best-effort,
-five-second bounded, and redacted by the client before the server applies its
-own redaction.
-
-Operators choose the bind-mounted storage path and private token file. The
-service stores per-client daily JSONL under 14-day and 5-GiB default ceilings,
-and exposes authenticated ingest, bounded search, and storage-status routes
-plus a small browser dashboard. The API never accepts a storage path and must
-not be exposed outside a trusted LAN without HTTPS termination.
-
-See the
-[feature documentation](https://github.com/Ding-Ding-Projects/desktop-material/blob/main/docs/features/quality-and-reliability/central-diagnostic-logging.md)
-and
-[deployment runbook](https://github.com/Ding-Ding-Projects/desktop-material/blob/main/services/diagnostic-log-server/README.md)
-for configuration, endpoints, failure modes, rollback, and verification.
-
 ## Security model
 
 The agent server is designed to be safe-by-default:
