@@ -193,8 +193,41 @@ from this repository. The script then:
    validates that its HTTPS URL belongs to this repository;
 3. checks the reported byte count and GitHub SHA-256 release-asset digest, then
    requires any Authenticode signature to be valid;
-4. runs the per-user Squirrel installer silently with `/S`; and
-5. removes the installer from its unique, bounded temporary directory.
+4. runs the per-user Squirrel installer with its supported `--silent` flag;
+5. requires Squirrel to exit zero and verifies the installed postcondition; and
+6. removes the installer from its unique, bounded temporary directory.
+
+For automation, invoke the reviewed script as a script block and choose the
+explicit current-user operation:
+
+```powershell
+$installer = [scriptblock]::Create((Microsoft.PowerShell.Utility\Invoke-RestMethod 'https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/script/install-windows.ps1'))
+& $installer -Operation Install -InstallScope CurrentUser
+& $installer -Operation Update -InstallScope CurrentUser
+& $installer -Operation Uninstall -InstallScope CurrentUser
+```
+
+`Install` may refresh a complete existing installation. `Update` requires one.
+Install uses the downloaded, digest-verified setup asset. Update invokes the
+installed updater against the exact immutable release-tag feed with
+`--update=<url> --silent`, preserving normal Squirrel update behavior instead
+of performing a full reinstall. `Uninstall` is idempotent when the app is
+already absent and otherwise invokes the installed
+`Update.exe --uninstall --silent`; no executable is downloaded for removal.
+Every operation refuses a partial installation and asks for a running app to be
+closed normally instead of force-killing it. Squirrel has a 15-minute process
+deadline and its installed/removed postcondition has a one-minute deadline;
+nonzero exit codes and missing postconditions are failures. Use `-ResolveOnly`
+to inspect the exact plan without changing the machine.
+
+The application scope is always `CurrentUser` under
+`%LOCALAPPDATA%\GitHubDesktop`. `AllUsers` is rejected. The generated MSI is a
+machine deployment bootstrapper which schedules the same per-user setup at
+logon, not a conventional machine-wide Desktop Material payload. Run mutating
+operations in a normal, non-administrator PowerShell session; the script
+rejects elevation before Squirrel can show its unsupported-elevation error. It
+also preflights Squirrel's .NET Framework 4.5 minimum instead of opening a
+framework installer or reboot prompt during an unattended install.
 
 The current automated workflow publishes unsigned x64 installers. The script
 warns about the missing signature after verifying the GitHub digest, and it
@@ -300,6 +333,31 @@ local to the device. A tonal preview introduces the repository-focused workspace
 sizes the preview steps away so the setup task remains unclipped.
 
 ![Material first-run welcome with a focused setup card and tonal workspace preview](https://raw.githubusercontent.com/Ding-Ding-Projects/desktop-material/main/docs/assets/screenshots/material-welcome.png)
+
+---
+
+## The dim sum surprise
+
+About **one launch in ten**, a small photograph of a Hong Kong dim sum dish appears in the
+bottom-left corner, named in English and Traditional Chinese — *Classic Har Gow · 蝦餃* — and clears
+itself after about nine seconds.
+
+It is a delight, not a system. It never delays the app becoming usable, never takes keyboard focus,
+and is not a dialog you have to dismiss; the labelled close button only saves you the wait. It stays
+away entirely on a first run, when startup has failed, while an update is in flight, while a
+blocking dialog is open, and inside your configured quiet hours. A launch it stays away from simply
+has no surprise; it does not lie in wait for the dialog to close.
+
+Each dish's name is a fact rather than a joke: it reads identically in every language mode and at
+every playfulness level, and only the order changes (Cantonese mode leads with 蝦餃). The copy
+*around* the name follows your two playfulness sliders, each language at its own level. The
+photographs ship with the app — twelve of them, no network request, no tracking — and the picture's
+alt text names the dish in both languages so it reaches screen-reader users too.
+
+**There is no setting to switch it off**, and if an older profile stored one, it is deleted on the
+next launch so that profile simply rejoins the draw.
+
+Full detail: [The dim sum surprise](https://github.com/Ding-Ding-Projects/desktop-material/blob/main/docs/features/design-system/dim-sum-surprise.md).
 
 ---
 
