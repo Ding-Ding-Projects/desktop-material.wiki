@@ -249,6 +249,29 @@ previous installer release through its exact target SHA. CI, installer, and
 Pages invocations use independent per-run groups, so a newer run never cancels
 or replaces older running or pending work.
 
+### If Check for Updates reports HTTP 404
+
+The Windows updater reads the Squirrel `RELEASES` manifest from the published
+`releases/latest/download/` asset path. A Release that contains only the
+Linux/TUI payload cannot serve that manifest, so it must never become the
+Windows `Latest` Release. The promotion helper now requires every `Latest`
+candidate to carry both `RELEASES` and a full `*-full.nupkg` package; a newer
+Linux/TUI-only Release therefore cannot replace a valid Windows feed. See the
+[promotion implementation](https://github.com/Ding-Ding-Projects/desktop-material/blob/main/.github/scripts/promote-current-release.sh)
+and its regression guard in commit
+[`a4ce485037`](https://github.com/Ding-Ding-Projects/desktop-material/commit/a4ce485037138f24d7534452a861a1fb7749beeb).
+
+The live alias was repaired on 2026-08-05 to the Windows-capable Release
+[`v3.6.3-beta3-zadwftypqg`](https://github.com/Ding-Ding-Projects/desktop-material/releases/tag/v3.6.3-beta3-zadwftypqg),
+and the exact `releases/latest/download/RELEASES` URL returned HTTP 200 during
+verification. If a packaged build still shows the old 404, close and reopen
+the About surface after the feed repair; the next check uses the corrected
+alias. The focused regression suite passed **29/29**.
+
+廣東話：Windows updater 要搵 Squirrel 嘅 `RELEASES` 檔。淨係 Linux/TUI 資產嘅
+Release 冇呢扇門，所以 promotion 而家會先驗齊 Windows 資產，唔畀佢霸住
+`Latest`。2026-08-05 修好 live alias，實際 feed 已經由 404 變返 200。
+
 Automatic and Super Express installers now use the same fixed-width alphabetic
 `z` version lane. This lets an older Super Express installation move forward
 instead of treating a newer ordinary Release as a downgrade. Live acceptance
