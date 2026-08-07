@@ -1641,10 +1641,11 @@ The **Actions** panel brings CI into the app:
   confirmation. It is never inferred from a deployment decision.
 - Trigger manual workflows with the **`workflow_dispatch` dialog** — pick the workflow, ref, and
   inputs, and dispatch.
-- The repository's **Super Express Release** emergency lane runs no unit,
-  script, TUI, lint, type, parity, smoke, or E2E tests. It goes directly to the
-  Windows x64 production build/package, asset verification, and optional
-  release; ordinary CI and tested Express remain the default gates. A release
+- The repository's **Super Express Release** emergency lane runs the complete
+  script-contract suite before the Windows x64 production build/package, asset
+  verification, and optional release. It still omits unit, TUI, lint, type,
+  parity, smoke, and packaged E2E tests; ordinary CI and tested Express remain
+  the comprehensive gates. A release
   pull request targets the Windows product's `main` default branch.
 - Automatic and Super Express installers share one monotonic `z` package-version
   namespace. Releases are immutable and initially non-latest; only the greatest

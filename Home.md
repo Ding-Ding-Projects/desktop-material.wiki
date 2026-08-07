@@ -259,9 +259,11 @@ the tonal workspace preview hides when a compact window needs the space.
   approve or reject eligible deployments; approve an eligible fork run; dispatch a workflow; and
   load later artifact pages before a native download with local digest comparison and explicit
   attestation-presence context.
-- **Release gates** — the manual Super Express emergency lane runs no tests and
-  goes directly to its Windows x64 build/package, asset verification, and
-  optional release. Ordinary CI and tested Express remain the default gates;
+- **Release gates** — the manual Super Express emergency lane runs the complete
+  script-contract suite before its Windows x64 build/package, asset
+  verification, and optional release. It still omits unit, TUI, lint, type,
+  parity, smoke, and packaged E2E tests. Ordinary CI and tested Express remain
+  the comprehensive gates;
   release pull requests target the Windows product's `main` default branch.
 - **Compact Repository Releases** — the corrected 800×560 combined gate keeps the list ahead of
   overview/detail content and retains one complete row. One physical 960×660 gate passed at 100%,
