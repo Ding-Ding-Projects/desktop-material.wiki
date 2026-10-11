@@ -1,5 +1,12 @@
 # Developer Guide
 
+## Native-free Windows startup
+
+The custom integration argument parser now runs in TypeScript without loading
+`windows-argv-parser.node`. Its exported interface remains compatible.
+[Windows startup repair](Windows-Startup-Repair) documents the quotation rules,
+focused regressions, bounded production compilation, and runtime limitations.
+
 ## Avoiding redundant root renders
 
 Compare-form updates flow through the root `AppStore`, so an identical update

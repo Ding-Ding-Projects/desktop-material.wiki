@@ -1,5 +1,9 @@
 # Desktop Material
 
+Read [Windows startup repair](Windows-Startup-Repair) for the native-parser
+exception, quoting behavior, root build routes, and the separate package,
+isolated-profile, installed and existing-profile acceptance states.
+
 The clone dialog offers [repository sorting and metadata](https://github.com/Ding-Ding-Projects/desktop-material/blob/main/docs/features/repository-management/clone-dialog-repository-metadata.md),
 including alphabetical, modified, created, and UTC-day ordering.
 See [direct clone recovery](https://github.com/Ding-Ding-Projects/desktop-material/blob/main/docs/features/repository-management/direct-clone-recovery.md)
